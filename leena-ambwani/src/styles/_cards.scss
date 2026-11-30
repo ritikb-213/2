@@ -75,8 +75,8 @@
     h3 { color: $white; }
     p { color: rgba($white, 0.75); }
     .service-card__num { color: rgba($white, 0.15); }
-    .service-card__icon { background: rgba($white, 0.14); color: $white; transform: rotate(-8deg) scale(1.06); }
-    .service-card__more { color: #9cc3ff; gap: 14px; }
+    .service-card__icon { background: rgba($white, 0.14); color: $white; }
+    .service-card__more { color: #aabdee; gap: 14px; }
   }
 }
 
@@ -158,9 +158,8 @@
     right: 0;
     height: 4px;
     background: linear-gradient(90deg, $navy, $blue-400);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.5s $ease;
+    opacity: 0;
+    transition: opacity 0.5s $ease;
   }
 
   &__link {
@@ -208,9 +207,8 @@
 
   &:hover {
     @include card-hover;
-    &::after { transform: scaleX(1); }
-    h3 { color: $navy; }
-    .link-arrow svg { transform: translateX(5px); }
+    &::after { opacity: 1; }
+    h3 { color: $blue; }
   }
 }
 
@@ -230,7 +228,7 @@
     color: $ink;
     cursor: pointer;
     transition: color 0.3s, border-color 0.3s;
-    span { position: relative; z-index: 1; }
+    > span:not(.filter-bar__pill) { position: relative; z-index: 1; }
     &:hover { border-color: $navy; }
     &.is-active { color: $white; border-color: $navy; }
   }

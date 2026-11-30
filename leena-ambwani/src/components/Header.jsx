@@ -1,11 +1,16 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faEnvelope, faPhone, faBars, faXmark, faArrowRight, faLocationDot } from '@fortawesome/free-solid-svg-icons';
-import { faFacebookF, faLinkedinIn } from '@fortawesome/free-brands-svg-icons';
+import { Ico } from './icons';
+import {
+  faEnvelope, faPhone, faBars, faXmark, faArrowRight, faLocationDot, faChevronDown,
+} from './icons';
 import logo from '../assets/images/logo.png';
+import Icon from './Icon';
+import { introDelay } from './Preloader';
 import { nav, site } from '../data/site';
+import { services } from '../data/services';
+import { img } from '../data/images';
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -19,7 +24,16 @@ export default function Header() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  useEffect(() => setOpen(false), [pathname]);
+  // Close menus after navigating (the pointer may still be over the mega-menu).
+  const [megaOff, setMegaOff] = useState(false);
+  const prevPath = useRef(pathname);
+  useEffect(() => {
+    setOpen(false);
+    if (prevPath.current === pathname) return;
+    prevPath.current = pathname;
+    setMegaOff(true);
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+  }, [pathname]);
 
   useEffect(() => {
     document.body.classList.toggle('nav-open', open);
@@ -30,49 +44,52 @@ export default function Header() {
 
   return (
     <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
-      <div className="topbar">
-        <div className="container topbar__inner">
-          <div className="topbar__social">
-            <a href={site.social.facebook} target="_blank" rel="noreferrer" aria-label="Facebook">
-              <FontAwesomeIcon icon={faFacebookF} />
-            </a>
-            <a href={site.social.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
-              <FontAwesomeIcon icon={faLinkedinIn} />
-            </a>
-            <span className="topbar__tag">{site.tagline}</span>
-          </div>
-          <div className="topbar__contact">
-            <a href={`mailto:${site.email}`}>
-              <FontAwesomeIcon icon={faEnvelope} /> {site.email}
-            </a>
-            <a href={site.phones[0].href}>
-              <FontAwesomeIcon icon={faPhone} /> {site.phones[0].label}
-            </a>
-          </div>
-        </div>
-      </div>
-
       <div className="navbar">
-        <div className="container navbar__inner">
+        <motion.div
+          className="container navbar__inner"
+          initial={{ opacity: 0, y: -28 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: introDelay() + 0.15 }}
+        >
           <Link to="/" className="brand" aria-label={`${site.name} — Home`}>
             <img src={logo} alt={site.name} width="291" height="69" />
           </Link>
 
           <nav className="nav" aria-label="Primary">
-            {nav.map((n) => (
-              <NavLink key={n.to} to={n.to} end={n.to === '/'} className="nav__link">
-                {({ isActive }) => (
-                  <>
-                    {n.label}
-                    {isActive && <motion.span layoutId="nav-underline" className="nav__underline" />}
-                  </>
-                )}
-              </NavLink>
-            ))}
+            {nav.map((n) =>
+              n.to === '/services' ? (
+                <div key={n.to} className={`nav-mega ${megaOff ? 'is-off' : ''}`} onMouseLeave={() => setMegaOff(false)}>
+                  <NavLink to={n.to} className="nav__link">
+                    {n.label} <Ico icon={faChevronDown} className="nav-mega__chev" />
+                  </NavLink>
+                  <div className="mega-panel" role="menu" aria-label="Services">
+                    <div className="mega-panel__grid">
+                      {services.map((s) => (
+                        <Link key={s.slug} to={`/services/${s.slug}`} className="mega-item" role="menuitem">
+                          <span className="mega-item__icon"><Icon name={s.icon} /></span>
+                          <span className="mega-item__text">{s.title}</span>
+                          <Ico icon={faArrowRight} className="mega-item__go" />
+                        </Link>
+                      ))}
+                    </div>
+                    <Link to="/compliance-tools" className="mega-feature" style={{ '--mega-img': `url(${img.justiceAlt.sm})` }}>
+                      <span className="mega-feature__tag">Free tools</span>
+                      <strong>Compliance <em>calendar</em></strong>
+                      <span>Live ROC due dates, a late-fee calculator and online booking.</span>
+                      <span className="mega-feature__go">Open tools <Ico icon={faArrowRight} /></span>
+                    </Link>
+                  </div>
+                </div>
+              ) : (
+                <NavLink key={n.to} to={n.to} end={n.to === '/'} className="nav__link">
+                  {n.label}
+                </NavLink>
+              ),
+            )}
           </nav>
 
-          <Link to="/contact-us" className="btn btn--sm navbar__cta">
-            Get Consultation <FontAwesomeIcon icon={faArrowRight} />
+          <Link to="/compliance-tools#book" className="btn btn--sm navbar__cta">
+            Book Consultation <span className="btn__chip"><Ico icon={faArrowRight} /></span>
           </Link>
 
           <button
@@ -82,9 +99,9 @@ export default function Header() {
             aria-controls="mobile-menu"
             onClick={() => setOpen((v) => !v)}
           >
-            <FontAwesomeIcon icon={open ? faXmark : faBars} />
+            <Ico icon={open ? faXmark : faBars} />
           </button>
-        </div>
+        </motion.div>
       </div>
 
       <AnimatePresence>
@@ -99,6 +116,7 @@ export default function Header() {
             />
             <motion.nav
               id="mobile-menu"
+              data-lenis-prevent
               className="mobile-menu"
               aria-label="Mobile"
               initial={{ x: '100%' }}
@@ -109,7 +127,7 @@ export default function Header() {
               <div className="mobile-menu__head">
                 <span>Menu</span>
                 <button onClick={() => setOpen(false)} aria-label="Close menu" autoFocus>
-                  <FontAwesomeIcon icon={faXmark} />
+                  <Ico icon={faXmark} />
                 </button>
               </div>
               <ul>
@@ -122,15 +140,15 @@ export default function Header() {
                   >
                     <NavLink to={n.to} end={n.to === '/'}>
                       {n.label}
-                      <FontAwesomeIcon icon={faArrowRight} />
+                      <Ico icon={faArrowRight} />
                     </NavLink>
                   </motion.li>
                 ))}
               </ul>
               <div className="mobile-menu__contact">
-                <a href={site.phones[0].href}><FontAwesomeIcon icon={faPhone} /> {site.phones[0].label}</a>
-                <a href={`mailto:${site.email}`}><FontAwesomeIcon icon={faEnvelope} /> {site.email}</a>
-                <span><FontAwesomeIcon icon={faLocationDot} /> Bopal, Ahmedabad</span>
+                <a href={site.phones[0].href}><Ico icon={faPhone} /> {site.phones[0].label}</a>
+                <a href={`mailto:${site.email}`}><Ico icon={faEnvelope} /> {site.email}</a>
+                <span><Ico icon={faLocationDot} /> Bopal, Ahmedabad</span>
               </div>
             </motion.nav>
           </>

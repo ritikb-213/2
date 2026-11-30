@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { Ico } from './icons';
 import {
   faComments, faXmark, faPaperPlane, faPhone, faEnvelope, faUserTie, faArrowRight, faMinus,
-} from '@fortawesome/free-solid-svg-icons';
+} from './icons';
 import { services } from '../data/services';
 import { site } from '../data/site';
 
@@ -12,9 +12,12 @@ const quickReplies = [
   'View all services',
   'Register a company',
   'Annual compliance',
+  'Upcoming due dates',
+  'Late fee calculator',
   'Trademark help',
   'FEMA / FDI',
   'Office address',
+  'Book a consultation',
   'Talk to an expert',
 ];
 
@@ -31,9 +34,28 @@ function reply(raw) {
   if (/^(hi|hii+|hello|hey|namaste|good (morning|afternoon|evening))\b/.test(q) && q.length < 25) {
     return { text: 'Hello! Ask me about any of our services — company registration, annual ROC compliance, trademarks, FEMA, SEBI and more.' };
   }
+  if (has(q, ['deadline', 'due date', 'last date', 'calendar', 'when to file', 'agm', 'aoc-4', 'aoc 4', 'mgt-7', 'mgt 7', 'kyc', 'form 8', 'form 11'])) {
+    return {
+      text: 'Our live Compliance Calendar shows every upcoming ROC due date — AOC-4, MGT-7, DIR-3 KYC, LLP Forms 8 & 11 and more — with the days left for each.',
+      links: [{ to: '/compliance-tools#calendar', label: 'Open the compliance calendar' }],
+    };
+  }
+  if (has(q, ['late fee', 'penalty', 'late filing', 'additional fee', 'fine', 'missed'])) {
+    return {
+      text: 'Most annual ROC forms attract an additional fee of ₹100 per day of delay. Use our calculator for an estimate, and we can help you file right away.',
+      links: [{ to: '/compliance-tools#late-fee', label: 'Calculate late fee' }],
+      actions: true,
+    };
+  }
+  if (has(q, ['book', 'appointment', 'schedule', 'slot', 'meeting'])) {
+    return {
+      text: 'Pick a topic, a date and a time that suits you — we will confirm by phone or email.',
+      links: [{ to: '/compliance-tools#book', label: 'Book a consultation' }],
+    };
+  }
   if (has(q, ['expert', 'talk', 'consult', 'appointment', 'meeting', 'speak', 'callback', 'call back'])) {
     return {
-      text: 'Our practicing Company Secretaries would be glad to help. Call us, write to us, or send your query through the contact form and we will get back to you.',
+      text: 'You can call us, write to us, or send your query through the contact form.',
       links: [{ to: '/contact-us', label: 'Open contact form' }],
       actions: true,
     };
@@ -48,7 +70,7 @@ function reply(raw) {
     return { text: `You can reach us at ${site.phones.map((p) => p.label).join(' or ')}.`, actions: true };
   }
   if (has(q, ['email', 'mail'])) {
-    return { text: `Write to us at ${site.email} — we usually respond within one working day.`, actions: true };
+    return { text: `Write to us at ${site.email}.`, actions: true };
   }
   if (has(q, ['about', 'who are', 'founder', 'leena', 'icsi', 'firm', 'team'])) {
     return {
@@ -60,7 +82,7 @@ function reply(raw) {
     return { text: 'We share regulatory updates on RBI, SEBI, Companies Act and indirect tax matters.', links: [{ to: '/blog', label: 'Read the blog' }] };
   }
   const allServices = {
-    text: `We offer ${services.length} practice areas covering businesses from inception to dissolution.`,
+    text: `We provide a diverse assortment of services to businesses from inception to dissolution — ${services.length} services are listed on this site.`,
     links: [{ to: '/services', label: 'Browse all services' }],
   };
   if (has(q, ['all services', 'view all', 'what do you do', 'what services', 'offer'])) return allServices;
@@ -77,8 +99,8 @@ function reply(raw) {
   if (scored.length) {
     const top = scored[0].s;
     return {
-      text: `${top.title}: ${top.summary}`,
-      links: scored.map(({ s }) => ({ to: `/services/${s.slug}`, label: s.title.replace(/Services Pertaining to /i, '') })),
+      text: `${top.title} lists ${top.items.length} ${top.items.length === 1 ? 'service' : 'services'} on this site.`,
+      links: scored.map(({ s }) => ({ to: `/services/${s.slug}`, label: s.title })),
     };
   }
 
@@ -163,17 +185,17 @@ export default function Assistant() {
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
           >
             <header className="assistant__head">
-              <span className="assistant__avatar"><FontAwesomeIcon icon={faUserTie} /></span>
+              <span className="assistant__avatar"><Ico icon={faUserTie} /></span>
               <div>
                 <strong>LAA Assistant</strong>
                 <span><i className="dot" /> Automated help · replies instantly</span>
               </div>
               <button className="assistant__icon-btn" onClick={() => setOpen(false)} aria-label="Minimise assistant">
-                <FontAwesomeIcon icon={faMinus} />
+                <Ico icon={faMinus} />
               </button>
             </header>
 
-            <div className="assistant__body" ref={bodyRef} aria-live="polite">
+            <div className="assistant__body" ref={bodyRef} aria-live="polite" data-lenis-prevent>
               {messages.map((m, i) => (
                 <motion.div
                   key={i}
@@ -186,14 +208,14 @@ export default function Assistant() {
                   {m.links && (
                     <div className="msg__links">
                       {m.links.map((l) => (
-                        <Link key={l.to} to={l.to}>{l.label} <FontAwesomeIcon icon={faArrowRight} /></Link>
+                        <Link key={l.to} to={l.to}>{l.label} <Ico icon={faArrowRight} /></Link>
                       ))}
                     </div>
                   )}
                   {m.actions && (
                     <div className="msg__actions">
-                      <a href={site.phones[0].href}><FontAwesomeIcon icon={faPhone} /> Call</a>
-                      <a href={`mailto:${site.email}`}><FontAwesomeIcon icon={faEnvelope} /> Email</a>
+                      <a href={site.phones[0].href}><Ico icon={faPhone} /> Call</a>
+                      <a href={`mailto:${site.email}`}><Ico icon={faEnvelope} /> Email</a>
                     </div>
                   )}
                 </motion.div>
@@ -227,7 +249,7 @@ export default function Assistant() {
                 maxLength={200}
               />
               <button type="submit" aria-label="Send" disabled={!input.trim()}>
-                <FontAwesomeIcon icon={faPaperPlane} />
+                <Ico icon={faPaperPlane} />
               </button>
             </form>
           </motion.section>
@@ -246,7 +268,7 @@ export default function Assistant() {
               👋 Need help with company compliance? Ask me.
             </button>
             <button className="assistant__teaser-close" onClick={dismissTeaser} aria-label="Dismiss">
-              <FontAwesomeIcon icon={faXmark} />
+              <Ico icon={faXmark} />
             </button>
           </motion.div>
         )}
@@ -259,7 +281,7 @@ export default function Assistant() {
         aria-label={open ? 'Close assistant' : 'Open assistant'}
       >
         <span className="assistant__launcher-icon">
-          <FontAwesomeIcon icon={open ? faXmark : faComments} />
+          <Ico icon={open ? faXmark : faComments} />
         </span>
         <span className="assistant__launcher-label">{open ? 'Close' : 'Ask LAA Assistant'}</span>
       </button>

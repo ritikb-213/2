@@ -51,7 +51,7 @@
       border-radius: 50%;
       background: rgba($white, 0.1);
       transition: background 0.3s $ease, transform 0.3s $ease;
-      &:hover { background: $blue; transform: translateY(-2px); }
+      &:hover { background: $blue; }
     }
   }
   &__tag {
@@ -89,7 +89,8 @@
     @include down($bp-md) { height: 68px; }
   }
   &__cta {
-    @include down($bp-lg) { display: none; }
+    white-space: nowrap;
+    @include down($bp-xl) { display: none; }
   }
 }
 
@@ -115,7 +116,9 @@
     font-weight: 600;
     font-size: 0.95rem;
     color: $ink;
+    white-space: nowrap;
     border-radius: 999px;
+    @include down($bp-xl) { padding: 10px 12px; font-size: 0.9rem; }
     transition: color 0.3s $ease, background 0.3s $ease;
     &:hover { color: $navy; background: $sky; }
     &.active { color: $navy; }
@@ -174,7 +177,7 @@
     justify-content: space-between;
     align-items: center;
     margin-bottom: 36px;
-    span { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #9cc3ff; }
+    span { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #aabdee; }
     button {
       width: 46px;
       height: 46px;
@@ -198,7 +201,7 @@
     font-size: 1.45rem;
     border-bottom: 1px solid rgba($white, 0.1);
     svg { font-size: 0.9rem; opacity: 0.5; transition: transform 0.3s $ease, opacity 0.3s; }
-    &.active, &:hover { color: #9cc3ff; svg { opacity: 1; transform: translateX(4px); } }
+    &.active, &:hover { color: #aabdee; svg { opacity: 1; } }
   }
   &__contact {
     margin-top: auto;
@@ -207,7 +210,7 @@
     gap: 14px;
     font-size: 0.92rem;
     a, span { color: rgba($white, 0.85); display: flex; gap: 12px; align-items: center; }
-    svg { color: #9cc3ff; width: 16px; }
+    svg { color: #aabdee; width: 16px; }
   }
 }
 
@@ -281,7 +284,6 @@
     gap: 10px;
     transition: color 0.3s $ease, transform 0.3s $ease;
     svg { font-size: 0.65rem; color: $blue-400; }
-    &:hover { transform: translateX(4px); }
   }
 }
 
@@ -306,7 +308,7 @@
     border-radius: 50%;
     border: 1px solid rgba($white, 0.2);
     transition: background 0.3s $ease, border-color 0.3s $ease, transform 0.3s $ease;
-    &:hover { background: $blue; border-color: $blue; transform: translateY(-3px); }
+    &:hover { background: $blue; border-color: $blue; }
   }
 }
 
@@ -392,6 +394,6 @@
   font-size: 0.85rem;
   a { color: rgba($white, 0.7); &:hover { color: $white; } svg { margin-right: 6px; } }
   > span { display: inline-flex; align-items: center; gap: 6px; }
-  [aria-current] { color: #9cc3ff; }
+  [aria-current] { color: #aabdee; }
   &__sep { font-size: 0.6rem; opacity: 0.5; margin: 0 4px; }
 }

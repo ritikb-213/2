@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faMagnifyingGlass, faXmark } from '@fortawesome/free-solid-svg-icons';
+import { Ico } from '../components/icons';
+import { faMagnifyingGlass, faXmark } from '../components/icons';
 import PageHero from '../components/PageHero';
 import { Reveal } from '../components/Reveal';
-import { ServiceCard } from '../components/Cards';
 import CtaBand from '../components/CtaBand';
+import { AgHead, Rows } from '../components/Ag';
 import { services } from '../data/services';
+import { serviceHover } from '../data/images';
 import { about } from '../data/site';
 
 export default function Services() {
@@ -14,22 +14,25 @@ export default function Services() {
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return services.map((s, i) => ({ s, i }));
-    return services
-      .map((s, i) => ({ s, i }))
-      .filter(({ s }) =>
-        [s.title, s.summary, ...s.items, ...s.keywords].some((t) => t.toLowerCase().includes(q)),
-      );
+    if (!q) return services;
+    return services.filter((s) => [s.title, ...s.items, ...s.keywords].some((t) => t.toLowerCase().includes(q)));
   }, [query]);
 
   return (
     <>
-      <PageHero title="Services" text={about.servicesIntro} crumbs={[{ label: 'Services' }]} />
+      <PageHero
+        title="*Services*"
+        label={`(${services.length})`}
+        text={about.servicesIntro}
+        crumbs={[{ label: 'Services' }]}
+      />
 
-      <section className="section">
+      <section className="ag-section">
         <div className="container">
-          <Reveal className="service-search">
-            <FontAwesomeIcon icon={faMagnifyingGlass} />
+          <AgHead num={String(services.length).padStart(2, '0')} label="Services" />
+
+          <Reveal className="ag-search">
+            <Ico icon={faMagnifyingGlass} />
             <input
               type="search"
               value={query}
@@ -39,40 +42,32 @@ export default function Services() {
             />
             {query && (
               <button onClick={() => setQuery('')} aria-label="Clear search">
-                <FontAwesomeIcon icon={faXmark} />
+                <Ico icon={faXmark} />
               </button>
             )}
           </Reveal>
-          <p className="service-count" aria-live="polite">
-            Showing {filtered.length} of {services.length} practice areas
+          <p className="ag-search__count" aria-live="polite">
+            Showing {filtered.length} of {services.length}
           </p>
 
-          <motion.div className="service-grid" layout>
-            <AnimatePresence mode="popLayout">
-              {filtered.map(({ s, i }) => (
-                <motion.div
-                  key={s.slug}
-                  layout
-                  initial={{ opacity: 0, scale: 0.94 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.94 }}
-                  transition={{ duration: 0.35, delay: query ? 0 : Math.min(i * 0.04, 0.4) }}
-                >
-                  <ServiceCard service={s} index={i} />
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </motion.div>
-
-          {!filtered.length && (
-            <div className="empty-state">
-              <p>No services match “{query}”. Try a different term or contact us — we’re happy to help.</p>
-            </div>
+          {filtered.length ? (
+            <Rows
+              key={query}
+              items={filtered.map((s) => ({
+                to: `/services/${s.slug}`,
+                num: String(services.indexOf(s) + 1).padStart(2, '0'),
+                title: s.title,
+                photo: serviceHover[s.slug],
+                meta: [`${s.items.length} ${s.items.length === 1 ? 'service' : 'services'} listed`],
+              }))}
+            />
+          ) : (
+            <p className="ag-empty">No services match “{query}”.</p>
           )}
         </div>
       </section>
 
-      <CtaBand title="Not sure which service you need?" text="Tell us about your business and our Company Secretaries will recommend the right compliance path." />
+      <CtaBand />
     </>
   );
 }

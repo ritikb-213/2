@@ -1,34 +1,49 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { Ico } from '../components/icons';
 import {
-  faLocationDot, faPhone, faEnvelope, faPaperPlane, faCircleCheck, faSpinner, faTriangleExclamation,
-} from '@fortawesome/free-solid-svg-icons';
+  faArrowRight, faCircleCheck, faSpinner, faTriangleExclamation, faPaperPlane, faCalendarCheck,
+} from '../components/icons';
 import PageHero from '../components/PageHero';
-import { Reveal, Stagger, StaggerItem } from '../components/Reveal';
+import { Reveal } from '../components/Reveal';
+import BookingWidget from '../components/BookingWidget';
+import { MaskHeading } from '../components/SectionTitle';
+import { RevealImage, SplitTitle } from '../components/Ag';
+import { img } from '../data/images';
 import { site } from '../data/site';
 import { services } from '../data/services';
+import { sendForm, isValidEmail, isValidPhone } from '../lib/web3forms';
 
 const empty = { name: '', email: '', phone: '', service: '', comments: '' };
+const topics = ['General enquiry', ...services.slice(0, 11).map((s) => s.title)];
 
 function validate(v) {
   const e = {};
   if (!v.name.trim()) e.name = 'Please enter your name.';
-  if (!/^\S+@\S+\.\S+$/.test(v.email)) e.email = 'Please enter a valid email address.';
-  if (!/^[+\d][\d\s-]{7,}$/.test(v.phone.trim())) e.phone = 'Please enter a valid phone number.';
+  if (!isValidEmail(v.email)) e.email = 'Please enter a valid email address.';
+  if (!isValidPhone(v.phone)) e.phone = 'Please enter a valid phone number.';
   if (!v.comments.trim()) e.comments = 'Please tell us how we can help.';
   return e;
 }
 
-// Web3Forms access key (public by design — it only allows sending to the inbox it was issued for).
-const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY;
-const ENDPOINT = 'https://api.web3forms.com/submit';
+/** Live local time in Ahmedabad (IST), updated every 15 seconds. */
+function useIstTime() {
+  const fmt = () => new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' });
+  const [t, setT] = useState(fmt);
+  useEffect(() => {
+    const id = setInterval(() => setT(fmt()), 15000);
+    return () => clearInterval(id);
+  }, []);
+  return t;
+}
 
 export default function Contact() {
   const [values, setValues] = useState(empty);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle'); // idle | sending | sent | error
   const [botcheck, setBotcheck] = useState(false);
+  const [tab, setTab] = useState('enquiry');
+  const time = useIstTime();
 
   const set = (k) => (e) => {
     setValues((v) => ({ ...v, [k]: e.target.value }));
@@ -41,33 +56,18 @@ export default function Contact() {
     const er = validate(values);
     setErrors(er);
     if (Object.keys(er).length) return;
-
-    if (!WEB3FORMS_KEY) {
-      console.error('VITE_WEB3FORMS_KEY is not set — see .env.example');
-      setStatus('error');
-      return;
-    }
-
     setStatus('sending');
     try {
-      const res = await fetch(ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          access_key: WEB3FORMS_KEY,
-          subject: `Website enquiry${values.service ? ` – ${values.service}` : ''} – ${values.name}`,
-          from_name: 'leenaambwani.com',
-          replyto: values.email,
-          name: values.name,
-          email: values.email,
-          phone: values.phone,
-          service: values.service || 'General enquiry',
-          message: values.comments,
-          botcheck,
-        }),
+      await sendForm({
+        subject: `Website enquiry${values.service ? ` – ${values.service}` : ''} – ${values.name}`,
+        replyto: values.email,
+        name: values.name,
+        email: values.email,
+        phone: values.phone,
+        service: values.service || 'General enquiry',
+        message: values.comments,
+        botcheck,
       });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.success) throw new Error(data.message || `HTTP ${res.status}`);
       setStatus('sent');
       setValues(empty);
     } catch (err) {
@@ -88,120 +88,127 @@ export default function Contact() {
     </div>
   );
 
-  const cards = [
-    { icon: faLocationDot, title: 'Location', body: site.address.map((l) => <span key={l}>{l}</span>) },
-    { icon: faPhone, title: 'Call Us', body: site.phones.map((p) => <a key={p.href} href={p.href}>{p.label}</a>) },
-    { icon: faEnvelope, title: 'Email Us', body: <a href={`mailto:${site.email}`}>{site.email}</a> },
-  ];
-
   return (
     <>
       <PageHero
-        title="Contact Us"
-        text="Have a compliance question or need a Company Secretary? Reach out — we’re here to help."
+        title="Contact *Us*"
+        label="(01)"
         crumbs={[{ label: 'Contact Us' }]}
       />
 
-      <section className="section">
-        <div className="container">
-          <Stagger className="contact-cards">
-            {cards.map((c) => (
-              <StaggerItem key={c.title} className="contact-card">
-                <span className="contact-card__icon"><FontAwesomeIcon icon={c.icon} /></span>
-                <h3>{c.title}</h3>
-                <div className="contact-card__body">{c.body}</div>
-              </StaggerItem>
-            ))}
-          </Stagger>
+      <section className="ag-section">
+        <div className="container ag-contact">
+          <div className="ag-contact__main">
+            <MaskHeading text="Contact *Us*" className="ag-h2 ag-contact__title" />
 
-          <div className="contact-layout">
-            <Reveal from="right" className="contact-form-wrap">
-              <span className="eyebrow">Send an Enquiry</span>
-              <h2>Let’s discuss your requirements</h2>
+            <div className="filter-bar filter-bar--left form-tabs" role="tablist" aria-label="Contact options">
+              {[['enquiry', 'Send an enquiry', faPaperPlane], ['book', 'Book a consultation', faCalendarCheck]].map(([k, l, ic]) => (
+                <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'is-active' : ''} onClick={() => setTab(k)}>
+                  {tab === k && <motion.span layoutId="contact-tab" className="filter-bar__pill" />}
+                  <span><Ico icon={ic} /> {l}</span>
+                </button>
+              ))}
+            </div>
+
+            {tab === 'book' ? <BookingWidget /> : (
               <AnimatePresence mode="wait">
                 {status === 'sent' ? (
-                  <motion.div
-                    key="sent"
-                    className="form-success"
-                    role="status"
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0 }}
-                  >
-                    <FontAwesomeIcon icon={faCircleCheck} />
+                  <motion.div key="sent" className="form-success" role="status" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
+                    <Ico icon={faCircleCheck} />
                     <h3>Thank you — your enquiry has been sent</h3>
-                    <p>
-                      Our team will get back to you shortly. For anything urgent, call us on {site.phones[0].label}.
-                    </p>
+                    <p>Our team will get back to you shortly. For anything urgent, call us on {site.phones[0].label}.</p>
                     <button className="btn btn--outline btn--sm" onClick={() => setStatus('idle')}>Send another enquiry</button>
                   </motion.div>
                 ) : (
                   <motion.form key="form" className="contact-form" onSubmit={submit} noValidate exit={{ opacity: 0 }}>
-                    {/* Honeypot: hidden from people, filled in by spam bots. */}
-                    <input
-                      type="checkbox"
-                      name="botcheck"
-                      className="hp-field"
-                      tabIndex={-1}
-                      autoComplete="off"
-                      aria-hidden="true"
-                      checked={botcheck}
-                      onChange={(e) => setBotcheck(e.target.checked)}
-                    />
+                    <input type="checkbox" name="botcheck" className="hp-field" tabIndex={-1} autoComplete="off" aria-hidden="true" checked={botcheck} onChange={(e) => setBotcheck(e.target.checked)} />
                     <div className="form-row">
                       {field('name', 'Name', { autoComplete: 'name' })}
                       {field('email', 'Email', { type: 'email', autoComplete: 'email' })}
                     </div>
-                    <div className="form-row">
-                      {field('phone', 'Phone', { type: 'tel', autoComplete: 'tel' })}
-                      <div className="field is-filled field--select">
-                        <select id="service" value={values.service} onChange={set('service')}>
-                          <option value="">General enquiry</option>
-                          {services.map((s) => (
-                            <option key={s.slug} value={s.title}>{s.title}</option>
-                          ))}
-                        </select>
-                        <label htmlFor="service">Service of interest</label>
+                    {field('phone', 'Phone', { type: 'tel', autoComplete: 'tel' })}
+                    <div>
+                      <span className="ag-form-label" id="topic-label">What do you need? <small>Pick one</small></span>
+                      <div className="ag-chips" role="radiogroup" aria-labelledby="topic-label">
+                        {topics.map((t) => {
+                          const v = t === 'General enquiry' ? '' : t;
+                          const on = values.service === v;
+                          return (
+                            <button key={t} type="button" role="radio" aria-checked={on} className={`ag-chip ${on ? 'is-active' : ''}`} onClick={() => setValues((x) => ({ ...x, service: v }))}>
+                              {t}
+                            </button>
+                          );
+                        })}
                       </div>
                     </div>
                     {field('comments', 'Your Comments', { as: 'textarea' })}
                     {status === 'error' && (
                       <div className="form-error" role="alert">
-                        <FontAwesomeIcon icon={faTriangleExclamation} />
+                        <Ico icon={faTriangleExclamation} />
                         <p>
                           Sorry, your enquiry couldn’t be sent. Please try again, or email us at{' '}
-                          <a href={`mailto:${site.email}`}>{site.email}</a> or call{' '}
-                          <a href={site.phones[0].href}>{site.phones[0].label}</a>.
+                          <a href={`mailto:${site.email}`}>{site.email}</a> or call <a href={site.phones[0].href}>{site.phones[0].label}</a>.
                         </p>
                       </div>
                     )}
-                    <button type="submit" className="btn" disabled={status === 'sending'} aria-busy={status === 'sending'}>
-                      {status === 'sending' ? (
-                        <>Sending… <FontAwesomeIcon icon={faSpinner} spin /></>
-                      ) : (
-                        <>Submit Enquiry <FontAwesomeIcon icon={faPaperPlane} /></>
-                      )}
-                    </button>
+                    <div className="ag-contact__send">
+                      <button type="submit" className="btn btn--grad" disabled={status === 'sending'} aria-busy={status === 'sending'}>
+                        {status === 'sending' ? <>Sending… <Ico icon={faSpinner} spin /></> : <>Send enquiry <span className="btn__chip"><Ico icon={faArrowRight} /></span></>}
+                      </button>
+                      
+                    </div>
                   </motion.form>
                 )}
               </AnimatePresence>
-            </Reveal>
+            )}
+          </div>
 
-            <Reveal from="left" className="map-wrap">
-              <iframe
-                title="Office location map"
-                src={`https://www.google.com/maps?q=${encodeURIComponent(site.mapQuery)}&output=embed`}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
-              <div className="map-wrap__card">
-                <FontAwesomeIcon icon={faLocationDot} />
+          <aside className="ag-lines">
+            <span className="ag-label"><i>(02)</i> Contact Us</span>
+            <dl>
+              <div><dt>Email Us</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+              {site.phones.map((p, i) => (
+                <div key={p.href}><dt>{i === 0 ? 'Call Us' : ''}</dt><dd><a href={p.href}>{p.label}</a></dd></div>
+              ))}
+              <div><dt>Location</dt><dd className="ag-lines__addr">{site.address.join(' ')}</dd></div>
+            </dl>
+          </aside>
+        </div>
+      </section>
+
+      {/* Office */}
+      <section className="ag-dark ag-office">
+        <div className="ag-hero__glow" aria-hidden="true" />
+        <div className="container">
+          <div className="ag-split-row is-light">
+            <SplitTitle light first="Our" accent="Location" meta="(03)" />
+          </div>
+          <div className="ag-office__grid">
+            <RevealImage src={img.conference.src} alt={img.conference.alt} className="ag-office__img" />
+            <div className="ag-office__info">
+              <div className="ag-office__top">
                 <div>
-                  <strong>{site.name}</strong>
-                  <span>505, Shilp Aperia, Bopal, Ahmedabad</span>
+                  <h3>Location</h3>
+                </div>
+                <div className="ag-office__clock">
+                  <strong className="hatch-grad">{time}</strong>
+                  <span>local time (IST)</span>
                 </div>
               </div>
-            </Reveal>
+              <p>{site.address.join(' ')}</p>
+              <p className="ag-office__links">
+                <a href={`mailto:${site.email}`}>{site.email}</a>
+                <a href={site.phones[0].href}>{site.phones[0].label}</a>
+              </p>
+              <Reveal className="ag-office__map" from="none">
+                <iframe
+                  title="Office location map"
+                  src={`https://www.google.com/maps?q=${encodeURIComponent(site.mapQuery)}&output=embed`}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              </Reveal>
+            </div>
           </div>
         </div>
       </section>

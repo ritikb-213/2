@@ -26,6 +26,7 @@ export const nav = [
   { to: '/', label: 'Home' },
   { to: '/about-us', label: 'About' },
   { to: '/services', label: 'Services' },
+  { to: '/compliance-tools', label: 'Compliance Tools' },
   { to: '/blog', label: 'Blog' },
   { to: '/contact-us', label: 'Contact Us' },
 ];
@@ -36,30 +37,20 @@ export const vision =
 export const founderQuote =
   'We at Leena Ambwani & Associates follow a set of rules to ensure client satisfaction at an esteemed level. We prioritize, plan and then execute.';
 
+// "Our Quality Promise to Our Clientele" — five pillars with hallmark tags matching Services structure.
 export const promises = [
-  { title: 'Dedication', icon: 'faHeartPulse', text: 'Every engagement receives our full attention, from first consultation to final filing.' },
-  { title: 'Commitment', icon: 'faHandshake', text: 'We stand by our clients through every compliance cycle and every deadline.' },
-  { title: 'Competence', icon: 'faAward', text: 'ICSI-trained professionals with hands-on practice in corporate compliance.' },
-  { title: 'Conversance', icon: 'faBookOpen', text: 'Constantly abreast of changing business laws through seminars and workshops.' },
-  { title: 'Persistence', icon: 'faMountain', text: 'We see every matter through until it is resolved and on record.' },
+  { title: 'Dedication', icon: 'faBriefcase', tag: 'Core Principle', desc: 'Unwavering focus on client success' },
+  { title: 'Commitment', icon: 'faHandshake', tag: 'Client First', desc: 'Enduring legal partnerships' },
+  { title: 'Competence', icon: 'faUserGraduate', tag: 'ICSI Registered', desc: 'High-calibre professional expertise' },
+  { title: 'Conversance', icon: 'faBookOpen', tag: 'Regulatory Mastery', desc: 'Abreast of evolving corporate laws' },
+  { title: 'Persistence', icon: 'faClipboardCheck', tag: 'Due Diligence', desc: 'Thorough compliance & follow-through' },
 ];
 
+// "Our Mission" — three statements, as on the live site (no headings).
 export const mission = [
-  {
-    icon: 'faBullseye',
-    title: 'Quality for Every Client',
-    text: 'Ensure that high quality, multifold corporate law services are provided to each and every client, irrespective of location and size.',
-  },
-  {
-    icon: 'faGem',
-    title: 'Premium Service',
-    text: 'Preserve our commitment to premium quality of service, allowing us to consistently exceed the expectations of our clientele.',
-  },
-  {
-    icon: 'faUserShield',
-    title: 'Most Trusted Advisors',
-    text: 'Earn our place as our clients’ most trusted advisors through superior professional and analytical skills, developed using professional discipline, internal training, continuing professional education and extensive experience.',
-  },
+  { icon: 'faStamp', text: 'Ensure that high quality, multifold corporate law services are provided to each and every client, irrespective of location and size.' },
+  { icon: 'faAward', text: 'Preserve our commitment to premium quality of service, allowing us to consistently exceed the expectations of our clientele.' },
+  { icon: 'faUserShield', text: 'Earn our place as our clients’ most trusted advisors through superior professional and analytical skills, developed using professional discipline, internal training, continuing professional education and extensive experience.' },
 ];
 
 export const about = {
@@ -69,8 +60,17 @@ export const about = {
     'Today’s businesses are faced with a tremendous responsibility to know and comply with constantly shifting local and national regulatory laws and statutes. Leena Ambwani & Associates provides businesses in a large number of industries with the knowledge they need to ensure those responsibilities are met without compromising the efficiency of their daily operations.',
   commitment:
     'At Leena Ambwani & Associates, we take our commitment to our clientele very seriously. All members of our firm have completed training through the ICSI, and have worked closely with experienced practicing secretaries to learn the minute details of compliance and quality control. Each associate regularly participates in seminars and workshops arranged by the ICSI or other agencies to ensure that we are constantly abreast of changes in today’s business laws and regulations. We strive to cross new horizons through new learning.',
+  clients:
+    'We offer consultation and counsel to sole proprietorships, partnership firms, individuals, LLP’s, HUF’s, societies, clubs and corporations, as well as non-profit organizations and new start-ups.',
+  practiceIntro:
+    'Our firm was established for the purpose of providing legal advisory services and corporate related secretarial services relating to:',
+  heading:
+    'Welcome to Leena Ambwani & Associates, Providers of Legal Compliance Consultation & Secretarial Services to Ahmedabad and the Surrounding Region',
   servicesIntro:
     'Leena Ambwani & Associates provides a diverse assortment of services to businesses from inception to dissolution.',
+  servicesList: 'These services include (but are not limited to) the following:',
+  servicesOutro:
+    'Visit our Services page for a complete listing of services and opportunities for your organization, and thank you for choosing Leena Ambwani & Associates.',
 };
 
 export const practiceAreas = [
@@ -87,10 +87,10 @@ export const clientTypes = [
   { icon: 'faUser', label: 'Sole Proprietorships' },
   { icon: 'faPeopleGroup', label: 'Partnership Firms' },
   { icon: 'faUserTie', label: 'Individuals' },
-  { icon: 'faHandshakeSimple', label: 'LLPs' },
-  { icon: 'faHouseUser', label: 'HUFs' },
+  { icon: 'faHandshakeSimple', label: 'LLP’s' },
+  { icon: 'faHouseUser', label: 'HUF’s' },
   { icon: 'faUsers', label: 'Societies' },
-  { icon: 'faChessKnight', label: 'Clubs' },
+  { icon: 'faPeopleRoof', label: 'Clubs' },
   { icon: 'faBuilding', label: 'Corporations' },
   { icon: 'faHandHoldingHeart', label: 'Non-Profit Organizations' },
   { icon: 'faRocket', label: 'New Start-ups' },

@@ -1,16 +1,16 @@
 import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import {
-  faCircleCheck, faArrowLeft, faArrowRight, faPhone, faEnvelope, faCircleInfo, faHeadset,
-} from '@fortawesome/free-solid-svg-icons';
+import { Ico } from '../components/icons';
+import { faArrowLeft, faArrowRight, faPhone, faEnvelope } from '../components/icons';
 import PageHero from '../components/PageHero';
 import { Reveal, Stagger, StaggerItem } from '../components/Reveal';
 import Icon from '../components/Icon';
 import CtaBand from '../components/CtaBand';
+import { AgHead, Rows } from '../components/Ag';
 import NotFound from './NotFound';
 import { services, getService } from '../data/services';
 import { site } from '../data/site';
+import { serviceImages, serviceHover } from '../data/images';
 
 export default function ServiceDetail() {
   const { slug } = useParams();
@@ -25,65 +25,60 @@ export default function ServiceDetail() {
   const idx = services.indexOf(service);
   const prev = services[(idx - 1 + services.length) % services.length];
   const next = services[(idx + 1) % services.length];
+  const related = [1, 2, 3].map((k) => services[(idx + k) % services.length]);
 
   return (
     <>
       <PageHero
         title={service.title}
-        text={service.summary}
-        icon={<Icon name={service.icon} />}
+        label={`(${String(idx + 1).padStart(2, '0')}) Service`}
         crumbs={[{ to: '/services', label: 'Services' }, { label: service.title }]}
+        media={serviceImages[idx % serviceImages.length].src}
+        mediaAlt={serviceImages[idx % serviceImages.length].alt}
       />
 
-      <section className="section">
-        <div className="container detail-layout">
-          <div className="detail-main">
-            <Reveal>
-              <span className="eyebrow">What we handle</span>
-              <h2>Scope of services</h2>
-              {service.intro && <p className="muted">{service.intro}</p>}
-            </Reveal>
-            <Stagger as="ol" className="scope-list" stagger={0.05}>
+      <section className="ag-section">
+        <div className="container ag-detail">
+          <div className="ag-detail__main">
+            <AgHead num={String(service.items.length).padStart(2, '0')} label={service.title}>
+              {service.intro}
+            </AgHead>
+            <Stagger as="ol" className="ag-scope" stagger={0.04}>
               {service.items.map((item, i) => (
                 <StaggerItem as="li" key={item}>
-                  <span className="scope-list__num">{String(i + 1).padStart(2, '0')}</span>
-                  <span className="scope-list__text">{item}</span>
-                  <FontAwesomeIcon icon={faCircleCheck} className="scope-list__check" />
+                  <span className="ag-scope__num">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="ag-scope__text">{item}</span>
                 </StaggerItem>
               ))}
             </Stagger>
-            {service.note && (
-              <Reveal className="note">
-                <FontAwesomeIcon icon={faCircleInfo} />
-                <p>{service.note}</p>
-              </Reveal>
-            )}
+            {service.note && <Reveal className="ag-prose ag-prose--note"><p>{service.note}</p></Reveal>}
 
-            <div className="pager">
-              <Link to={`/services/${prev.slug}`} className="pager__item">
-                <FontAwesomeIcon icon={faArrowLeft} />
-                <span><small>Previous</small>{prev.title}</span>
+            <div className="ag-pager">
+              <Link to={`/services/${prev.slug}`} className="ag-pager__item">
+                <small><Ico icon={faArrowLeft} /> Previous</small>
+                <strong>{prev.title}</strong>
               </Link>
-              <Link to={`/services/${next.slug}`} className="pager__item pager__item--next">
-                <span><small>Next</small>{next.title}</span>
-                <FontAwesomeIcon icon={faArrowRight} />
+              <Link to={`/services/${next.slug}`} className="ag-pager__item ag-pager__item--next">
+                <small>Next <Ico icon={faArrowRight} /></small>
+                <strong>{next.title}</strong>
               </Link>
             </div>
           </div>
 
-          <aside className="detail-side">
-            <Reveal className="side-card side-card--contact" from="left">
-              <FontAwesomeIcon icon={faHeadset} className="side-card__bigicon" />
-              <h3>Need assistance?</h3>
-              <p>Speak with our practicing Company Secretaries about {service.title.replace(/Services (Pertaining to|Under) /i, '')}.</p>
-              <a href={site.phones[0].href} className="side-link"><FontAwesomeIcon icon={faPhone} /> {site.phones[0].label}</a>
-              <a href={`mailto:${site.email}`} className="side-link"><FontAwesomeIcon icon={faEnvelope} /> {site.email}</a>
-              <Link to="/contact-us" className="btn btn--light btn--sm">Send an Enquiry <FontAwesomeIcon icon={faArrowRight} /></Link>
+          <aside className="ag-detail__side">
+            <Reveal className="ag-side-dark" from="none">
+              <div className="ag-hero__glow" aria-hidden="true" />
+              <span className="ag-side-dark__icon"><Icon name={service.icon} /></span>
+              <h3>Contact <em className="key">Us</em></h3>
+              <a href={site.phones[0].href} className="ag-side-dark__line"><Ico icon={faPhone} /> {site.phones[0].label}</a>
+              <a href={`mailto:${site.email}`} className="ag-side-dark__line"><Ico icon={faEnvelope} /> {site.email}</a>
+              <Link to="/contact-us" className="btn btn--grad">
+                Contact Us <span className="btn__chip"><Ico icon={faArrowRight} /></span>
+              </Link>
             </Reveal>
-
-            <Reveal className="side-card" from="left" delay={0.1}>
-              <h3>All Services</h3>
-              <ul className="side-nav">
+            <Reveal className="ag-side-list" from="none" delay={0.1}>
+              <h4>Services</h4>
+              <ul>
                 {services.map((s) => (
                   <li key={s.slug}>
                     <Link to={`/services/${s.slug}`} className={s.slug === slug ? 'is-active' : ''}>
@@ -94,6 +89,21 @@ export default function ServiceDetail() {
               </ul>
             </Reveal>
           </aside>
+        </div>
+      </section>
+
+      <section className="ag-section ag-paper">
+        <div className="container">
+          <AgHead num="03" label="More services" link={{ to: '/services', label: 'View all services' }} />
+          <Rows
+            items={related.map((s) => ({
+              to: `/services/${s.slug}`,
+              num: String(services.indexOf(s) + 1).padStart(2, '0'),
+              title: s.title,
+              photo: serviceHover[s.slug],
+              meta: [`${s.items.length} ${s.items.length === 1 ? 'service' : 'services'} listed`],
+            }))}
+          />
         </div>
       </section>
 

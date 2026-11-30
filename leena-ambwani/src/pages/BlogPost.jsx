@@ -1,28 +1,50 @@
-import { useEffect } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import {
-  faCalendar, faUserPen, faFolderOpen, faArrowLeft, faArrowUpRightFromSquare, faQuoteLeft, faArrowRight,
-} from '@fortawesome/free-solid-svg-icons';
+import { Ico } from '../components/icons';
+import { faArrowLeft, faLink, faEnvelope, faCheck } from '../components/icons';
+import { faLinkedinIn, faXTwitter } from '../components/icons';
 import PageHero from '../components/PageHero';
 import { Reveal } from '../components/Reveal';
 import CtaBand from '../components/CtaBand';
+import { AgHead, Rows } from '../components/Ag';
 import NotFound from './NotFound';
-import { posts, categories, getPost, formatDate } from '../data/posts';
+import { posts, getPost, formatDate } from '../data/posts';
+import { site } from '../data/site';
+import { categoryImages, img } from '../data/images';
 
+const slugify = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+
+// Renders the post blocks exactly as the live site does (paragraphs, line breaks, inline links, tables, source line).
 function Block({ b }) {
   if (typeof b === 'string') return <p>{b}</p>;
-  if (b.heading) return <h3>{b.heading}</h3>;
-  if (b.quote)
+  if (b.lines) {
     return (
-      <blockquote className="article-quote">
-        <FontAwesomeIcon icon={faQuoteLeft} />
-        <p>{b.quote}</p>
-        {b.cite && <cite>— {b.cite}</cite>}
-      </blockquote>
+      <p>
+        {b.lines.map((l, i) => (
+          <span key={i}>{i > 0 && <br />}{l}</span>
+        ))}
+      </p>
     );
-  if (b.list) return <ol type={b.alpha ? 'a' : '1'}>{b.list.map((li) => <li key={li}>{li}</li>)}</ol>;
-  if (b.table)
+  }
+  if (b.parts) {
+    return (
+      <p>
+        {b.parts.map((x, i) =>
+          typeof x === 'string' ? <span key={i}>{x}</span> : <a key={i} href={x.href} target="_blank" rel="noreferrer">{x.text}</a>,
+        )}
+      </p>
+    );
+  }
+  if (b.source) {
+    return (
+      <p className="article__source">
+        <strong>Source:</strong>
+        {b.inline ? ' ' : <br />}
+        <a href={b.source} target="_blank" rel="noreferrer">{b.source}</a>
+      </p>
+    );
+  }
+  if (b.table) {
     return (
       <div className="table-wrap">
         <table>
@@ -31,74 +53,118 @@ function Block({ b }) {
         </table>
       </div>
     );
+  }
   return null;
 }
 
 export default function BlogPost() {
   const { slug } = useParams();
   const post = getPost(slug);
+  const [activeId, setActiveId] = useState('');
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     if (post) document.title = `${post.title} | Leena Ambwani & Associates`;
   }, [post]);
 
+  const headings = useMemo(() => (post ? post.body.filter((b) => b && b.heading).map((b) => ({ id: slugify(b.heading), label: b.heading })) : []), [post]);
+
+  // Highlight the contents entry for the section being read.
+  useEffect(() => {
+    if (headings.length < 2) return undefined;
+    const els = headings.map((h) => document.getElementById(h.id)).filter(Boolean);
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActiveId(e.target.id)),
+      { rootMargin: '-30% 0px -60% 0px' },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [headings]);
+
   if (!post) return <NotFound />;
-  const recent = posts.filter((p) => p.slug !== slug).slice(0, 4);
+  const more = posts.filter((p) => p.slug !== slug).slice(0, 3);
+  const url = typeof window !== 'undefined' ? window.location.href : '';
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch { /* clipboard unavailable */ }
+  };
+  const jump = (id) => (e) => {
+    e.preventDefault();
+    const el = document.getElementById(id);
+    if (el && window.__lenis) window.__lenis.scrollTo(el, { offset: -110 });
+    else el?.scrollIntoView({ behavior: 'smooth' });
+  };
 
   return (
     <>
-      <PageHero title={post.title} crumbs={[{ to: '/blog', label: 'Blog' }, { label: post.category }]} />
-      <section className="section">
-        <div className="container detail-layout">
-          <Reveal as="article" className="article">
-            <div className="article__meta">
-              <span className="chip"><FontAwesomeIcon icon={faFolderOpen} /> {post.category}</span>
-              <span><FontAwesomeIcon icon={faUserPen} /> CS Leena Ambwani</span>
-              <span><FontAwesomeIcon icon={faCalendar} /> {formatDate(post.date)}</span>
-            </div>
-            <div className="article__body">
-              {post.body.map((b, i) => <Block key={i} b={b} />)}
-            </div>
-            {post.source && (
-              <a className="article__source" href={post.source} target="_blank" rel="noreferrer">
-                <FontAwesomeIcon icon={faArrowUpRightFromSquare} /> View official source
-              </a>
-            )}
-            <Link to="/blog" className="link-arrow article__back">
-              <FontAwesomeIcon icon={faArrowLeft} /> Back to all posts
-            </Link>
-          </Reveal>
+      <PageHero
+        title={post.title}
+        label={`(${post.category})`}
+        crumbs={[{ to: '/blog', label: 'Blog' }, { label: post.category }]}
+        media={(categoryImages[post.category] || img.bookcase).src}
+        mediaAlt={(categoryImages[post.category] || img.bookcase).alt}
+      />
 
-          <aside className="detail-side">
-            <Reveal className="side-card" from="left">
-              <h3>Recent Posts</h3>
-              <ul className="recent-list">
-                {recent.map((p) => (
-                  <li key={p.slug}>
-                    <Link to={`/blog/${p.slug}`}>
-                      <strong>{p.title}</strong>
-                      <span><FontAwesomeIcon icon={faCalendar} /> {formatDate(p.date)}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-            <Reveal className="side-card" from="left" delay={0.1}>
-              <h3>Categories</h3>
-              <div className="tag-cloud">
-                {categories.map((c) => (
-                  <span key={c} className="chip">{c}</span>
-                ))}
+      <section className="ag-section">
+        <div className="container ag-article">
+          <div className="ag-article__meta">
+            <span className="ag-voice__avatar">LA</span>
+            <div className="ag-article__author">
+              <strong>{site.founder}</strong>
+            </div>
+            <span className="ag-article__dot">{formatDate(post.date)}</span>
+            <div className="ag-share">
+              <button type="button" onClick={copy} aria-label="Copy link">
+                <Ico icon={copied ? faCheck : faLink} />
+              </button>
+              <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`} target="_blank" rel="noreferrer" aria-label="Share on LinkedIn">
+                <Ico icon={faLinkedinIn} />
+              </a>
+              <a href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(post.title)}`} target="_blank" rel="noreferrer" aria-label="Share on X">
+                <Ico icon={faXTwitter} />
+              </a>
+              <a href={`mailto:?subject=${encodeURIComponent(post.title)}&body=${encodeURIComponent(url)}`} aria-label="Share by email">
+                <Ico icon={faEnvelope} />
+              </a>
+            </div>
+          </div>
+
+          <div className={`ag-article__grid ${headings.length >= 2 ? 'has-toc' : ''}`}>
+            {headings.length >= 2 && (
+              <nav className="ag-toc" aria-label="Contents">
+                <h4>Contents</h4>
+                <ul>
+                  {headings.map((h) => (
+                    <li key={h.id}>
+                      <a href={`#${h.id}`} onClick={jump(h.id)} className={activeId === h.id ? 'is-active' : ''}>{h.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
+            <Reveal as="article" className="article">
+              <div className="article__body">
+                {post.body.map((b, i) => <Block key={i} b={b} />)}
               </div>
+              <Link to="/blog" className="ag-arrow ag-article__back">
+                <Ico icon={faArrowLeft} /> Back to all notes
+              </Link>
             </Reveal>
-            <Reveal className="side-card side-card--contact" from="left" delay={0.15}>
-              <h3>Have a question on this?</h3>
-              <p>Our Company Secretaries can advise on how this update affects your business.</p>
-              <Link to="/contact-us" className="btn btn--light btn--sm">Contact Us <FontAwesomeIcon icon={faArrowRight} /></Link>
-            </Reveal>
-          </aside>
+          </div>
         </div>
       </section>
+
+      <section className="ag-section ag-paper">
+        <div className="container">
+          <AgHead num="03" label="More notes" link={{ to: '/blog', label: 'All notes' }} />
+          <Rows variant="journal" items={more.map((p) => ({ to: `/blog/${p.slug}`, num: formatDate(p.date), title: p.title, meta: [p.category] }))} />
+        </div>
+      </section>
+
       <CtaBand />
     </>
   );

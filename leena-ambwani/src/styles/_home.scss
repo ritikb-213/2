@@ -34,7 +34,7 @@
     margin-bottom: 22px;
     em {
       font-style: italic;
-      background: linear-gradient(90deg, #a9ccff, $white);
+      background: linear-gradient(90deg, #b9c8ee, $white);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -61,7 +61,7 @@
       color: $white;
       background: rgba($white, 0.08);
       border: 1px solid rgba($white, 0.14);
-      svg { color: #8fd0ff; font-size: 0.75rem; }
+      svg { color: #aabdee; font-size: 0.75rem; }
     }
   }
 
@@ -86,7 +86,7 @@
     width: 44%;
     color: $white;
     font-family: $font-heading;
-    svg { font-size: 1.4rem; color: #9cc3ff; margin-bottom: 8px; }
+    svg { font-size: 1.4rem; color: #aabdee; margin-bottom: 8px; }
     p { font-size: clamp(0.95rem, 2vw, 1.5rem); line-height: 1.35; margin-bottom: 10px; }
     span { font-family: $font-body; font-size: clamp(0.65rem, 1.2vw, 0.82rem); opacity: 0.8; }
   }
@@ -267,7 +267,6 @@
   overflow: hidden;
   box-shadow: $shadow-lg;
   img { width: 100%; height: auto; transition: transform 1.2s $ease; }
-  &:hover img { transform: scale(1.05); }
 }
 
 .lead-quote {
@@ -303,14 +302,13 @@
     bottom: 0;
     height: 3px;
     background: linear-gradient(90deg, $navy, $blue-400);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.5s $ease;
+    opacity: 0;
+    transition: opacity 0.5s $ease;
   }
   &:hover {
     @include card-hover;
-    &::before { transform: scaleX(1); }
-    .promise-card__icon { background: $navy; color: $white; transform: rotate(-6deg) scale(1.05); }
+    &::before { opacity: 1; }
+    .promise-card__icon { background: $navy; color: $white; }
   }
   &__num {
     position: absolute;
@@ -339,7 +337,6 @@
     padding: 14px 0;
     border-bottom: 1px dashed $line;
     transition: transform 0.35s $ease;
-    &:hover { transform: translateX(6px); }
   }
   &__num { font-family: $font-heading; font-weight: 700; color: $blue; font-size: 1.1rem; min-width: 28px; }
   strong { display: block; color: $ink; }
@@ -385,10 +382,9 @@
   color: rgba($white, 0.78);
   transition: transform 0.45s $ease, background 0.45s $ease, border-color 0.45s $ease;
   &:hover {
-    transform: translateY(-8px);
+
     background: rgba($white, 0.1);
-    border-color: rgba(#9cc3ff, 0.5);
-    .mission-card__icon { transform: scale(1.08) rotate(6deg); }
+    border-color: rgba(#aabdee, 0.5);
   }
   h3 { color: $white; margin-bottom: 12px; }
   p { margin: 0; font-size: 0.95rem; }
@@ -423,11 +419,11 @@
   transition: transform 0.35s $ease, background 0.35s $ease, color 0.35s $ease, border-color 0.35s;
   svg { color: $blue; transition: color 0.35s; }
   &:hover {
-    transform: translateY(-4px);
+
     background: $navy;
     border-color: $navy;
     color: $white;
-    svg { color: #9cc3ff; }
+    svg { color: #aabdee; }
   }
 }
 
@@ -493,10 +489,10 @@
     font-size: 0.92rem;
     transition: transform 0.35s $ease, border-color 0.35s, box-shadow 0.35s;
     > svg:first-child { color: $blue; }
-    &:hover { transform: translateY(-3px); border-color: rgba($blue, 0.4); box-shadow: $shadow; color: $navy; }
+    &:hover { border-color: rgba($blue, 0.4); box-shadow: $shadow; color: $navy; }
   }
   &__arrow { margin-left: auto; font-size: 0.8rem; opacity: 0.4; transition: transform 0.3s $ease, opacity 0.3s; }
-  a:hover &__arrow { opacity: 1; transform: translateX(4px); }
+  a:hover &__arrow { opacity: 1; }
 }
 
 // ---------- Quote band ----------

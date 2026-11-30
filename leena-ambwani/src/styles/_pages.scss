@@ -31,11 +31,11 @@
     gap: 18px;
     padding: 18px 20px;
     &:hover {
-      transform: translateX(6px);
+
       border-color: rgba($blue, 0.35);
       box-shadow: $shadow;
       .scope-list__num { background: $navy; color: $white; }
-      .scope-list__check { opacity: 1; transform: scale(1); }
+      .scope-list__check { opacity: 1; }
     }
   }
   &__num {
@@ -57,9 +57,8 @@
     margin-top: 11px;
     color: $blue;
     opacity: 0;
-    transform: scale(0.5);
-    transition: opacity 0.35s $ease, transform 0.35s $ease;
-    @media (hover: none) { opacity: 1; transform: none; }
+    transition: opacity 0.35s $ease;
+    @media (hover: none) { opacity: 1; }
   }
 }
 
@@ -93,8 +92,8 @@
     line-height: 1.4;
     small { display: block; color: $muted; font-weight: 500; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 2px; }
     svg { color: $navy; transition: transform 0.3s $ease; flex: none; }
-    &:hover { @include card-hover; color: $navy; svg { transform: translateX(-4px); } }
-    &--next { justify-content: flex-end; text-align: right; &:hover svg { transform: translateX(4px); } }
+    &:hover { @include card-hover; color: $navy; }
+    &--next { justify-content: flex-end; text-align: right; }
   }
 }
 
@@ -129,8 +128,8 @@
   color: $white;
   font-weight: 600;
   font-size: 0.92rem;
-  svg { color: #9cc3ff; }
-  &:hover { color: #9cc3ff; }
+  svg { color: #aabdee; }
+  &:hover { color: #aabdee; }
 }
 
 .side-nav {
@@ -151,8 +150,8 @@
     line-height: 1.45;
     transition: background 0.3s, color 0.3s, transform 0.3s $ease;
     svg { margin-top: 3px; color: $blue; }
-    &:hover { background: $ice; color: $navy; transform: translateX(3px); }
-    &.is-active { background: $navy; color: $white; svg { color: #9cc3ff; } }
+    &:hover { background: $ice; color: $navy; }
+    &.is-active { background: $navy; color: $white; svg { color: #aabdee; } }
   }
 }
 
@@ -274,7 +273,7 @@
   }
   &:hover {
     @include card-hover;
-    .contact-card__icon { background: $navy; color: $white; &::after { transform: rotate(180deg); } }
+    .contact-card__icon { background: $navy; color: $white; }
   }
 }
 
