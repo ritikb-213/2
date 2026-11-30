@@ -1,0 +1,35 @@
+// Brand palette — derived from the original site's navy (#002B6D) and logo.
+$navy: #002b6d;
+$navy-900: #001637;
+$navy-800: #001f4f;
+$navy-600: #0a3d8f;
+$blue: #1f63c6;
+$blue-400: #4d8fe8;
+$sky: #e9f1fc;
+$ice: #f5f8fd;
+$white: #ffffff;
+
+$ink: #142036;
+$text: #3f4a5e;
+$muted: #6b7489;
+$line: #dfe6f1;
+
+$font-heading: 'Playfair Display', Georgia, 'Times New Roman', serif;
+$font-body: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+
+$radius-sm: 10px;
+$radius: 16px;
+$radius-lg: 26px;
+
+$shadow-sm: 0 2px 8px rgba(0, 27, 70, 0.06);
+$shadow: 0 12px 32px -10px rgba(0, 27, 70, 0.18);
+$shadow-lg: 0 30px 60px -20px rgba(0, 27, 70, 0.32);
+
+$ease: cubic-bezier(0.22, 1, 0.36, 1);
+$header-h: 84px;
+$container: 1200px;
+
+$bp-sm: 576px;
+$bp-md: 768px;
+$bp-lg: 992px;
+$bp-xl: 1200px;

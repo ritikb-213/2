@@ -1,0 +1,403 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// ---------- Detail layout (service + blog post) ----------
+.detail-layout {
+  display: grid;
+  gap: 48px;
+  @include up($bp-lg) {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 56px;
+    align-items: start;
+  }
+}
+
+.detail-side {
+  display: grid;
+  gap: 24px;
+  @include up($bp-lg) { position: sticky; top: 96px; }
+}
+
+.scope-list {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  li {
+    @include card;
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 18px 20px;
+    &:hover {
+      transform: translateX(6px);
+      border-color: rgba($blue, 0.35);
+      box-shadow: $shadow;
+      .scope-list__num { background: $navy; color: $white; }
+      .scope-list__check { opacity: 1; transform: scale(1); }
+    }
+  }
+  &__num {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: $sky;
+    color: $navy;
+    font-weight: 700;
+    font-size: 0.85rem;
+    transition: background 0.35s $ease, color 0.35s $ease;
+  }
+  &__text { flex: 1; color: $ink; padding-top: 7px; line-height: 1.6; }
+  &__check {
+    flex: none;
+    margin-top: 11px;
+    color: $blue;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: opacity 0.35s $ease, transform 0.35s $ease;
+    @media (hover: none) { opacity: 1; transform: none; }
+  }
+}
+
+.note {
+  display: flex;
+  gap: 14px;
+  margin-top: 24px;
+  padding: 18px 20px;
+  border-radius: $radius-sm;
+  background: $ice;
+  border-left: 4px solid $blue;
+  font-size: 0.92rem;
+  svg { color: $blue; margin-top: 5px; flex: none; }
+  p { margin: 0; }
+}
+
+.pager {
+  display: grid;
+  gap: 14px;
+  margin-top: 48px;
+  @include up($bp-sm) { grid-template-columns: 1fr 1fr; }
+  &__item {
+    @include card;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 20px;
+    color: $ink;
+    font-weight: 600;
+    font-size: 0.92rem;
+    line-height: 1.4;
+    small { display: block; color: $muted; font-weight: 500; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 2px; }
+    svg { color: $navy; transition: transform 0.3s $ease; flex: none; }
+    &:hover { @include card-hover; color: $navy; svg { transform: translateX(-4px); } }
+    &--next { justify-content: flex-end; text-align: right; &:hover svg { transform: translateX(4px); } }
+  }
+}
+
+.side-card {
+  @include card;
+  padding: 28px;
+  h3 { font-size: 1.2rem; margin-bottom: 18px; }
+  &--contact {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(150deg, $navy, $navy-600);
+    border: 0;
+    color: rgba($white, 0.8);
+    h3 { color: $white; margin-bottom: 10px; }
+    p { font-size: 0.92rem; }
+    .btn { margin-top: 14px; }
+  }
+  &__bigicon {
+    position: absolute;
+    right: -16px;
+    top: -10px;
+    font-size: 7rem;
+    color: rgba($white, 0.06);
+  }
+}
+
+.side-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  color: $white;
+  font-weight: 600;
+  font-size: 0.92rem;
+  svg { color: #9cc3ff; }
+  &:hover { color: #9cc3ff; }
+}
+
+.side-nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  a {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 10px 12px;
+    border-radius: $radius-sm;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: $text;
+    line-height: 1.45;
+    transition: background 0.3s, color 0.3s, transform 0.3s $ease;
+    svg { margin-top: 3px; color: $blue; }
+    &:hover { background: $ice; color: $navy; transform: translateX(3px); }
+    &.is-active { background: $navy; color: $white; svg { color: #9cc3ff; } }
+  }
+}
+
+// ---------- Article ----------
+.article {
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 22px;
+    padding-bottom: 22px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid $line;
+    font-size: 0.88rem;
+    color: $muted;
+    svg { margin-right: 6px; }
+  }
+  &__body {
+    font-size: 1.05rem;
+    line-height: 1.85;
+    color: $text;
+    h3 { margin: 8px 0 18px; font-size: 1.4rem; }
+    ol { padding-left: 1.4em; margin: 0 0 1.2em; display: grid; gap: 10px; }
+    li::marker { color: $blue; font-weight: 700; }
+  }
+  &__source {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    padding: 12px 18px;
+    border-radius: 999px;
+    background: $sky;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: $navy;
+    &:hover { background: $navy; color: $white; }
+  }
+  &__back { display: flex; margin-top: 36px; width: fit-content; }
+}
+
+.article-quote {
+  margin: 28px 0;
+  padding: 28px 28px 24px;
+  border-radius: $radius;
+  background: $ice;
+  border-left: 4px solid $navy;
+  svg { color: $blue; font-size: 1.3rem; margin-bottom: 10px; }
+  p { font-family: $font-heading; font-size: 1.15rem; line-height: 1.6; color: $ink; font-style: italic; }
+  cite { font-style: normal; font-weight: 700; color: $navy; font-size: 0.9rem; }
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border-radius: $radius;
+  border: 1px solid $line;
+  table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  th { background: $navy; color: $white; text-align: left; padding: 14px 16px; font-weight: 600; }
+  td { padding: 14px 16px; border-top: 1px solid $line; vertical-align: top; }
+  @include down($bp-md) {
+    thead { display: none; }
+    tr, td { display: block; }
+    td {
+      border: 0;
+      border-bottom: 1px solid $line;
+      &::before { content: attr(data-label); display: block; font-size: 0.75rem; font-weight: 700; color: $navy; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+    }
+  }
+}
+
+.recent-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  li + li { border-top: 1px solid $line; }
+  a {
+    display: block;
+    padding: 14px 0;
+    strong { display: block; color: $ink; font-size: 0.92rem; line-height: 1.45; margin-bottom: 4px; transition: color 0.3s; }
+    span { font-size: 0.78rem; color: $muted; svg { margin-right: 4px; } }
+    &:hover strong { color: $blue; }
+  }
+}
+
+.tag-cloud { display: flex; flex-wrap: wrap; gap: 8px; }
+
+// ---------- Contact ----------
+.contact-cards {
+  display: grid;
+  gap: 22px;
+  margin-bottom: 64px;
+  @include up($bp-md) { grid-template-columns: repeat(3, 1fr); }
+}
+
+.contact-card {
+  @include card;
+  padding: 34px 28px;
+  text-align: center;
+  h3 { margin-bottom: 12px; }
+  &__icon {
+    @include icon-badge(64px);
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    position: relative;
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 1px dashed rgba($navy, 0.25);
+      transition: transform 0.8s $ease;
+    }
+  }
+  &__body {
+    display: grid;
+    gap: 2px;
+    font-size: 0.95rem;
+    a { font-weight: 600; color: $navy; word-break: break-word; &:hover { color: $blue; } }
+  }
+  &:hover {
+    @include card-hover;
+    .contact-card__icon { background: $navy; color: $white; &::after { transform: rotate(180deg); } }
+  }
+}
+
+.contact-layout {
+  display: grid;
+  gap: 40px;
+  @include up($bp-lg) { grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: stretch; }
+}
+
+.contact-form-wrap {
+  @include card;
+  padding: 36px 28px;
+  @include up($bp-md) { padding: 48px; }
+  h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin-bottom: 28px; }
+}
+
+.contact-form { display: grid; gap: 18px; .btn { justify-self: start; margin-top: 6px; } }
+
+.form-row {
+  display: grid;
+  gap: 18px;
+  @include up($bp-sm) { grid-template-columns: 1fr 1fr; }
+}
+
+.field {
+  position: relative;
+  input,
+  textarea,
+  select {
+    width: 100%;
+    padding: 24px 16px 10px;
+    border: 1.5px solid $line;
+    border-radius: 12px;
+    background: $ice;
+    font: 500 0.98rem $font-body;
+    color: $ink;
+    transition: border-color 0.3s, background 0.3s, box-shadow 0.3s;
+    resize: vertical;
+    &:focus { outline: 0; border-color: $blue; background: $white; box-shadow: 0 0 0 4px rgba($blue, 0.1); }
+  }
+  select { appearance: none; cursor: pointer; background-image: linear-gradient(45deg, transparent 50%, $navy 50%), linear-gradient(135deg, $navy 50%, transparent 50%); background-position: calc(100% - 22px) 55%, calc(100% - 16px) 55%; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 40px; }
+  label {
+    position: absolute;
+    left: 17px;
+    top: 17px;
+    font-size: 0.95rem;
+    color: $muted;
+    pointer-events: none;
+    transform-origin: left top;
+    transition: transform 0.25s $ease, color 0.25s;
+    span { color: $blue; }
+  }
+  input:focus + label,
+  textarea:focus + label,
+  &.is-filled label,
+  input:not(:placeholder-shown) + label {
+    transform: translateY(-10px) scale(0.78);
+    color: $navy;
+    font-weight: 600;
+  }
+  small { display: block; margin-top: 6px; color: #b42318; font-size: 0.8rem; }
+  &.has-error input,
+  &.has-error textarea { border-color: #e5484d; background: #fff7f7; }
+}
+
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.contact-form .btn:disabled {
+  cursor: wait;
+  opacity: 0.8;
+  transform: none;
+}
+
+.form-error {
+  display: flex;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #fff4f4;
+  border: 1px solid #f5c2c2;
+  color: #8a1c1c;
+  font-size: 0.9rem;
+  > svg { margin-top: 4px; flex: none; }
+  p { margin: 0; }
+  a { color: #8a1c1c; font-weight: 600; text-decoration: underline; }
+}
+
+.form-success {
+  text-align: center;
+  padding: 24px 0;
+  > svg { font-size: 3rem; color: #16a34a; margin-bottom: 16px; }
+  p { color: $muted; }
+}
+
+.map-wrap {
+  position: relative;
+  min-height: 420px;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  box-shadow: $shadow;
+  border: 1px solid $line;
+  iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: saturate(0.85); }
+  &__card {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    padding: 16px 18px;
+    border-radius: $radius;
+    background: rgba($white, 0.95);
+    backdrop-filter: blur(8px);
+    box-shadow: $shadow;
+    > svg { @include icon-badge(44px); background: $navy; color: $white; padding: 12px; }
+    strong { display: block; color: $ink; font-size: 0.95rem; }
+    span { font-size: 0.84rem; color: $muted; }
+  }
+}

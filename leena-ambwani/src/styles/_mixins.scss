@@ -1,0 +1,50 @@
+@use 'variables' as *;
+
+@mixin up($bp) {
+  @media (min-width: $bp) {
+    @content;
+  }
+}
+
+@mixin down($bp) {
+  @media (max-width: ($bp - 0.02px)) {
+    @content;
+  }
+}
+
+@mixin focus-ring {
+  outline: 3px solid rgba($blue-400, 0.55);
+  outline-offset: 3px;
+}
+
+@mixin card {
+  background: $white;
+  border: 1px solid $line;
+  border-radius: $radius;
+  box-shadow: $shadow-sm;
+  transition: transform 0.45s $ease, box-shadow 0.45s $ease, border-color 0.45s $ease;
+}
+
+@mixin card-hover {
+  transform: translateY(-6px);
+  box-shadow: $shadow;
+  border-color: rgba($blue, 0.35);
+}
+
+@mixin icon-badge($size: 56px) {
+  width: $size;
+  height: $size;
+  flex: 0 0 $size;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: linear-gradient(135deg, $sky, #dbe8fb);
+  color: $navy;
+  font-size: $size * 0.4;
+  transition: background 0.4s $ease, color 0.4s $ease, transform 0.4s $ease;
+}
+
+@mixin dotted-bg($color: rgba($white, 0.08)) {
+  background-image: radial-gradient($color 1px, transparent 1px);
+  background-size: 22px 22px;
+}
