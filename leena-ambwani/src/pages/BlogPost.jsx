@@ -103,7 +103,7 @@ export default function BlogPost() {
     <>
       <PageHero
         title={post.title}
-        label={`(${post.category})`}
+        label={post.category}
         crumbs={[{ to: '/blog', label: 'Blog' }, { label: post.category }]}
         media={(categoryImages[post.category] || img.bookcase).src}
         mediaAlt={(categoryImages[post.category] || img.bookcase).alt}

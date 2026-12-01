@@ -22,7 +22,7 @@ export default function Services() {
     <>
       <PageHero
         title="*Services*"
-        label={`(${services.length})`}
+        label="Services"
         text={about.servicesIntro}
         crumbs={[{ label: 'Services' }]}
       />

@@ -31,7 +31,7 @@ export default function ServiceDetail() {
     <>
       <PageHero
         title={service.title}
-        label={`(${String(idx + 1).padStart(2, '0')}) Service`}
+        label="Service"
         crumbs={[{ to: '/services', label: 'Services' }, { label: service.title }]}
         media={serviceImages[idx % serviceImages.length].src}
         mediaAlt={serviceImages[idx % serviceImages.length].alt}

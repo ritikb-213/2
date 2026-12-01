@@ -13,7 +13,7 @@ export default function Tools() {
     <>
       <PageHero
         title="Compliance *tools*"
-        label="(03) Free for every visitor"
+        label="Free for every visitor"
         text="See your upcoming ROC due dates, estimate late filing fees and book a consultation — all in one place."
         crumbs={[{ label: 'Compliance Tools' }]}
         icon={<Ico icon={faCalendarCheck} />}
