@@ -92,7 +92,7 @@ export default function Contact() {
     <>
       <PageHero
         title="Contact *Us*"
-        label="(01)"
+        label="Contact Us"
         crumbs={[{ label: 'Contact Us' }]}
       />
 

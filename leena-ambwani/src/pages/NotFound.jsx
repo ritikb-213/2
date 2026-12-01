@@ -6,7 +6,7 @@ import PageHero from '../components/PageHero';
 export default function NotFound() {
   return (
     <>
-      <PageHero title="Page *not found*" label="(404)" text="The page you’re looking for doesn’t exist or has moved." crumbs={[{ label: '404' }]} />
+      <PageHero title="Page *not found*" label="Page not found" text="The page you’re looking for doesn’t exist or has moved." crumbs={[{ label: '404' }]} />
       <section className="ag-section ag-404">
         <div className="container">
           <strong className="hatch-grad ag-404__num" aria-hidden="true">404</strong>

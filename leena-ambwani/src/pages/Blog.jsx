@@ -24,7 +24,7 @@ export default function Blog() {
     <>
       <PageHero
         title="*Blog*"
-        label={`(${String(posts.length).padStart(2, '0')}) Posts`}
+        label="Posts"
         crumbs={[{ label: 'Blog' }]}
       />
 
