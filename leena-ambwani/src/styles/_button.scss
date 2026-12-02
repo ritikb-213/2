@@ -160,9 +160,19 @@ button {
     --btn-glow: #{rgba($blue-400, 0.28)};
     background-image: linear-gradient(95deg, $white 0%, $white 45%, #e8effc 80%, #dbe6fa 100%);
 
+    .btn__chip {
+      background: rgba($navy, 0.1);
+      color: $navy;
+      box-shadow: none;
+    }
+
     &:hover {
       border-color: rgba($white, 0.95);
       color: $navy;
+
+      .btn__chip {
+        background: rgba($navy, 0.16);
+      }
     }
   }
 
@@ -206,10 +216,14 @@ button {
     padding: 10px 18px;
     font-size: 0.88rem;
 
+    &:has(.btn__chip) {
+      padding: 7px 8px 7px 18px;
+    }
+
     .btn__chip {
-      width: 30px;
-      height: 30px;
-      font-size: 0.95rem;
+      width: 28px;
+      height: 28px;
+      font-size: 0.9rem;
     }
   }
 

@@ -2,11 +2,11 @@ import { Ico } from '../components/icons';
 import { faQuoteLeft } from '../components/icons';
 import { img, fieldHover, serviceHover } from '../data/images';
 import PageHero from '../components/PageHero';
-import { Reveal, Stagger, StaggerItem } from '../components/Reveal';
-import Icon from '../components/Icon';
+import { Reveal } from '../components/Reveal';
 import Counter from '../components/Counter';
 import CtaBand from '../components/CtaBand';
 import Mission from '../components/Mission';
+import ClientsTimeline from '../components/ClientsTimeline';
 import { AgHead, FieldList, Kicker, Rows, StatsRow } from '../components/Ag';
 import { useContent } from '../context/useContent';
 import Editable from '../components/Editable';
@@ -59,7 +59,7 @@ export default function About() {
         <section className="ag-section ag-section--flush">
           <div className="container ag-stagger">
             <div className="ag-stagger__text">
-              <span className="ag-label"><i>(01)</i> Who We Are</span>
+              <span className="ag-label">Who We Are</span>
               <h2 className="ag-h2">Who We <em className="key">Are</em></h2>
               <p className="ag-lead ag-lead--dark">{about.intro}</p>
             </div>
@@ -87,7 +87,7 @@ export default function About() {
         </div>
       </section>
 
-      <Mission num="03" />
+      <Mission />
 
       {/* Fields of law */}
       <section className="ag-section">
@@ -147,18 +147,11 @@ export default function About() {
       </section>
 
       {/* Clients */}
-      <section className="ag-section">
-        <div className="container">
-          <AgHead num="05" label="Our clientele">{about.clients}</AgHead>
-          <Stagger className="ag-clients" stagger={0.04}>
-            {clientTypes.map((c) => (
-              <StaggerItem key={c.label} className="ag-client">
-                <Icon name={c.icon} />
-                <span>{c.label}</span>
-              </StaggerItem>
-            ))}
-          </Stagger>
-        </div>
+      <section className="ag-section ag-section--timeline">
+        <ClientsTimeline
+          items={clientTypes}
+          header={<AgHead label="Our clientele">{about.clients}</AgHead>}
+        />
       </section>
 
       <CtaBand />

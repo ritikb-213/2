@@ -21,8 +21,8 @@ export function ArrowLink({ to, href, children, light, ...rest }) {
   return to ? <Link to={to} className={cls} {...rest}>{inner}</Link> : <a href={href} className={cls} {...rest}>{inner}</a>;
 }
 
-/** Section head: "(NN) Label" on the left, intro + link on the right. */
-export function AgHead({ num, label, children, link, light }) {
+/** Section head: label on the left, intro + link on the right. */
+export function AgHead({ label, children, link, light }) {
   return (
     <motion.div
       className={`ag-head ${light ? 'ag-head--light' : ''}`}
@@ -31,7 +31,7 @@ export function AgHead({ num, label, children, link, light }) {
       viewport={{ once: true, amount: 0.4 }}
       transition={{ duration: 0.9, ease }}
     >
-      <span className={`ag-label ${light ? 'ag-label--light' : ''}`}>{num && <i>({num})</i>} {label}</span>
+      <span className={`ag-label ${light ? 'ag-label--light' : ''}`}>{label}</span>
       {(children || link) && (
         <div className="ag-head__aside">
           {children && <p>{children}</p>}

@@ -108,7 +108,7 @@ export const defaultComponents = {
   toolsOverview: {
     headingFirst: 'Smart',
     headingAccent: 'tools',
-    meta: '(04) — free for every visitor',
+    meta: 'Free for every visitor',
     circleLabel: 'All tools',
     circleTo: '/compliance-tools',
     cards: [

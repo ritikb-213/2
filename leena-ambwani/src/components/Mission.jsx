@@ -5,7 +5,7 @@ import { useContent } from '../context/useContent';
 import Editable from './Editable';
 
 /** "Our Mission": the three statements from the live site, on glass cards over the dark surface. */
-export default function Mission({ num = '03' }) {
+export default function Mission() {
   const { components } = useContent();
   const missionData = components.mission;
 
@@ -15,7 +15,7 @@ export default function Mission({ num = '03' }) {
         <div className="ag-hero__glow" aria-hidden="true" />
         <div className="container">
           <div className="ag-split-row is-light ag-split-row--solo">
-            <SplitTitle light first={missionData.headingFirst} accent={missionData.headingAccent} meta={`(${num})`} />
+            <SplitTitle light first={missionData.headingFirst} accent={missionData.headingAccent} />
           </div>
           <Stagger className="ag-mission__grid">
             {missionData.items.map((m, i) => (

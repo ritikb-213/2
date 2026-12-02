@@ -352,14 +352,14 @@ body { background: $surface-white; }
 }
 @keyframes ico-spin { to { transform: rotate(360deg); } }
 
-:is(a, button, .ag-glass, .ag-fields__row, .ag-client, .mega-item, .ag-side-list li, .ag-pill, .ag-awards__list li):is(:hover, :focus-visible) .ico:not(.ico--spin) {
+:is(a, button, .ag-glass, .ag-fields__row, .ag-serve__card, .mega-item, .ag-side-list li, .ag-pill, .ag-awards__list li):is(:hover, :focus-visible) .ico:not(.ico--spin) {
   stroke-width: 1.9;
 }
 // Icon badges (rounded squares / circles that hold an icon) grow slightly heavier strokes and a soft glow.
-.ag-glass__icon, .ag-side-dark__icon, .mega-item__icon, .ag-tool__badge, .ag-awards__icon {
+.ag-glass__icon, .ag-side-dark__icon, .mega-item__icon, .ag-tool__badge, .ag-awards__icon, .ag-serve__card-icon {
   .ico { font-size: 1.15em; }
 }
 .ag-glass:hover .ag-glass__icon { box-shadow: 0 0 0 5px rgba(#6f8fe0, 0.16), 0 10px 28px -10px rgba(29, 72, 184, 0.7); }
-.ag-client:hover .ico { filter: drop-shadow(0 0 6px rgba(#aabdee, 0.7)); }
+.ag-serve__card:hover .ag-serve__card-icon .ico { filter: none; }
 
 @media (prefers-reduced-motion: reduce) { .ico--spin { animation-duration: 2.4s; } }
