@@ -9,7 +9,7 @@ import logo from '../assets/images/logo.png';
 import Icon from './Icon';
 import Button from './Button';
 import { introDelay } from './Preloader';
-import { useContent } from '../context/ContentContext';
+import { useContent } from '../context/useContent';
 import { img } from '../data/images';
 
 export default function Header() {

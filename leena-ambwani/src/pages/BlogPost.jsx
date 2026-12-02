@@ -10,7 +10,7 @@ import { AgHead, Rows } from '../components/Ag';
 import NotFound from './NotFound';
 import { formatDate } from '../data/posts';
 import { categoryImages, img } from '../data/images';
-import { useContent } from '../context/ContentContext';
+import { useContent } from '../context/useContent';
 
 const slugify = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 

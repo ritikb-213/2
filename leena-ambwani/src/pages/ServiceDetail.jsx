@@ -10,7 +10,7 @@ import CtaBand from '../components/CtaBand';
 import { AgHead, Rows } from '../components/Ag';
 import NotFound from './NotFound';
 import { serviceImages, serviceHover } from '../data/images';
-import { useContent } from '../context/ContentContext';
+import { useContent } from '../context/useContent';
 
 export default function ServiceDetail() {
   const { slug } = useParams();
@@ -47,7 +47,7 @@ export default function ServiceDetail() {
             </AgHead>
             <Stagger as="ol" className="ag-scope" stagger={0.04}>
               {service.items.map((item, i) => (
-                <StaggerItem as="li" key={item}>
+                <StaggerItem as="li" key={`${item}-${i}`}>
                   <span className="ag-scope__num">{String(i + 1).padStart(2, '0')}</span>
                   <span className="ag-scope__text">{item}</span>
                 </StaggerItem>

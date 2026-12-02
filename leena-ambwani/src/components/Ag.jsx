@@ -96,8 +96,8 @@ export function StatsRow({ items, kicker }) {
     <div className="ag-stats-wrap">
       {kicker && <div className="ag-center"><Kicker>{kicker}</Kicker></div>}
       <Stagger className="ag-stats">
-        {items.map((s) => (
-          <StaggerItem key={s.label} className="ag-stat">
+        {items.map((s, i) => (
+          <StaggerItem key={`${s.label}-${i}`} className="ag-stat">
             <strong className="hatch-grad">
               {typeof s.value === 'number' ? <Counter to={s.value} suffix={s.suffix} /> : s.value}
               {s.unit && <small>{s.unit}</small>}
@@ -152,7 +152,7 @@ export function CursorImage({ images, active }) {
     <div className={`cursor-image ${active !== null ? 'is-on' : ''}`} ref={ref} aria-hidden="true">
       <div className="cursor-image__disc">
         {images.map((im, i) => (
-          <img key={im.hover || i} src={im.hover} alt="" className={i === active ? 'is-active' : ''} loading="lazy" />
+          <img key={`${im.hover || 'img'}-${i}`} src={im.hover} alt="" className={i === active ? 'is-active' : ''} loading="lazy" />
         ))}
       </div>
     </div>,
@@ -176,7 +176,7 @@ export function Rows({ items, variant = 'svc' }) {
           const RowTag = it.to ? Link : 'div';
           return (
             <motion.li
-              key={it.to || it.title}
+              key={`${it.to || 'row'}-${it.title || i}-${i}`}
               initial={{ opacity: 0.12 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true, amount: 0.3 }}
@@ -197,7 +197,7 @@ export function Rows({ items, variant = 'svc' }) {
                 {it.text && <span className="ag-row__text">{it.text}</span>}
                 {it.meta && (
                   <span className="ag-row__meta">
-                    {it.meta.map((m) => <span key={m}>{m}</span>)}
+                    {it.meta.map((m, mi) => <span key={`${m}-${mi}`}>{m}</span>)}
                   </span>
                 )}
                 {it.photo && <img className="ag-row__thumb" src={it.photo.thumb} alt={it.photo.alt} loading="lazy" />}
@@ -219,7 +219,7 @@ export function FieldList({ items }) {
     <div className={`ag-fields ${active !== null ? 'is-hovering' : ''}`} onMouseLeave={() => setActive(null)}>
       <Stagger as="ol" className="ag-fields__list" stagger={0.06}>
         {items.map((it, i) => (
-          <StaggerItem as="li" key={it.label}>
+          <StaggerItem as="li" key={`${it.label}-${i}`}>
             <div className="ag-fields__row" tabIndex={0} onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)} onBlur={() => setActive(null)}>
               <span className="ag-fields__num">{String(i + 1).padStart(2, '0')}</span>
               <span className="ag-fields__thumb"><img src={it.photo.thumb} alt={it.photo.alt} loading="lazy" /></span>

@@ -50,8 +50,18 @@ body { background: $surface-white; }
 .ag-process-wrap .container,
 .ag-voice .container { position: relative; z-index: 1; }
 
-// Ribbons sit on the colour of the section before them (paper on Home).
-.ribbons { background: $surface-paper; }
+// Ribbons merge cleanly into the bottom of the section before them (paper on Home)
+// in both light and dark modes, with no separate top-left glow seam.
+.ag-services {
+  padding-bottom: 48px;
+  @include down($bp-md) { padding-bottom: 28px; }
+}
+
+.ribbons,
+.ribbons.ribbons--paper {
+  background: $surface-paper;
+  background-image: none;
+}
 
 // ---------- Photo cards (tools, featured note) ----------
 .ag-tool__art--photo {
@@ -130,24 +140,58 @@ body { background: $surface-white; }
   z-index: 1000;
   display: grid;
   place-items: center;
+  padding: 24px;
   background:
-    radial-gradient(40% 50% at 50% 60%, rgba(#2a57cc, 0.35), transparent 70%),
+    radial-gradient(60% 50% at 50% 55%, rgba(#2a57cc, 0.35), transparent 70%),
     $surface-dark;
   transition: transform 0.8s cubic-bezier(0.76, 0, 0.24, 1);
   &.is-lifting { transform: translateY(-100%); pointer-events: none; }
   &.is-lifting &__inner { opacity: 0; }
-  &__inner { display: grid; justify-items: center; gap: 22px; animation: pre-in 0.5s $e both; transition: opacity 0.35s; }
-  &__logo { padding: 10px 20px; border-radius: 999px; background: $white; img { height: 44px; width: auto; display: block; } }
+  &__inner {
+    width: 100%;
+    max-width: 460px;
+    display: grid;
+    justify-items: center;
+    gap: 20px;
+    text-align: center;
+    animation: pre-in 0.5s $e both;
+    transition: opacity 0.35s;
+    @include down($bp-sm) { gap: 16px; }
+  }
+  &__logo {
+    padding: 10px 20px;
+    border-radius: 999px;
+    background: $white;
+    max-width: 100%;
+    img { height: 44px; width: auto; max-width: 100%; display: block; object-fit: contain; }
+    @include down($bp-sm) {
+      padding: 8px 16px;
+      img { height: 34px; }
+    }
+  }
   &__bar {
     position: relative;
-    width: 220px;
+    width: min(220px, 70%);
     height: 2px;
     overflow: hidden;
     border-radius: 2px;
     background: rgba($white, 0.12);
     i { position: absolute; inset: 0; background: linear-gradient(90deg, #1d48b8, #a4b6e2, #eef1f7); transform-origin: 0 50%; animation: pre-bar linear both; }
   }
-  &__tag { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba($white, 0.6); }
+  &__tag {
+    max-width: 100%;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    line-height: 1.5;
+    text-align: center;
+    text-transform: uppercase;
+    color: rgba($white, 0.72);
+    @include down($bp-sm) {
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+    }
+  }
 }
 @keyframes pre-in { from { opacity: 0; transform: translateY(14px); } }
 @keyframes pre-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }

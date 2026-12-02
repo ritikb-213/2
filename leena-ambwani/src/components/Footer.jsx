@@ -5,7 +5,7 @@ import { faArrowRight } from './icons';
 import { faFacebookF, faLinkedinIn } from './icons';
 import logo from '../assets/images/logo.png';
 import Button from './Button';
-import { useContent } from '../context/ContentContext';
+import { useContent } from '../context/useContent';
 import Editable from './Editable';
 
 function useIstTime() {
@@ -46,7 +46,7 @@ export default function Footer() {
             <div className="ag-footer__col">
               <h4>Firm</h4>
               <ul>
-                {nav.map((n) => <li key={n.to}><Link to={n.to}>{n.label}</Link></li>)}
+                {nav.map((n, i) => <li key={`${n.to}-${i}`}><Link to={n.to}>{n.label}</Link></li>)}
               </ul>
             </div>
 
@@ -76,7 +76,7 @@ export default function Footer() {
             <p>{site.address.join(' ')}</p>
             <div className="ag-footer__lines">
               <a href={`mailto:${site.email}`}>{site.email}</a>
-              {site.phones.map((p) => <a key={p.href} href={p.href}>{p.label}</a>)}
+              {site.phones.map((p, i) => <a key={`${p.href}-${i}`} href={p.href}>{p.label}</a>)}
             </div>
           </div>
 

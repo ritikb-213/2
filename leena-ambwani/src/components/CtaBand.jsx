@@ -4,7 +4,7 @@ import { faArrowRight, faPhone } from './icons';
 import { Reveal } from './Reveal';
 import RotatingBadge from './RotatingBadge';
 import Button from './Button';
-import { useContent } from '../context/ContentContext';
+import { useContent } from '../context/useContent';
 import Editable from './Editable';
 
 const ease = [0.22, 1, 0.36, 1];

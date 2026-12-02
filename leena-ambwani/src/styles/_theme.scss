@@ -38,12 +38,17 @@ html[data-theme='dark'] {
     color: $dark-text;
   }
 
-  .ag-paper,
-  .ribbons,
-  .ribbons.ribbons--paper {
+  .ag-paper {
     background:
       radial-gradient(46% 70% at 0% 0%, rgba(#6f8fe0, 0.15), transparent 70%),
       $dark-paper;
+  }
+
+  // Ribbons merge directly into the bottom of the paper section above them
+  // with no separate top-left glow seam.
+  .ribbons,
+  .ribbons.ribbons--paper {
+    background: $dark-paper;
   }
 
   .ag-dark,
@@ -518,7 +523,7 @@ html[data-theme='dark'] {
     color: var(--btn-fg);
     border-color: rgba(#9bb7ff, 0.45);
     background-image: linear-gradient(95deg, #102a74 0%, #173a9c 45%, #2554d4 100%);
-    box-shadow: 0 10px 26px -12px rgba(#000, 0.7), 0 0 0 1px rgba(#6f98ff, 0.14);
+    box-shadow: none;
     text-shadow: 0 1px 2px rgba(#04091a, 0.45);
 
     .btn__chip {
@@ -531,7 +536,7 @@ html[data-theme='dark'] {
     &:hover {
       color: var(--btn-hover-fg);
       border-color: rgba(#dbe6fa, 0.78);
-      box-shadow: 0 14px 32px -10px rgba(#1d48b8, 0.85), 0 0 0 1px rgba(#9bb7ff, 0.35);
+      box-shadow: none;
 
       .btn__chip {
         background: rgba($white, 0.3);
@@ -548,7 +553,7 @@ html[data-theme='dark'] {
     color: var(--btn-fg);
     border-color: rgba($white, 0.9);
     background-image: linear-gradient(95deg, $white 0%, $white 45%, #e8effc 80%, #dbe6fa 100%);
-    box-shadow: 0 12px 28px -12px rgba(#000, 0.55);
+    box-shadow: none;
     text-shadow: none;
 
     .btn__chip {
@@ -560,7 +565,7 @@ html[data-theme='dark'] {
     &:hover {
       border-color: $white;
       color: $navy;
-      box-shadow: 0 14px 32px -10px rgba(#aabdee, 0.45);
+      box-shadow: none;
 
       .btn__chip {
         background: rgba($navy, 0.18);
@@ -582,7 +587,7 @@ html[data-theme='dark'] {
     &:hover {
       border-color: $white;
       color: $white;
-      box-shadow: 0 12px 28px -12px rgba(#000, 0.6);
+      box-shadow: none;
     }
   }
 
@@ -611,13 +616,13 @@ html[data-theme='dark'] {
     color: $white;
     border: 1px solid rgba(#9bb7ff, 0.48);
     background-image: linear-gradient(95deg, #102a74 0%, #193fa8 42%, #2959d9 78%, #193fa8 100%);
-    box-shadow: 0 12px 30px -12px rgba(#000, 0.75), 0 0 0 1px rgba(#6f98ff, 0.16);
+    box-shadow: none;
     text-shadow: 0 1px 2px rgba(#04091a, 0.45);
 
     &:hover {
       color: $white;
       border-color: rgba(#dbe6fa, 0.78);
-      box-shadow: 0 16px 34px -10px rgba(#2554d4, 0.8), 0 0 0 1px rgba(#9bb7ff, 0.36);
+      box-shadow: none;
     }
   }
 

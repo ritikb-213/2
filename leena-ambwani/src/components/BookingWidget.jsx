@@ -7,7 +7,7 @@ import {
 } from './icons';
 import Icon from './Icon';
 import Button from './Button';
-import { useContent } from '../context/ContentContext';
+import { useContent } from '../context/useContent';
 import { sendForm, isValidEmail, isValidPhone } from '../lib/web3forms';
 
 const modes = [
