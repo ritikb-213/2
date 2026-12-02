@@ -8,7 +8,7 @@ import Counter from '../components/Counter';
 import CtaBand from '../components/CtaBand';
 import Mission from '../components/Mission';
 import { AgHead, FieldList, Kicker, Rows, StatsRow } from '../components/Ag';
-import { useContent } from '../context/ContentContext';
+import { useContent } from '../context/useContent';
 import Editable from '../components/Editable';
 
 // The eight services the live About page lists (label, service page).

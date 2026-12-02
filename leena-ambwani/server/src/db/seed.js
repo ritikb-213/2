@@ -260,7 +260,7 @@ export function buildDefaultComponents() {
         description: 'provides a diverse assortment of services to businesses from inception to dissolution.',
         ctaLabel: 'Book a consultation',
         ctaTo: '/compliance-tools#book',
-        wordmark: 'LEENA AMBWANI',
+        wordmark: 'CS LEENA AMBWANI',
       },
     },
     {
@@ -380,6 +380,33 @@ export async function ensureSeeded() {
   for (const c of defaults) {
     const json = JSON.stringify(c.data);
     insertComponent.run(c.key, c.label, c.category, c.description, json, json, adminId);
+  }
+
+  // Upgrade legacy footer wordmark default without overwriting custom admin edits.
+  const footerRow = db.prepare('SELECT data, default_data FROM components WHERE key = ?').get('footer');
+  if (footerRow) {
+    try {
+      const parsedData = JSON.parse(footerRow.data);
+      const parsedDefault = JSON.parse(footerRow.default_data);
+      let changed = false;
+      if (parsedData.wordmark === 'LEENA AMBWANI') {
+        parsedData.wordmark = 'CS LEENA AMBWANI';
+        changed = true;
+      }
+      if (parsedDefault.wordmark === 'LEENA AMBWANI') {
+        parsedDefault.wordmark = 'CS LEENA AMBWANI';
+        changed = true;
+      }
+      if (changed) {
+        db.prepare('UPDATE components SET data = ?, default_data = ? WHERE key = ?').run(
+          JSON.stringify(parsedData),
+          JSON.stringify(parsedDefault),
+          'footer',
+        );
+      }
+    } catch {
+      // ignore malformed custom JSON
+    }
   }
 
   // 3. Seed services if empty.

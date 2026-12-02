@@ -9,7 +9,7 @@ import CtaBand from '../components/CtaBand';
 import { ArrowLink, Rows, RiseLine } from '../components/Ag';
 import { formatDate, excerptOf } from '../data/posts';
 import { img } from '../data/images';
-import { useContent } from '../context/ContentContext';
+import { useContent } from '../context/useContent';
 
 const catIcon = { RBI: faLandmark, SEBI: faChartLine, 'Current Affairs': faScaleBalanced, 'Companies Act,2013': faBuildingColumns, 'Indirect Tax': faReceipt };
 

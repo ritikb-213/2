@@ -5,7 +5,7 @@ import { Ico } from './icons';
 import {
   faComments, faXmark, faPaperPlane, faPhone, faEnvelope, faUserTie, faArrowRight, faMinus,
 } from './icons';
-import { useContent } from '../context/ContentContext';
+import { useContent } from '../context/useContent';
 import { cmsApi } from '../lib/cmsApi';
 
 const has = (q, words) => words.some((w) => q.includes(w));

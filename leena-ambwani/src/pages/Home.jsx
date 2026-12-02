@@ -19,7 +19,7 @@ import Ribbons from '../components/Ribbons';
 import ScrollText from '../components/ScrollText';
 import RotatingBadge from '../components/RotatingBadge';
 import { FieldList, Kicker, ParallaxImg, Rows, UnfoldFrame } from '../components/Ag';
-import { useContent } from '../context/ContentContext';
+import { useContent } from '../context/useContent';
 import Editable from '../components/Editable';
 import { formatDate } from '../data/posts';
 import { schedule } from '../data/compliance';
@@ -144,8 +144,8 @@ function Manifesto() {
         <ScrollText text={m.text} className="ag-manifesto__text" />
         <Link to={m.linkTo} className="ag-dash">{m.linkLabel}</Link>
         <Stagger className="ag-stats">
-          {stats.map((s) => (
-            <StaggerItem key={s.label} className="ag-stat">
+          {stats.map((s, i) => (
+            <StaggerItem key={`${s.label}-${i}`} className="ag-stat">
               <strong className="hatch-grad"><Counter to={s.value} suffix={s.suffix} /></strong>
               <p><b>{s.label}</b></p>
             </StaggerItem>
@@ -208,8 +208,8 @@ function Tools() {
           </Link>
         </div>
         <div className="ag-work__grid">
-          {cards.map((c) => (
-            <Reveal key={c.title} className="ag-tool" from="up">
+          {cards.map((c, idx) => (
+            <Reveal key={`${c.title}-${idx}`} className="ag-tool" from="up">
               <Link to={c.to} className="ag-tool__art ag-tool__art--photo">
                 <img src={c.image} alt={c.imageAlt || c.title} loading="lazy" />
                 <span className="ag-tool__shade" aria-hidden="true" />
@@ -350,8 +350,8 @@ function Clients() {
           </div>
         </div>
         <Stagger className="ag-clients" stagger={0.04}>
-          {ct.items.map((c) => (
-            <StaggerItem key={c.label} className="ag-client">
+          {ct.items.map((c, i) => (
+            <StaggerItem key={`${c.label}-${i}`} className="ag-client">
               <Icon name={c.icon} />
               <span>{c.label}</span>
             </StaggerItem>

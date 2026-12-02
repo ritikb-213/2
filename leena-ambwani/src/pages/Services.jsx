@@ -6,7 +6,7 @@ import { Reveal } from '../components/Reveal';
 import CtaBand from '../components/CtaBand';
 import { AgHead, Rows } from '../components/Ag';
 import { serviceHover } from '../data/images';
-import { useContent } from '../context/ContentContext';
+import { useContent } from '../context/useContent';
 
 export default function Services() {
   const [query, setQuery] = useState('');

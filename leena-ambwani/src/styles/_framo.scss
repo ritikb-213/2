@@ -589,10 +589,12 @@ h1 em, h2 em, h3 em {
   position: relative;
   margin-top: 56px;
   font-weight: 800;
-  font-size: clamp(2.6rem, 9.6vw, 8.6rem);
-  letter-spacing: -0.06em;
+  font-size: clamp(1.75rem, 8.2vw, 7.4rem);
+  letter-spacing: -0.055em;
   line-height: 0.9;
   white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
   text-align: center;
   opacity: 0.5;
   user-select: none;

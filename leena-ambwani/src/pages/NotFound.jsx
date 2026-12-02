@@ -2,7 +2,7 @@ import { Ico } from '../components/icons';
 import { faArrowLeft, faArrowRight } from '../components/icons';
 import PageHero from '../components/PageHero';
 import Button from '../components/Button';
-import { useContent } from '../context/ContentContext';
+import { useContent } from '../context/useContent';
 
 export default function NotFound() {
   const { components } = useContent();

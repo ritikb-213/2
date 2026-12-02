@@ -7,7 +7,7 @@ import LateFeeCalculator from '../components/LateFeeCalculator';
 import BookingWidget from '../components/BookingWidget';
 import CtaBand from '../components/CtaBand';
 import { AgHead, SplitTitle } from '../components/Ag';
-import { useContent } from '../context/ContentContext';
+import { useContent } from '../context/useContent';
 
 export default function Tools() {
   const { components } = useContent();

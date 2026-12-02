@@ -11,7 +11,7 @@ import BookingWidget from '../components/BookingWidget';
 import { MaskHeading } from '../components/SectionTitle';
 import { RevealImage, SplitTitle } from '../components/Ag';
 import { img } from '../data/images';
-import { useContent } from '../context/ContentContext';
+import { useContent } from '../context/useContent';
 import Editable from '../components/Editable';
 import { sendForm, isValidEmail, isValidPhone } from '../lib/web3forms';
 

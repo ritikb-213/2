@@ -1,7 +1,7 @@
 import { Stagger, StaggerItem } from './Reveal';
 import Icon from './Icon';
 import { SplitTitle } from './Ag';
-import { useContent } from '../context/ContentContext';
+import { useContent } from '../context/useContent';
 import Editable from './Editable';
 
 /** "Our Mission": the three statements from the live site, on glass cards over the dark surface. */
