@@ -10,6 +10,18 @@
       content="Leena Ambwani & Associates — Practicing Company Secretaries in Ahmedabad, registered with ICSI. Company registration, ROC compliance, XBRL, FEMA, SEBI, trademark and corporate law advisory."
     />
     <title>CS Leena Ambwani | Company Secretary in Ahmedabad</title>
+    <script>
+      (() => {
+        try {
+          const t = localStorage.getItem('laa-theme');
+          const theme = t === 'dark' ? 'dark' : 'light';
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+          const m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute('content', theme === 'dark' ? '#070c22' : '#002b6d');
+        } catch {}
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

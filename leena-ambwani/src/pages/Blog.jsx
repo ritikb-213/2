@@ -7,14 +7,18 @@ import PageHero from '../components/PageHero';
 import { Reveal } from '../components/Reveal';
 import CtaBand from '../components/CtaBand';
 import { ArrowLink, Rows, RiseLine } from '../components/Ag';
-import { posts, categories, formatDate, latestPost, excerptOf } from '../data/posts';
+import { formatDate, excerptOf } from '../data/posts';
 import { img } from '../data/images';
+import { useContent } from '../context/ContentContext';
 
 const catIcon = { RBI: faLandmark, SEBI: faChartLine, 'Current Affairs': faScaleBalanced, 'Companies Act,2013': faBuildingColumns, 'Indirect Tax': faReceipt };
 
 export default function Blog() {
   const [cat, setCat] = useState('All');
-  const featured = latestPost();
+  const { components, posts } = useContent();
+  const hero = components.pageHeroes.blog;
+  const categories = [...new Set(posts.map((p) => p.category))];
+  const featured = [...posts].sort((a, b) => b.date.localeCompare(a.date))[0];
   const list = cat === 'All' ? posts : posts.filter((p) => p.category === cat);
   const words = featured.title.split(' ');
   const accent = words.slice(-2).join(' ');
@@ -23,8 +27,8 @@ export default function Blog() {
   return (
     <>
       <PageHero
-        title="*Blog*"
-        label="Posts"
+        title={hero.title}
+        label={hero.label}
         crumbs={[{ label: 'Blog' }]}
       />
 
@@ -35,7 +39,7 @@ export default function Blog() {
           <div className="ag-feature">
             <Reveal className="ag-feature__art" from="none">
               <Link to={`/blog/${featured.slug}`} className="ag-tool__art ag-tool__art--photo" aria-label={featured.title}>
-                <img src={img.bookcase.sm} alt={img.bookcase.alt} loading="lazy" />
+                <img src={featured.imageSlot || hero.featuredImage || img.bookcase.sm} alt={hero.featuredImageAlt || img.bookcase.alt} loading="lazy" />
                 <span className="ag-tool__shade" aria-hidden="true" />
                 <span className="ag-tool__badge"><Ico icon={catIcon[featured.category] || faNewspaper} /></span>
                 <span className="ag-tool__chip"><i /> {featured.category}</span>

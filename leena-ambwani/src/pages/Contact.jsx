@@ -5,17 +5,17 @@ import {
   faArrowRight, faCircleCheck, faSpinner, faTriangleExclamation, faPaperPlane, faCalendarCheck,
 } from '../components/icons';
 import PageHero from '../components/PageHero';
+import Button from '../components/Button';
 import { Reveal } from '../components/Reveal';
 import BookingWidget from '../components/BookingWidget';
 import { MaskHeading } from '../components/SectionTitle';
 import { RevealImage, SplitTitle } from '../components/Ag';
 import { img } from '../data/images';
-import { site } from '../data/site';
-import { services } from '../data/services';
+import { useContent } from '../context/ContentContext';
+import Editable from '../components/Editable';
 import { sendForm, isValidEmail, isValidPhone } from '../lib/web3forms';
 
 const empty = { name: '', email: '', phone: '', service: '', comments: '' };
-const topics = ['General enquiry', ...services.slice(0, 11).map((s) => s.title)];
 
 function validate(v) {
   const e = {};
@@ -38,6 +38,11 @@ function useIstTime() {
 }
 
 export default function Contact() {
+  const { components, services } = useContent();
+  const site = components.siteSettings;
+  const hero = components.pageHeroes.contact;
+  const cp = components.contactPage;
+  const topics = ['General enquiry', ...services.slice(0, 11).map((s) => s.title)];
   const [values, setValues] = useState(empty);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle'); // idle | sending | sent | error
@@ -91,15 +96,15 @@ export default function Contact() {
   return (
     <>
       <PageHero
-        title="Contact *Us*"
-        label="Contact Us"
+        title={hero.title}
+        label={hero.label}
         crumbs={[{ label: 'Contact Us' }]}
       />
 
       <section className="ag-section">
         <div className="container ag-contact">
           <div className="ag-contact__main">
-            <MaskHeading text="Contact *Us*" className="ag-h2 ag-contact__title" />
+            <MaskHeading text={cp.formHeading} className="ag-h2 ag-contact__title" />
 
             <div className="filter-bar filter-bar--left form-tabs" role="tablist" aria-label="Contact options">
               {[['enquiry', 'Send an enquiry', faPaperPlane], ['book', 'Book a consultation', faCalendarCheck]].map(([k, l, ic]) => (
@@ -117,7 +122,7 @@ export default function Contact() {
                     <Ico icon={faCircleCheck} />
                     <h3>Thank you — your enquiry has been sent</h3>
                     <p>Our team will get back to you shortly. For anything urgent, call us on {site.phones[0].label}.</p>
-                    <button className="btn btn--outline btn--sm" onClick={() => setStatus('idle')}>Send another enquiry</button>
+                    <Button variant="outline" size="sm" onClick={() => setStatus('idle')}>Send another enquiry</Button>
                   </motion.div>
                 ) : (
                   <motion.form key="form" className="contact-form" onSubmit={submit} noValidate exit={{ opacity: 0 }}>
@@ -152,9 +157,9 @@ export default function Contact() {
                       </div>
                     )}
                     <div className="ag-contact__send">
-                      <button type="submit" className="btn btn--grad" disabled={status === 'sending'} aria-busy={status === 'sending'}>
+                      <Button type="submit" variant="grad" disabled={status === 'sending'} aria-busy={status === 'sending'}>
                         {status === 'sending' ? <>Sending… <Ico icon={faSpinner} spin /></> : <>Send enquiry <span className="btn__chip"><Ico icon={faArrowRight} /></span></>}
-                      </button>
+                      </Button>
                       
                     </div>
                   </motion.form>
@@ -164,7 +169,7 @@ export default function Contact() {
           </div>
 
           <aside className="ag-lines">
-            <span className="ag-label"><i>(02)</i> Contact Us</span>
+            <span className="ag-label"><i>(02)</i> {cp.sidebarLabel}</span>
             <dl>
               <div><dt>Email Us</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
               {site.phones.map((p, i) => (
@@ -177,18 +182,19 @@ export default function Contact() {
       </section>
 
       {/* Office */}
-      <section className="ag-dark ag-office">
+      <Editable componentKey="contactPage" label="Office & Location">
+        <section className="ag-dark ag-office">
         <div className="ag-hero__glow" aria-hidden="true" />
         <div className="container">
           <div className="ag-split-row is-light">
-            <SplitTitle light first="Our" accent="Location" meta="(03)" />
+            <SplitTitle light first={cp.officeHeadingFirst} accent={cp.officeHeadingAccent} meta="(03)" />
           </div>
           <div className="ag-office__grid">
-            <RevealImage src={img.conference.src} alt={img.conference.alt} className="ag-office__img" />
+            <RevealImage src={cp.officeImage || img.conference.src} alt={cp.officeImageAlt || img.conference.alt} className="ag-office__img" />
             <div className="ag-office__info">
               <div className="ag-office__top">
                 <div>
-                  <h3>Location</h3>
+                  <h3>{cp.officeCardTitle}</h3>
                 </div>
                 <div className="ag-office__clock">
                   <strong className="hatch-grad">{time}</strong>
@@ -212,6 +218,7 @@ export default function Contact() {
           </div>
         </div>
       </section>
+      </Editable>
     </>
   );
 }

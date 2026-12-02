@@ -5,16 +5,18 @@ import { faArrowLeft, faArrowRight, faPhone, faEnvelope } from '../components/ic
 import PageHero from '../components/PageHero';
 import { Reveal, Stagger, StaggerItem } from '../components/Reveal';
 import Icon from '../components/Icon';
+import Button from '../components/Button';
 import CtaBand from '../components/CtaBand';
 import { AgHead, Rows } from '../components/Ag';
 import NotFound from './NotFound';
-import { services, getService } from '../data/services';
-import { site } from '../data/site';
 import { serviceImages, serviceHover } from '../data/images';
+import { useContent } from '../context/ContentContext';
 
 export default function ServiceDetail() {
   const { slug } = useParams();
-  const service = getService(slug);
+  const { components, services } = useContent();
+  const site = components.siteSettings;
+  const service = services.find((s) => s.slug === slug);
 
   useEffect(() => {
     if (service) document.title = `${service.title} | Leena Ambwani & Associates`;
@@ -33,7 +35,7 @@ export default function ServiceDetail() {
         title={service.title}
         label="Service"
         crumbs={[{ to: '/services', label: 'Services' }, { label: service.title }]}
-        media={serviceImages[idx % serviceImages.length].src}
+        media={service.imageSlot || serviceImages[idx % serviceImages.length].src}
         mediaAlt={serviceImages[idx % serviceImages.length].alt}
       />
 
@@ -72,9 +74,9 @@ export default function ServiceDetail() {
               <h3>Contact <em className="key">Us</em></h3>
               <a href={site.phones[0].href} className="ag-side-dark__line"><Ico icon={faPhone} /> {site.phones[0].label}</a>
               <a href={`mailto:${site.email}`} className="ag-side-dark__line"><Ico icon={faEnvelope} /> {site.email}</a>
-              <Link to="/contact-us" className="btn btn--grad">
+              <Button to="/contact-us" variant="grad">
                 Contact Us <span className="btn__chip"><Ico icon={faArrowRight} /></span>
-              </Link>
+              </Button>
             </Reveal>
             <Reveal className="ag-side-list" from="none" delay={0.1}>
               <h4>Services</h4>

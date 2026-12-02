@@ -25,3 +25,5 @@ dist-ssr
 
 # Local env (contains form access key)
 .env
+server/.env
+server/storage

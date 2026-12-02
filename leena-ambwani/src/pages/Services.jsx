@@ -5,25 +5,27 @@ import PageHero from '../components/PageHero';
 import { Reveal } from '../components/Reveal';
 import CtaBand from '../components/CtaBand';
 import { AgHead, Rows } from '../components/Ag';
-import { services } from '../data/services';
 import { serviceHover } from '../data/images';
-import { about } from '../data/site';
+import { useContent } from '../context/ContentContext';
 
 export default function Services() {
   const [query, setQuery] = useState('');
+  const { components, services } = useContent();
+  const hero = components.pageHeroes.services;
+  const about = components.about;
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return services;
     return services.filter((s) => [s.title, ...s.items, ...s.keywords].some((t) => t.toLowerCase().includes(q)));
-  }, [query]);
+  }, [query, services]);
 
   return (
     <>
       <PageHero
-        title="*Services*"
-        label="Services"
-        text={about.servicesIntro}
+        title={hero.title}
+        label={hero.label}
+        text={hero.text || about.servicesIntro}
         crumbs={[{ label: 'Services' }]}
       />
 
@@ -57,7 +59,7 @@ export default function Services() {
                 to: `/services/${s.slug}`,
                 num: String(services.indexOf(s) + 1).padStart(2, '0'),
                 title: s.title,
-                photo: serviceHover[s.slug],
+                photo: s.imageSlot ? { hover: s.imageSlot, thumb: s.imageSlot } : serviceHover[s.slug],
                 meta: [`${s.items.length} ${s.items.length === 1 ? 'service' : 'services'} listed`],
               }))}
             />

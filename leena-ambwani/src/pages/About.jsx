@@ -8,8 +8,8 @@ import Counter from '../components/Counter';
 import CtaBand from '../components/CtaBand';
 import Mission from '../components/Mission';
 import { AgHead, FieldList, Kicker, Rows, StatsRow } from '../components/Ag';
-import { about, clientTypes, practiceAreas, site, vision } from '../data/site';
-import { services, totalServiceItems } from '../data/services';
+import { useContent } from '../context/ContentContext';
+import Editable from '../components/Editable';
 
 // The eight services the live About page lists (label, service page).
 const aboutServices = [
@@ -24,15 +24,24 @@ const aboutServices = [
 ];
 
 export default function About() {
+  const { components, services } = useContent();
+  const site = components.siteSettings;
+  const about = components.about;
+  const vision = components.manifesto.text;
+  const practiceAreas = components.practiceAreas.items;
+  const clientTypes = components.clientTypes.items;
+  const hero = components.pageHeroes.about;
+  const totalServiceItems = services.reduce((n, s) => n + s.items.length, 0);
+
   return (
     <>
       <PageHero
-        title="About *us*"
-        label="About"
-        text={about.heading}
+        title={hero.title}
+        label={hero.label}
+        text={hero.text || about.heading}
         crumbs={[{ label: 'About' }]}
-        media={img.boardroom.src}
-        mediaAlt={img.boardroom.alt}
+        media={about.aboutHeroImage || hero.image || img.boardroom.src}
+        mediaAlt={about.aboutHeroImageAlt || hero.imageAlt || img.boardroom.alt}
       />
 
       {/* Vision quote (live: the founder's vision statement) */}
@@ -46,24 +55,26 @@ export default function About() {
       </section>
 
       {/* Who We Are */}
-      <section className="ag-section ag-section--flush">
-        <div className="container ag-stagger">
-          <div className="ag-stagger__text">
-            <span className="ag-label"><i>(01)</i> Who We Are</span>
-            <h2 className="ag-h2">Who We <em className="key">Are</em></h2>
-            <p className="ag-lead ag-lead--dark">{about.intro}</p>
+      <Editable componentKey="about" label="About Content">
+        <section className="ag-section ag-section--flush">
+          <div className="container ag-stagger">
+            <div className="ag-stagger__text">
+              <span className="ag-label"><i>(01)</i> Who We Are</span>
+              <h2 className="ag-h2">Who We <em className="key">Are</em></h2>
+              <p className="ag-lead ag-lead--dark">{about.intro}</p>
+            </div>
+            <Reveal className="ag-stagger__media" from="none">
+              <div className="ag-about__frame ag-about__frame--photo">
+                <img src={about.aboutLibraryImage || img.library.sm} alt={about.aboutLibraryImageAlt || img.library.alt} loading="lazy" />
+              </div>
+              <div className="ag-about__float">
+                <strong className="hatch-grad">{about.badgeTitle}</strong>
+                <span>{about.badgeText}</span>
+              </div>
+            </Reveal>
           </div>
-          <Reveal className="ag-stagger__media" from="none">
-            <div className="ag-about__frame ag-about__frame--photo">
-              <img src={img.library.sm} alt={img.library.alt} loading="lazy" />
-            </div>
-            <div className="ag-about__float">
-              <strong className="hatch-grad">ICSI</strong>
-              <span>Registered with the Institute of Company Secretaries of India</span>
-            </div>
-          </Reveal>
-        </div>
-      </section>
+        </section>
+      </Editable>
 
       {/* Our Quality Promise to Our Clientele (the live heading over these paragraphs) */}
       <section className="ag-section ag-paper">

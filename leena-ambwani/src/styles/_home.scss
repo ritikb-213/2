@@ -204,7 +204,6 @@
   &--reverse .split__media { @include down($bp-lg) { order: -1; } }
   .muted { color: $muted; }
   h2 { margin-bottom: 20px; }
-  .btn { margin-top: 12px; }
 }
 
 .about-visual {

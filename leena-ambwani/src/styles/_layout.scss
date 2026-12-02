@@ -88,10 +88,6 @@
     .is-scrolled & { height: 70px; }
     @include down($bp-md) { height: 68px; }
   }
-  &__cta {
-    white-space: nowrap;
-    @include down($bp-xl) { display: none; }
-  }
 }
 
 .brand {
@@ -134,21 +130,6 @@
   }
 }
 
-.burger {
-  display: none;
-  width: 46px;
-  height: 46px;
-  border: 0;
-  border-radius: 12px;
-  background: $navy;
-  color: $white;
-  font-size: 1.15rem;
-  cursor: pointer;
-  position: relative;
-  z-index: 102;
-  @include down($bp-lg) { display: grid; place-items: center; }
-}
-
 .mobile-backdrop {
   position: fixed;
   inset: 0;
@@ -178,17 +159,6 @@
     align-items: center;
     margin-bottom: 36px;
     span { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #aabdee; }
-    button {
-      width: 46px;
-      height: 46px;
-      border: 1px solid rgba($white, 0.25);
-      border-radius: 12px;
-      background: rgba($white, 0.08);
-      color: $white;
-      font-size: 1.15rem;
-      cursor: pointer;
-      &:hover { background: rgba($white, 0.18); }
-    }
   }
   ul { list-style: none; margin: 0; padding: 0; }
   li a {

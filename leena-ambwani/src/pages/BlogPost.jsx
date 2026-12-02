@@ -8,9 +8,9 @@ import { Reveal } from '../components/Reveal';
 import CtaBand from '../components/CtaBand';
 import { AgHead, Rows } from '../components/Ag';
 import NotFound from './NotFound';
-import { posts, getPost, formatDate } from '../data/posts';
-import { site } from '../data/site';
+import { formatDate } from '../data/posts';
 import { categoryImages, img } from '../data/images';
+import { useContent } from '../context/ContentContext';
 
 const slugify = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 
@@ -59,7 +59,9 @@ function Block({ b }) {
 
 export default function BlogPost() {
   const { slug } = useParams();
-  const post = getPost(slug);
+  const { components, posts } = useContent();
+  const site = components.siteSettings;
+  const post = posts.find((p) => p.slug === slug);
   const [activeId, setActiveId] = useState('');
   const [copied, setCopied] = useState(false);
 
@@ -105,7 +107,7 @@ export default function BlogPost() {
         title={post.title}
         label={post.category}
         crumbs={[{ to: '/blog', label: 'Blog' }, { label: post.category }]}
-        media={(categoryImages[post.category] || img.bookcase).src}
+        media={post.imageSlot || (categoryImages[post.category] || img.bookcase).src}
         mediaAlt={(categoryImages[post.category] || img.bookcase).alt}
       />
 

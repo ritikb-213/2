@@ -5,30 +5,67 @@ import { Ico } from './icons';
 import {
   faComments, faXmark, faPaperPlane, faPhone, faEnvelope, faUserTie, faArrowRight, faMinus,
 } from './icons';
-import { services } from '../data/services';
-import { site } from '../data/site';
-
-const quickReplies = [
-  'View all services',
-  'Register a company',
-  'Annual compliance',
-  'Upcoming due dates',
-  'Late fee calculator',
-  'Trademark help',
-  'FEMA / FDI',
-  'Office address',
-  'Book a consultation',
-  'Talk to an expert',
-];
-
-const greet = {
-  from: 'bot',
-  text: `Hello! I'm the ${site.short} assistant. I can point you to the right service, share our contact details or help you reach CS Leena Ambwani's team. What can I help you with?`,
-};
+import { useContent } from '../context/ContentContext';
+import { cmsApi } from '../lib/cmsApi';
 
 const has = (q, words) => words.some((w) => q.includes(w));
 
-function reply(raw) {
+function renderInlineBold(text) {
+  const parts = String(text).split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, idx) =>
+    part.startsWith('**') && part.endsWith('**')
+      ? <strong key={idx}>{part.slice(2, -2)}</strong>
+      : part,
+  );
+}
+
+function FormattedMessage({ text }) {
+  const lines = String(text || '').split('\n');
+  const blocks = [];
+  let listItems = [];
+
+  const flushList = () => {
+    if (listItems.length) {
+      blocks.push({ type: 'list', items: listItems });
+      listItems = [];
+    }
+  };
+
+  for (const raw of lines) {
+    const line = raw.trim();
+    if (!line) {
+      flushList();
+      continue;
+    }
+    if (/^[-*•]\s+/.test(line)) {
+      listItems.push(line.replace(/^[-*•]\s+/, ''));
+    } else {
+      flushList();
+      blocks.push({ type: 'p', text: line });
+    }
+  }
+  flushList();
+
+  return (
+    <div className="msg__content">
+      {blocks.map((b, i) =>
+        b.type === 'list' ? (
+          <ul key={i}>
+            {b.items.map((item, j) => (
+              <li key={j}>{renderInlineBold(item)}</li>
+            ))}
+          </ul>
+        ) : (
+          <p key={i} className={b.text.startsWith('Note:') ? 'msg__note' : undefined}>
+            {renderInlineBold(b.text)}
+          </p>
+        ),
+      )}
+    </div>
+  );
+}
+
+function reply(raw, services, site) {
   const q = raw.toLowerCase().trim();
 
   if (/^(hi|hii+|hello|hey|namaste|good (morning|afternoon|evening))\b/.test(q) && q.length < 25) {
@@ -114,9 +151,12 @@ function reply(raw) {
 }
 
 export default function Assistant() {
+  const { components, services } = useContent();
+  const site = components.siteSettings;
+  const cfg = components.assistant;
   const [open, setOpen] = useState(false);
   const [teaser, setTeaser] = useState(false);
-  const [messages, setMessages] = useState([greet]);
+  const [messages, setMessages] = useState([{ from: 'bot', text: cfg.greeting }]);
   const [input, setInput] = useState('');
   const [typing, setTyping] = useState(false);
   const bodyRef = useRef(null);
@@ -159,16 +199,26 @@ export default function Assistant() {
     if (window.matchMedia('(max-width: 575px)').matches) setOpen(false);
   }, [pathname]);
 
-  const send = (text) => {
+  const send = async (text) => {
     const value = text.trim();
     if (!value || typing) return;
+    const historyPayload = messages.slice(-8).map((m) => ({
+      role: m.from === 'user' ? 'user' : 'assistant',
+      text: m.text,
+    }));
     setMessages((m) => [...m, { from: 'user', text: value }]);
     setInput('');
     setTyping(true);
-    setTimeout(() => {
-      setMessages((m) => [...m, { from: 'bot', ...reply(value) }]);
+
+    try {
+      const remote = await cmsApi.askAssistant(value, historyPayload);
+      setMessages((m) => [...m, { from: 'bot', ...remote }]);
+    } catch {
+      const local = reply(value, services, site);
+      setMessages((m) => [...m, { from: 'bot', ...local }]);
+    } finally {
       setTyping(false);
-    }, 650);
+    }
   };
 
   return (
@@ -187,8 +237,8 @@ export default function Assistant() {
             <header className="assistant__head">
               <span className="assistant__avatar"><Ico icon={faUserTie} /></span>
               <div>
-                <strong>LAA Assistant</strong>
-                <span><i className="dot" /> Automated help · replies instantly</span>
+                <strong>{cfg.title}</strong>
+                <span><i className="dot" /> {cfg.subtitle}</span>
               </div>
               <button className="assistant__icon-btn" onClick={() => setOpen(false)} aria-label="Minimise assistant">
                 <Ico icon={faMinus} />
@@ -204,8 +254,8 @@ export default function Assistant() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.3 }}
                 >
-                  <p>{m.text}</p>
-                  {m.links && (
+                  <FormattedMessage text={m.text} />
+                  {m.links?.length > 0 && (
                     <div className="msg__links">
                       {m.links.map((l) => (
                         <Link key={l.to} to={l.to}>{l.label} <Ico icon={faArrowRight} /></Link>
@@ -228,7 +278,7 @@ export default function Assistant() {
             </div>
 
             <div className="assistant__chips">
-              {quickReplies.map((q) => (
+              {cfg.quickReplies.map((q) => (
                 <button key={q} onClick={() => send(q)}>{q}</button>
               ))}
             </div>
@@ -244,9 +294,9 @@ export default function Assistant() {
                 ref={inputRef}
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="Ask about a service…"
+                placeholder="Ask about Corporate Law, CS or Finance…"
                 aria-label="Message"
-                maxLength={200}
+                maxLength={1000}
               />
               <button type="submit" aria-label="Send" disabled={!input.trim()}>
                 <Ico icon={faPaperPlane} />
@@ -265,7 +315,7 @@ export default function Assistant() {
             exit={{ opacity: 0, y: 10, scale: 0.9 }}
           >
             <button className="assistant__teaser-text" onClick={() => setOpen(true)}>
-              👋 Need help with company compliance? Ask me.
+              👋 {cfg.teaserText}
             </button>
             <button className="assistant__teaser-close" onClick={dismissTeaser} aria-label="Dismiss">
               <Ico icon={faXmark} />
@@ -283,7 +333,7 @@ export default function Assistant() {
         <span className="assistant__launcher-icon">
           <Ico icon={open ? faXmark : faComments} />
         </span>
-        <span className="assistant__launcher-label">{open ? 'Close' : 'Ask LAA Assistant'}</span>
+        <span className="assistant__launcher-label">{open ? 'Close' : cfg.launcherLabel}</span>
       </button>
     </div>
   );

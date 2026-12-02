@@ -7,15 +7,19 @@ import {
 } from './icons';
 import logo from '../assets/images/logo.png';
 import Icon from './Icon';
+import Button from './Button';
 import { introDelay } from './Preloader';
-import { nav, site } from '../data/site';
-import { services } from '../data/services';
+import { useContent } from '../context/ContentContext';
 import { img } from '../data/images';
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
+  const { components, services } = useContent();
+  const site = components.siteSettings;
+  const navigation = components.navigation;
+  const nav = navigation.links;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -72,11 +76,11 @@ export default function Header() {
                         </Link>
                       ))}
                     </div>
-                    <Link to="/compliance-tools" className="mega-feature" style={{ '--mega-img': `url(${img.justiceAlt.sm})` }}>
-                      <span className="mega-feature__tag">Free tools</span>
-                      <strong>Compliance <em>calendar</em></strong>
-                      <span>Live ROC due dates, a late-fee calculator and online booking.</span>
-                      <span className="mega-feature__go">Open tools <Ico icon={faArrowRight} /></span>
+                    <Link to={navigation.megaFeature.to} className="mega-feature" style={{ '--mega-img': `url(${navigation.megaFeature.image || img.justiceAlt.sm})` }}>
+                      <span className="mega-feature__tag">{navigation.megaFeature.tag}</span>
+                      <strong>{navigation.megaFeature.title}</strong>
+                      <span>{navigation.megaFeature.description}</span>
+                      <span className="mega-feature__go">{navigation.megaFeature.ctaLabel} <Ico icon={faArrowRight} /></span>
                     </Link>
                   </div>
                 </div>
@@ -88,9 +92,9 @@ export default function Header() {
             )}
           </nav>
 
-          <Link to="/compliance-tools#book" className="btn btn--sm navbar__cta">
-            Book Consultation <span className="btn__chip"><Ico icon={faArrowRight} /></span>
-          </Link>
+          <Button to={navigation.ctaTo} size="sm" className="navbar__cta">
+            {navigation.ctaLabel} <span className="btn__chip"><Ico icon={faArrowRight} /></span>
+          </Button>
 
           <button
             className={`burger ${open ? 'is-open' : ''}`}

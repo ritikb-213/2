@@ -123,23 +123,9 @@ h1 em, h2 em, h3 em {
     }
     @include down($bp-md) { height: 60px; padding: 0 8px 0 16px; .is-scrolled & { height: 60px; } }
   }
-  &__cta { padding: 8px 8px 8px 20px; }
 }
 
 .brand img { height: 44px; .is-scrolled & { height: 44px; } @include down($bp-md) { height: 38px; } }
-.burger { border-radius: 50%; width: 44px; height: 44px; }
-
-.btn__chip {
-  width: 30px;
-  height: 30px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: rgba($white, 0.18);
-  font-size: 0.8rem;
-  transition: background 0.4s $ease, box-shadow 0.4s $ease;
-  .btn:hover & { background: rgba($white, 0.3); box-shadow: 0 0 14px rgba(#e0e7f6, 0.8); }
-}
 
 // Heroes sit under the floating bar and get rounded bottom corners.
 .hero {

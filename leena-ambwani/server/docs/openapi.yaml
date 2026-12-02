@@ -1,0 +1,381 @@
+openapi: 3.0.3
+info:
+  title: Leena Ambwani & Associates CMS API
+  version: 1.0.0
+  description: >
+    Secure REST API for authenticating administrators, managing structured content for
+    every frontend component, managing services and blog posts, and uploading/replacing images.
+servers:
+  - url: http://localhost:5000
+    description: Local development server
+components:
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: laa_admin_token
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    ApiError:
+      type: object
+      properties:
+        ok:
+          type: boolean
+          example: false
+        error:
+          type: object
+          properties:
+            code:
+              type: string
+              example: VALIDATION_ERROR
+            message:
+              type: string
+paths:
+  /api/health:
+    get:
+      summary: Health check
+      responses:
+        '200':
+          description: Server healthy
+  /api/auth/login:
+    post:
+      summary: Admin login (sets HttpOnly JWT cookie)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email:
+                  type: string
+                  format: email
+                  example: admin@leenaambwani.com
+                password:
+                  type: string
+                  example: ChangeMeNow!123
+      responses:
+        '200':
+          description: Authenticated
+        '401':
+          description: Invalid credentials
+  /api/auth/logout:
+    post:
+      summary: Admin logout (clears HttpOnly cookie)
+      responses:
+        '200':
+          description: Logged out
+  /api/auth/me:
+    get:
+      summary: Get current authenticated admin user
+      security:
+        - cookieAuth: []
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Current user profile
+        '401':
+          description: Unauthorized
+  /api/auth/password:
+    put:
+      summary: Update admin password
+      security:
+        - cookieAuth: []
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [currentPassword, newPassword]
+              properties:
+                currentPassword:
+                  type: string
+                newPassword:
+                  type: string
+                  minLength: 10
+      responses:
+        '200':
+          description: Password updated
+  /api/auth/forgot-password:
+    post:
+      summary: Request a 15-minute password reset link
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email]
+              properties:
+                email:
+                  type: string
+                  format: email
+      responses:
+        '200':
+          description: Generic confirmation message
+  /api/auth/reset-password:
+    post:
+      summary: Reset admin password using a single-use reset token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token, newPassword]
+              properties:
+                token:
+                  type: string
+                newPassword:
+                  type: string
+                  minLength: 10
+      responses:
+        '200':
+          description: Password reset
+        '400':
+          description: Invalid or expired token
+  /api/content:
+    get:
+      summary: Fetch all public CMS components, services, and blog posts
+      responses:
+        '200':
+          description: Full site payload
+  /api/components:
+    get:
+      summary: List all editable frontend components
+      responses:
+        '200':
+          description: Component list
+  /api/components/{key}:
+    get:
+      summary: Get a single component by key
+      parameters:
+        - in: path
+          name: key
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Component content
+    put:
+      summary: Replace a component's structured data
+      security:
+        - cookieAuth: []
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: key
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [data]
+              properties:
+                data:
+                  type: object
+      responses:
+        '200':
+          description: Updated component
+        '401':
+          description: Unauthorized
+    patch:
+      summary: Partially merge fields into a component's data
+      security:
+        - cookieAuth: []
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: key
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [data]
+              properties:
+                data:
+                  type: object
+      responses:
+        '200':
+          description: Merged component
+  /api/components/{key}/reset:
+    post:
+      summary: Reset a component back to its seeded defaults
+      security:
+        - cookieAuth: []
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: key
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Reset component
+  /api/services:
+    get:
+      summary: List all services
+      responses:
+        '200':
+          description: Services array
+    post:
+      summary: Create a new service
+      security:
+        - cookieAuth: []
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Service created
+  /api/services/{slug}:
+    put:
+      summary: Update a service by slug
+      security:
+        - cookieAuth: []
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: slug
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Service updated
+    delete:
+      summary: Delete a service by slug
+      security:
+        - cookieAuth: []
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: slug
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Service deleted
+  /api/posts:
+    get:
+      summary: List all blog posts
+      responses:
+        '200':
+          description: Posts array
+    post:
+      summary: Create a new blog post
+      security:
+        - cookieAuth: []
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Post created
+  /api/posts/{slug}:
+    put:
+      summary: Update a blog post by slug
+      security:
+        - cookieAuth: []
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: slug
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Post updated
+    delete:
+      summary: Delete a blog post by slug
+      security:
+        - cookieAuth: []
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: slug
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Post deleted
+  /api/media:
+    get:
+      summary: List uploaded images
+      security:
+        - cookieAuth: []
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Uploaded media list
+  /api/media/upload:
+    post:
+      summary: Upload an image (JPEG, PNG, WebP, GIF, AVIF)
+      security:
+        - cookieAuth: []
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [image]
+              properties:
+                image:
+                  type: string
+                  format: binary
+                alt:
+                  type: string
+                componentKey:
+                  type: string
+                slotKey:
+                  type: string
+      responses:
+        '201':
+          description: Image uploaded
+  /api/media/{id}:
+    put:
+      summary: Replace an existing image file and/or metadata
+      security:
+        - cookieAuth: []
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Image updated
+    delete:
+      summary: Delete an uploaded image
+      security:
+        - cookieAuth: []
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Image deleted
