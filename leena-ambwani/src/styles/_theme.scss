@@ -59,9 +59,24 @@ html[data-theme='dark'] {
   }
 
   .theme-dock {
-    background: rgba($dark-card, 0.88);
-    border-color: rgba(#c2d1f0, 0.24);
-    box-shadow: 0 20px 44px -16px rgba(#000, 0.72), 0 0 0 1px rgba(#6f8fe0, 0.12);
+    background: rgba($dark-card, 0.92);
+    border-color: rgba(#c2d1f0, 0.32);
+    box-shadow: 0 20px 44px -16px rgba(#000, 0.72), 0 0 0 1px rgba(#6f8fe0, 0.16);
+  }
+
+  .theme-dock__btn {
+    color: rgba(#eef2fb, 0.82);
+
+    &:hover:not(.is-active) {
+      color: $white;
+      background: rgba(#9bb7ff, 0.18);
+    }
+
+    &.is-active {
+      background: linear-gradient(135deg, #163794, #2554d4);
+      color: $white;
+      box-shadow: 0 6px 18px -4px rgba(#163794, 0.9);
+    }
   }
 
   h1, h2, h3, h4, h5,
@@ -76,7 +91,7 @@ html[data-theme='dark'] {
   .ag-label i { color: #9db0e0; }
   .ag-label--light { color: $white; i { color: rgba($white, 0.55); } }
 
-  a {
+  a:not(.btn) {
     color: $dark-accent;
     &:hover { color: #d6e2fc; }
   }
@@ -496,17 +511,32 @@ html[data-theme='dark'] {
 
   // ---------- High-contrast buttons in dark mode ----------
   .btn {
-    --btn-bg: #2554d4;
+    --btn-bg: #163794;
     --btn-fg: #{$white};
     --btn-hover-fg: #{$white};
-    --btn-glow: #{rgba(#9bb7ff, 0.34)};
-    border-color: rgba(#c2d1f0, 0.28);
-    background-image: linear-gradient(95deg, #1d48b8 0%, #2554d4 45%, #4c7bf5 100%);
-    box-shadow: 0 10px 26px -12px rgba(#2554d4, 0.75);
+    --btn-glow: #{rgba(#9bb7ff, 0.28)};
+    color: var(--btn-fg);
+    border-color: rgba(#9bb7ff, 0.45);
+    background-image: linear-gradient(95deg, #102a74 0%, #173a9c 45%, #2554d4 100%);
+    box-shadow: 0 10px 26px -12px rgba(#000, 0.7), 0 0 0 1px rgba(#6f98ff, 0.14);
+    text-shadow: 0 1px 2px rgba(#04091a, 0.45);
+
+    .btn__chip {
+      background: rgba($white, 0.2);
+      border: 1px solid rgba($white, 0.26);
+      color: $white;
+      box-shadow: none;
+    }
 
     &:hover {
-      border-color: rgba(#dbe6fa, 0.6);
-      box-shadow: 0 14px 32px -10px rgba(#3b6ef0, 0.75);
+      color: var(--btn-hover-fg);
+      border-color: rgba(#dbe6fa, 0.78);
+      box-shadow: 0 14px 32px -10px rgba(#1d48b8, 0.85), 0 0 0 1px rgba(#9bb7ff, 0.35);
+
+      .btn__chip {
+        background: rgba($white, 0.3);
+        border-color: rgba($white, 0.45);
+      }
     }
   }
 
@@ -514,15 +544,28 @@ html[data-theme='dark'] {
     --btn-bg: #{$white};
     --btn-fg: #{$navy};
     --btn-hover-fg: #{$navy};
-    --btn-glow: #{rgba(#6d8edb, 0.32)};
-    border-color: transparent;
+    --btn-glow: #{rgba(#6d8edb, 0.26)};
+    color: var(--btn-fg);
+    border-color: rgba($white, 0.9);
     background-image: linear-gradient(95deg, $white 0%, $white 45%, #e8effc 80%, #dbe6fa 100%);
-    box-shadow: 0 12px 28px -12px rgba(#000, 0.45);
+    box-shadow: 0 12px 28px -12px rgba(#000, 0.55);
+    text-shadow: none;
+
+    .btn__chip {
+      background: rgba($navy, 0.12);
+      border-color: rgba($navy, 0.18);
+      color: $navy;
+    }
 
     &:hover {
       border-color: $white;
       color: $navy;
       box-shadow: 0 14px 32px -10px rgba(#aabdee, 0.45);
+
+      .btn__chip {
+        background: rgba($navy, 0.18);
+        border-color: rgba($navy, 0.28);
+      }
     }
   }
 
@@ -530,9 +573,10 @@ html[data-theme='dark'] {
     --btn-bg: #{rgba($white, 0.1)};
     --btn-fg: #{$white};
     --btn-hover-fg: #{$white};
-    --btn-glow: #{rgba(#8aa8f5, 0.4)};
-    border-color: rgba(#d4dff7, 0.52);
-    background-image: linear-gradient(95deg, rgba($white, 0.09) 0%, rgba($white, 0.09) 45%, rgba(#3b6ef0, 0.48) 100%);
+    --btn-glow: #{rgba(#8aa8f5, 0.35)};
+    color: var(--btn-fg);
+    border-color: rgba(#d4dff7, 0.62);
+    background-image: linear-gradient(95deg, rgba(#162355, 0.78) 0%, rgba(#1d3073, 0.82) 48%, #2554d4 100%);
     box-shadow: none;
 
     &:hover {
@@ -543,33 +587,37 @@ html[data-theme='dark'] {
   }
 
   .btn--outline {
-    --btn-bg: #{rgba(#6f8fe0, 0.08)};
+    --btn-bg: #{rgba(#162355, 0.6)};
     --btn-fg: #{$white};
     --btn-hover-fg: #{$white};
-    --btn-glow: #{rgba(#9bb7ff, 0.32)};
-    border-color: rgba(#c2d1f0, 0.52);
-    background-image: linear-gradient(95deg, #2554d4 0%, #4c7bf5 48%, rgba(#6f8fe0, 0.08) 52%, rgba(#6f8fe0, 0.08) 100%);
+    --btn-glow: #{rgba(#9bb7ff, 0.3)};
+    color: var(--btn-fg);
+    border-color: rgba(#9bb7ff, 0.62);
+    background-image: linear-gradient(95deg, #163794 0%, #2554d4 48%, rgba(#162355, 0.55) 52%, rgba(#162355, 0.55) 100%);
     box-shadow: none;
 
     &:hover {
-      border-color: #6f98ff;
+      border-color: #dbe6fa;
       color: $white;
     }
   }
 
   .btn--grad,
   .btn.navbar__cta {
-    --btn-bg: #2554d4;
+    --btn-bg: #15358f;
     --btn-fg: #{$white};
     --btn-hover-fg: #{$white};
-    --btn-glow: #{rgba($white, 0.28)};
-    border: 1px solid rgba(#c2d1f0, 0.28);
-    background-image: linear-gradient(95deg, #1d48b8 0%, #2959d9 45%, #4e7cf5 78%, #2959d9 100%);
-    box-shadow: 0 12px 30px -12px rgba(#2959d9, 0.85);
+    --btn-glow: #{rgba($white, 0.24)};
+    color: $white;
+    border: 1px solid rgba(#9bb7ff, 0.48);
+    background-image: linear-gradient(95deg, #102a74 0%, #193fa8 42%, #2959d9 78%, #193fa8 100%);
+    box-shadow: 0 12px 30px -12px rgba(#000, 0.75), 0 0 0 1px rgba(#6f98ff, 0.16);
+    text-shadow: 0 1px 2px rgba(#04091a, 0.45);
 
     &:hover {
-      border-color: rgba(#dbe6fa, 0.55);
-      box-shadow: 0 16px 34px -10px rgba(#4e7cf5, 0.8);
+      color: $white;
+      border-color: rgba(#dbe6fa, 0.78);
+      box-shadow: 0 16px 34px -10px rgba(#2554d4, 0.8), 0 0 0 1px rgba(#9bb7ff, 0.36);
     }
   }
 
