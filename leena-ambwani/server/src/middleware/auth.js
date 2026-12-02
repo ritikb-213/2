@@ -11,10 +11,11 @@ export function signAuthToken(user) {
 }
 
 export function getCookieOptions() {
+  const sameSite = ['lax', 'strict', 'none'].includes(env.cookieSameSite) ? env.cookieSameSite : 'lax';
   return {
     httpOnly: true,
-    sameSite: 'lax',
-    secure: env.isProd,
+    sameSite,
+    secure: env.isProd || sameSite === 'none',
     path: '/',
     maxAge: 7 * 24 * 60 * 60 * 1000,
   };
