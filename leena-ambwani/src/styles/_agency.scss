@@ -175,25 +175,6 @@ h1 em, h2 em, h3 em { font-weight: 400; }
   i { width: 7px; height: 7px; border-radius: 50%; background: #a4b6e2; box-shadow: 0 0 10px #a4b6e2; animation: twinkle 2s ease-in-out infinite; }
 }
 
-// ---------- Buttons ----------
-.btn--grad,
-.navbar__cta {
-  border: 0;
-  padding: 10px 10px 10px 24px;
-  color: $white;
-  background-image: $grad;
-  background-size: 200% 100%;
-  background-position: 0 0;
-  box-shadow: 0 12px 30px -14px rgba(#4a6fcf, 0.9);
-  &:hover {
-    color: $white;
-    background-image: $grad;
-    background-position: 100% 0;
-    box-shadow: 0 0 0 4px rgba(#6f8fe0, 0.22), 0 14px 40px -10px rgba(#4a6fcf, 0.85), 0 0 30px -4px rgba(#a4b6e2, 0.7);
-  }
-}
-.navbar__cta { padding: 8px 8px 8px 20px; }
-
 // ---------- Navbar: dark glass pill ----------
 .navbar__inner,
 .is-scrolled .navbar__inner {
@@ -222,7 +203,6 @@ h1 em, h2 em, h3 em { font-weight: 400; }
   img, .is-scrolled & img { height: 36px; }
   @include down($bp-md) { padding: 4px 10px; img { height: 32px; } }
 }
-.burger { background: $grad; }
 
 // ---------- Hero ----------
 .ag-hero {
@@ -627,7 +607,6 @@ h1 em, h2 em, h3 em { font-weight: 400; }
     h2 { margin: 18px 0 22px; font-size: clamp(2.2rem, 4.4vw, 3.8rem); font-weight: 600; letter-spacing: -0.05em; line-height: 1.04; }
     .ag-lead { margin-bottom: 16px; }
     .muted { color: $muted; }
-    .btn { margin-top: 12px; }
   }
 }
 

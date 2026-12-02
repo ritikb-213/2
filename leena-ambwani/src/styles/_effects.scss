@@ -298,23 +298,6 @@
   box-shadow: 0 0 0 6px rgba($blue-400, 0.12), 0 0 32px -4px rgba($blue-400, 0.8);
 }
 
-// Option tiles in the calculator and booking wizard.
-.calc__forms button,
-.booking__topics button,
-.booking__modes button,
-.booking__days button,
-.booking__windows button {
-  &:hover:not(.is-active) {
-    background: rgba($white, 0.9);
-    box-shadow: 0 0 0 3px rgba($blue-400, 0.12), 0 0 20px -8px rgba($blue-400, 0.8);
-  }
-}
-
-.filter-bar button {
-  transition: color 0.3s, border-color 0.3s, box-shadow 0.3s;
-  &:hover:not(.is-active) { box-shadow: 0 0 18px -6px rgba($blue-400, 0.7); color: $blue; border-color: rgba($blue-400, 0.6); }
-}
-
 // ---------- Glass surfaces on light sections ----------
 .page-hero__icon { @include glass-dark(0.1); }
 
@@ -323,15 +306,6 @@
   -webkit-backdrop-filter: blur(24px) saturate(170%);
   backdrop-filter: blur(24px) saturate(170%);
   border-color: rgba($white, 0.7);
-}
-
-.assistant__launcher {
-  background: linear-gradient(120deg, $navy, $navy-600 40%, $blue 70%, $blue-400) 0 0 / 250% 100%;
-  transition: background-position 0.7s $ease, box-shadow 0.45s $ease;
-  &:hover {
-    background-position: 100% 0;
-    box-shadow: 0 0 0 5px rgba($blue-400, 0.2), 0 0 34px -4px rgba($blue-400, 0.85);
-  }
 }
 
 .cta-band {

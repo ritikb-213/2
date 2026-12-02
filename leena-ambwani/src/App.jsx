@@ -7,8 +7,13 @@ import Header from './components/Header';
 import Preloader from './components/Preloader';
 import Footer from './components/Footer';
 import Assistant from './components/Assistant';
+import ThemeSwitch from './components/ThemeSwitch';
+import { AuthProvider, useAuth } from './context/AuthContext';
+import { ContentProvider } from './context/ContentContext';
 import Home from './pages/Home';
 
+const AdminBar = lazy(() => import('./components/AdminBar'));
+const InlineEditModal = lazy(() => import('./components/InlineEditModal'));
 const About = lazy(() => import('./pages/About'));
 const Services = lazy(() => import('./pages/Services'));
 const ServiceDetail = lazy(() => import('./pages/ServiceDetail'));
@@ -16,6 +21,8 @@ const Blog = lazy(() => import('./pages/Blog'));
 const BlogPost = lazy(() => import('./pages/BlogPost'));
 const Contact = lazy(() => import('./pages/Contact'));
 const Tools = lazy(() => import('./pages/Tools'));
+const Admin = lazy(() => import('./pages/Admin'));
+const AdminLogin = lazy(() => import('./pages/AdminLogin'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 const titles = {
@@ -42,7 +49,7 @@ function Page({ children }) {
 }
 
 // Elements that get a cursor-following light (CSS reads --mx / --my).
-const SPOT = '.btn, .service-card, .post-card, .promise-card, .mission-card, .area-card, .contact-card, .deadline, .side-card, .pager__item, .scope-list li, .calc__inputs, .contact-form-wrap, .stat, .link-list a, .quote-band__inner, .booking';
+const SPOT = '.service-card, .post-card, .promise-card, .mission-card, .area-card, .contact-card, .deadline, .side-card, .pager__item, .scope-list li, .calc__inputs, .contact-form-wrap, .stat, .link-list a, .quote-band__inner, .booking';
 
 /** Inertial smooth scrolling (as on the reference site); skipped for reduced-motion users. */
 function useSmoothScroll() {
@@ -89,6 +96,17 @@ function useSpotlight() {
   }, []);
 }
 
+function ConditionalAdminShell() {
+  const { user, editingKey } = useAuth();
+  if (!user) return null;
+  return (
+    <Suspense fallback={null}>
+      <AdminBar />
+      {editingKey && <InlineEditModal />}
+    </Suspense>
+  );
+}
+
 export default function App() {
   const location = useLocation();
   useSpotlight();
@@ -117,26 +135,34 @@ export default function App() {
   }, [location.pathname, location.hash]);
 
   return (
-    <MotionConfig reducedMotion="user">
-      <Preloader />
-      <a href="#main" className="skip-link">Skip to content</a>
-      <motion.div className="scroll-progress" style={{ scaleX: progress }} aria-hidden="true" />
-      <Header />
-      <AnimatePresence mode="wait">
-        <Routes location={location} key={location.pathname}>
-          <Route path="/" element={<Page><Home /></Page>} />
-          <Route path="/about-us" element={<Page><About /></Page>} />
-          <Route path="/services" element={<Page><Services /></Page>} />
-          <Route path="/services/:slug" element={<Page><ServiceDetail /></Page>} />
-          <Route path="/blog" element={<Page><Blog /></Page>} />
-          <Route path="/blog/:slug" element={<Page><BlogPost /></Page>} />
-          <Route path="/compliance-tools" element={<Page><Tools /></Page>} />
-          <Route path="/contact-us" element={<Page><Contact /></Page>} />
-          <Route path="*" element={<Page><NotFound /></Page>} />
-        </Routes>
-      </AnimatePresence>
-      <Footer />
-      <Assistant />
-    </MotionConfig>
+    <AuthProvider>
+      <ContentProvider>
+        <MotionConfig reducedMotion="user">
+          <ConditionalAdminShell />
+          <Preloader />
+          <a href="#main" className="skip-link">Skip to content</a>
+          <motion.div className="scroll-progress" style={{ scaleX: progress }} aria-hidden="true" />
+          <Header />
+          <AnimatePresence mode="wait">
+            <Routes location={location} key={location.pathname}>
+              <Route path="/" element={<Page><Home /></Page>} />
+              <Route path="/about-us" element={<Page><About /></Page>} />
+              <Route path="/services" element={<Page><Services /></Page>} />
+              <Route path="/services/:slug" element={<Page><ServiceDetail /></Page>} />
+              <Route path="/blog" element={<Page><Blog /></Page>} />
+              <Route path="/blog/:slug" element={<Page><BlogPost /></Page>} />
+              <Route path="/compliance-tools" element={<Page><Tools /></Page>} />
+              <Route path="/contact-us" element={<Page><Contact /></Page>} />
+              <Route path="/laa-login" element={<Page><AdminLogin /></Page>} />
+              <Route path="/admin" element={<Page><Admin /></Page>} />
+              <Route path="*" element={<Page><NotFound /></Page>} />
+            </Routes>
+          </AnimatePresence>
+          <Footer />
+          <ThemeSwitch />
+          <Assistant />
+        </MotionConfig>
+      </ContentProvider>
+    </AuthProvider>
   );
 }

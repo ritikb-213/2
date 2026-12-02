@@ -7,14 +7,17 @@ import LateFeeCalculator from '../components/LateFeeCalculator';
 import BookingWidget from '../components/BookingWidget';
 import CtaBand from '../components/CtaBand';
 import { AgHead, SplitTitle } from '../components/Ag';
+import { useContent } from '../context/ContentContext';
 
 export default function Tools() {
+  const { components } = useContent();
+  const hero = components.pageHeroes.tools;
   return (
     <>
       <PageHero
-        title="Compliance *tools*"
-        label="Free for every visitor"
-        text="See your upcoming ROC due dates, estimate late filing fees and book a consultation — all in one place."
+        title={hero.title}
+        label={hero.label}
+        text={hero.text}
         crumbs={[{ label: 'Compliance Tools' }]}
         icon={<Ico icon={faCalendarCheck} />}
       />

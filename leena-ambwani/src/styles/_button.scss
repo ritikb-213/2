@@ -1,0 +1,694 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+$e: cubic-bezier(0.16, 1, 0.3, 1);
+$grad: linear-gradient(100deg, #1d48b8, #5a7cc8 50%, #1d48b8);
+$hover-shadow: 0 14px 30px -12px rgba(29, 72, 184, 0.55);
+$ag-ink: #0d1430;
+$hairline: #e4e8f1;
+$field: #f1f3f8;
+$amber: #b45309;
+
+// =====================================================================
+// Common Button System — single source of truth for all buttons
+// =====================================================================
+
+button {
+  font-family: inherit;
+}
+
+// ---------- Shared button placeholders ----------
+%btn-pill {
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+%btn-tile {
+  border: 1.5px solid $line;
+  border-radius: 12px;
+  background: $ice;
+  font: inherit;
+  color: $ink;
+  cursor: pointer;
+  transition: border-color 0.3s, background 0.3s, color 0.3s, transform 0.3s $ease, box-shadow 0.3s;
+
+  &:hover {
+    border-color: $blue;
+  }
+
+  &:hover:not(.is-active) {
+    background: rgba($white, 0.9);
+    box-shadow: 0 0 0 3px rgba($blue-400, 0.12), 0 0 20px -8px rgba($blue-400, 0.8);
+  }
+
+  &.is-active {
+    background: $navy;
+    border-color: $navy;
+    color: $white;
+    box-shadow: $shadow;
+
+    strong { color: $white; }
+    svg, small { color: #aabdee; }
+  }
+}
+
+%btn-circle {
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+// ---------- Primary CTA buttons (.btn) ----------
+.btn {
+  --btn-bg: #{$navy};
+  --btn-fg: #{$white};
+  --btn-hover-fg: #{$white};
+  --btn-ring: #{rgba($blue-400, 0.35)};
+  --btn-glow: #{rgba(#6d97ff, 0.45)};
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 14px 26px;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  overflow: hidden;
+  background-color: var(--btn-bg);
+  background-image: linear-gradient(95deg, $navy 0%, $navy 40%, #1d48b8 75%, #2b5ce0 100%);
+  background-size: 220% 100%;
+  background-position: 0% 50%;
+  color: var(--btn-fg);
+  font: 600 0.95rem/1 $font-body;
+  cursor: pointer;
+  isolation: isolate;
+  transition:
+    background-position 0.6s $e,
+    background-color 0.4s $e,
+    box-shadow 0.4s $e,
+    color 0.35s $e,
+    border-color 0.35s $e;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      150px circle at var(--x, 50%) var(--y, 50%),
+      var(--btn-glow) 0%,
+      transparent 70%
+    );
+    opacity: 0;
+    pointer-events: none;
+    z-index: -1;
+    transition: opacity 0.35s $e;
+  }
+
+  svg {
+    font-size: 1.15em;
+    margin-block: -0.15em;
+    transition: transform 0.4s $e, stroke-width 0.35s $e, color 0.35s $e;
+    filter: none;
+  }
+
+  .ico--arrow-right,
+  .ico--arrow-left,
+  .ico--arrow-up-right {
+    stroke-width: 2.25;
+  }
+
+  &:is(:hover, :focus-visible) svg.ico:not(.ico--spin) {
+    stroke-width: 2.6;
+  }
+
+  &:hover {
+    color: var(--btn-hover-fg);
+    border-color: rgba($blue-400, 0.7);
+    background-position: 100% 50%;
+    box-shadow: $hover-shadow;
+
+    &::before {
+      opacity: 1;
+    }
+
+    svg { filter: none; color: inherit; }
+    .ico--arrow-right { animation: btn-arrow-ltr 0.56s cubic-bezier(0.4, 0, 0.2, 1); }
+    .ico--arrow-up-right { animation: btn-arrow-diag 0.56s cubic-bezier(0.4, 0, 0.2, 1); }
+    .ico--arrow-left { animation: btn-arrow-rtl 0.56s cubic-bezier(0.4, 0, 0.2, 1); }
+    .btn__chip .ico--arrow-right { animation: btn-chip-ltr 0.56s cubic-bezier(0.4, 0, 0.2, 1); }
+  }
+
+  &:focus-visible::before {
+    opacity: 1;
+  }
+
+  &:active {
+    box-shadow: 0 0 0 2px var(--btn-ring), 0 6px 18px -8px rgba($blue, 0.7);
+  }
+
+  &--light {
+    --btn-bg: #{$white};
+    --btn-fg: #{$navy};
+    --btn-hover-fg: #{$navy};
+    --btn-ring: #{rgba($white, 0.35)};
+    --btn-glow: #{rgba($blue-400, 0.28)};
+    background-image: linear-gradient(95deg, $white 0%, $white 45%, #e8effc 80%, #dbe6fa 100%);
+
+    &:hover {
+      border-color: rgba($white, 0.95);
+      color: $navy;
+    }
+  }
+
+  &--ghost {
+    --btn-bg: #{rgba($white, 0.08)};
+    --btn-fg: #{$white};
+    --btn-hover-fg: #{$white};
+    --btn-ring: #{rgba($white, 0.22)};
+    --btn-glow: #{rgba(#6d97ff, 0.38)};
+    border-color: rgba($white, 0.42);
+    background-image: linear-gradient(95deg, rgba($white, 0.06) 0%, rgba($white, 0.06) 45%, rgba(#2b5ce0, 0.45) 100%);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+
+    &:hover {
+      border-color: $white;
+      color: $white;
+      box-shadow: 0 12px 28px -12px rgba(#000, 0.55);
+    }
+  }
+
+  &--outline {
+    --btn-bg: transparent;
+    --btn-fg: #{$navy};
+    --btn-hover-fg: #{$white};
+    --btn-ring: #{rgba($blue-400, 0.25)};
+    --btn-glow: #{rgba(#6d97ff, 0.35)};
+    border-color: rgba($navy, 0.32);
+    background-image: linear-gradient(95deg, $navy 0%, #1d48b8 48%, transparent 52%, transparent 100%);
+    background-size: 220% 100%;
+    background-position: 100% 50%;
+
+    &:hover {
+      background-position: 0% 50%;
+      border-color: $navy;
+      color: $white;
+    }
+  }
+
+  &--sm {
+    padding: 10px 18px;
+    font-size: 0.88rem;
+
+    .btn__chip {
+      width: 30px;
+      height: 30px;
+      font-size: 0.95rem;
+    }
+  }
+
+  &--block {
+    width: 100%;
+
+    &:has(.btn__chip) {
+      justify-content: space-between;
+    }
+  }
+
+  &--grad,
+  &.navbar__cta {
+    --btn-bg: #102a74;
+    --btn-fg: #{$white};
+    --btn-hover-fg: #{$white};
+    --btn-glow: #{rgba($white, 0.24)};
+    border: 0;
+    padding: 14px 26px;
+    color: $white;
+    background-image: linear-gradient(95deg, #102a74 0%, #1d48b8 42%, #3b68e0 72%, #1d48b8 100%);
+    background-size: 220% 100%;
+    background-position: 0% 50%;
+    text-shadow: 0 1px 2px rgba(#000c28, 0.25);
+    box-shadow: 0 12px 30px -14px rgba(#4a6fcf, 0.9);
+
+    &:not(.navbar__cta):has(.btn__chip) {
+      padding: 10px 10px 10px 24px;
+    }
+
+    &:hover {
+      color: $white;
+      background-position: 100% 50%;
+      box-shadow: $hover-shadow;
+    }
+  }
+
+  &.navbar__cta {
+    padding: 8px 8px 8px 20px;
+    white-space: nowrap;
+    @include down($bp-xl) { display: none; }
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+
+    &::before {
+      opacity: 0;
+    }
+  }
+
+  &[aria-busy='true']:disabled {
+    cursor: wait;
+    opacity: 0.8;
+  }
+}
+
+.btn__chip {
+  @extend %btn-circle;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  overflow: hidden;
+  background: rgba($white, 0.2);
+  box-shadow: inset 0 1px 0 rgba($white, 0.25);
+  font-size: 1rem;
+  transition: background 0.35s $e, transform 0.35s $e, box-shadow 0.4s $e;
+
+  svg {
+    font-size: 1em;
+    margin-block: 0;
+  }
+
+  .btn:hover & {
+    background: rgba($white, 0.32);
+    transform: scale(1.05);
+    box-shadow: inset 0 1px 0 rgba($white, 0.35);
+  }
+}
+
+@keyframes btn-arrow-ltr {
+  0%   { transform: translateX(0); opacity: 1; }
+  45%  { transform: translateX(14px); opacity: 0; }
+  46%  { transform: translateX(-14px); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes btn-chip-ltr {
+  0%   { transform: translateX(0); opacity: 1; }
+  45%  { transform: translateX(145%); opacity: 0; }
+  46%  { transform: translateX(-145%); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes btn-arrow-rtl {
+  0%   { transform: translateX(0); opacity: 1; }
+  45%  { transform: translateX(-14px); opacity: 0; }
+  46%  { transform: translateX(14px); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes btn-arrow-diag {
+  0%   { transform: translate(0, 0); opacity: 1; }
+  45%  { transform: translate(10px, -10px); opacity: 0; }
+  46%  { transform: translate(-10px, 10px); opacity: 0; }
+  100% { transform: translate(0, 0); opacity: 1; }
+}
+
+// ---------- Context spacing for .btn ----------
+.split .btn,
+.ag-about__body .btn,
+.ag-side-dark .btn { margin-top: 12px; }
+.side-card--contact .btn { margin-top: 14px; }
+.calc__result .btn { margin-top: 6px; }
+.booking__nav .btn:disabled { opacity: 0.45; }
+
+// ---------- Pill & filter buttons ----------
+.filter-bar button {
+  @extend %btn-pill;
+  position: relative;
+  padding: 10px 20px;
+  border: 1px solid $hairline;
+  background: $white;
+  font: 600 0.88rem $font-body;
+  color: $ink;
+  transition: color 0.3s, border-color 0.3s, box-shadow 0.3s;
+
+  > span:not(.filter-bar__pill) {
+    position: relative;
+    z-index: 1;
+  }
+
+  &:hover:not(.is-active) {
+    border-color: rgba(29, 72, 184, 0.4);
+    color: $blue;
+    box-shadow: none;
+  }
+
+  &.is-active {
+    color: $white;
+    border-color: transparent;
+  }
+}
+
+.form-tabs button span svg {
+  margin-right: 6px;
+}
+
+.ag-chip {
+  @extend %btn-pill;
+  padding: 11px 18px;
+  border: 1px solid transparent;
+  background: $field;
+  font: 500 0.9rem $font-body;
+  color: $ag-ink;
+  transition: background 0.25s, color 0.25s, border-color 0.25s, box-shadow 0.25s;
+
+  &:hover {
+    background: #e8ecf6;
+    border-color: rgba(29, 72, 184, 0.3);
+  }
+
+  &.is-active {
+    background: $grad;
+    background-size: 200% 100%;
+    color: $white;
+    box-shadow: 0 10px 22px -12px rgba(29, 72, 184, 0.8);
+  }
+}
+
+.assistant__chips button {
+  @extend %btn-pill;
+  flex: none;
+  padding: 7px 14px;
+  border: 1px solid rgba($navy, 0.2);
+  background: $white;
+  font: 600 0.78rem $font-body;
+  color: $navy;
+  transition: background 0.25s, color 0.25s;
+
+  &:hover {
+    background: $navy;
+    color: $white;
+  }
+}
+
+// ---------- Option tile buttons (calculator & booking wizard) ----------
+.calc__forms button {
+  @extend %btn-tile;
+  display: grid;
+  gap: 2px;
+  padding: 14px 12px;
+  text-align: left;
+
+  strong { color: $ink; font-size: 0.95rem; }
+  small { color: $muted; font-size: 0.75rem; }
+}
+
+.booking__topics button {
+  @extend %btn-tile;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  text-align: left;
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.35;
+
+  svg { color: $blue; flex: none; width: 18px; }
+}
+
+.booking__modes button {
+  @extend %btn-tile;
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  padding: 14px 16px;
+  text-align: left;
+
+  svg { color: $blue; font-size: 1.1rem; margin-bottom: 4px; }
+  strong { font-size: 0.92rem; }
+  small { font-size: 0.76rem; color: $muted; }
+}
+
+.booking__days button {
+  @extend %btn-tile;
+  flex: 0 0 68px;
+  display: grid;
+  gap: 2px;
+  padding: 10px 0;
+  text-align: center;
+  scroll-snap-align: start;
+
+  strong { font-family: $font-heading; font-size: 1.4rem; line-height: 1.1; }
+  small { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; color: $muted; }
+}
+
+.booking__windows button {
+  @extend %btn-tile;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+
+  svg { color: $amber; }
+}
+
+.booking__summary button {
+  border: 0;
+  background: none;
+  color: $blue;
+  font: 700 0.82rem $font-body;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+// ---------- Circular, icon & utility buttons ----------
+.theme-dock {
+  position: fixed;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 88;
+  display: grid;
+  gap: 5px;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(#0e1634, 0.78);
+  border: 1px solid rgba($white, 0.14);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: 0 18px 40px -16px rgba(#000, 0.55), inset 0 1px 0 rgba($white, 0.08);
+  transition: opacity 0.3s, visibility 0.3s, background 0.3s, border-color 0.3s;
+
+  body.nav-open & {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  @include down($bp-sm) {
+    right: 10px;
+    padding: 4px;
+    gap: 4px;
+  }
+
+  &__btn {
+    @extend %btn-circle;
+    width: 34px;
+    height: 34px;
+    background: transparent;
+    color: rgba(#eef2fb, 0.65);
+    font-size: 0.92rem;
+    transition: background 0.3s $e, color 0.3s $e, box-shadow 0.3s $e, transform 0.3s $e;
+
+    &:hover:not(.is-active) {
+      color: $white;
+      background: rgba($white, 0.1);
+    }
+
+    &.is-active {
+      background: $grad;
+      background-size: 200% 100%;
+      color: $white;
+      box-shadow: 0 6px 16px -6px rgba(#3b68e0, 0.85);
+    }
+
+    @include down($bp-sm) {
+      width: 30px;
+      height: 30px;
+      font-size: 0.84rem;
+    }
+  }
+}
+
+.burger {
+  @extend %btn-circle;
+  display: none;
+  width: 44px;
+  height: 44px;
+  background: $grad;
+  color: $white;
+  font-size: 1.15rem;
+  position: relative;
+  z-index: 102;
+  @include down($bp-lg) { display: grid; }
+}
+
+.mobile-menu__head button {
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba($white, 0.25);
+  border-radius: 12px;
+  background: rgba($white, 0.08);
+  color: $white;
+  font-size: 1.15rem;
+  cursor: pointer;
+
+  &:hover {
+    background: rgba($white, 0.18);
+  }
+}
+
+.service-search button,
+.ag-search button {
+  @extend %btn-circle;
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  background: $white;
+  color: $ag-ink;
+}
+
+.service-search button {
+  background: $sky;
+  color: $navy;
+}
+
+.ag-share {
+  a,
+  button {
+    @extend %btn-circle;
+    width: 38px;
+    height: 38px;
+    border: 1px solid $hairline;
+    background: $white;
+    color: $ag-ink;
+    font-size: 0.85rem;
+    transition: background 0.3s, color 0.3s, border-color 0.3s, transform 0.3s $e;
+
+    &:hover {
+      background: $blue;
+      color: $white;
+      border-color: $blue;
+      transform: translateY(-2px);
+    }
+  }
+}
+
+// ---------- Assistant buttons ----------
+.assistant__icon-btn {
+  @extend %btn-circle;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  background: rgba($white, 0.14);
+  color: $white;
+  transition: background 0.3s;
+
+  &:hover {
+    background: rgba($white, 0.28);
+  }
+}
+
+.assistant__form button {
+  @extend %btn-circle;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  background: $navy;
+  color: $white;
+  transition: background 0.25s, transform 0.25s $ease;
+
+  &:hover:not(:disabled) {
+    background: $blue;
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+}
+
+.assistant__teaser-text {
+  border: 0;
+  background: none;
+  padding: 14px 6px 14px 16px;
+  text-align: left;
+  font: 500 0.88rem/1.45 $font-body;
+  color: $ink;
+  cursor: pointer;
+}
+
+.assistant__teaser-close {
+  border: 0;
+  background: none;
+  padding: 10px 12px;
+  color: $muted;
+  cursor: pointer;
+
+  &:hover {
+    color: $navy;
+  }
+}
+
+.assistant__launcher {
+  @extend %btn-pill;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 22px 8px 8px;
+  border: 0;
+  background: linear-gradient(120deg, $navy, $navy-600 40%, $blue 70%, $blue-400) 0 0 / 250% 100%;
+  color: $white;
+  font: 600 0.92rem $font-body;
+  box-shadow: 0 16px 36px -12px rgba($navy, 0.7);
+  transition: background-position 0.7s $ease, box-shadow 0.45s $ease;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: 0 0 0 0 rgba($blue, 0.55);
+    animation: launcher-pulse 2.6s ease-out infinite;
+  }
+
+  .assistant.is-open &::before {
+    animation: none;
+  }
+
+  &:hover {
+    background-position: 100% 0;
+    box-shadow: 0 0 0 5px rgba($blue-400, 0.2), 0 0 34px -4px rgba($blue-400, 0.85);
+  }
+
+  @include down($bp-sm) {
+    padding: 0;
+    width: 58px;
+    height: 58px;
+    justify-content: center;
+  }
+}

@@ -109,7 +109,6 @@
     color: rgba($white, 0.8);
     h3 { color: $white; margin-bottom: 10px; }
     p { font-size: 0.92rem; }
-    .btn { margin-top: 14px; }
   }
   &__bigicon {
     position: absolute;
@@ -290,7 +289,7 @@
   h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin-bottom: 28px; }
 }
 
-.contact-form { display: grid; gap: 18px; .btn { justify-self: start; margin-top: 6px; } }
+.contact-form { display: grid; gap: 18px; }
 
 .form-row {
   display: grid;
@@ -345,12 +344,6 @@
   width: 1px;
   height: 1px;
   opacity: 0;
-}
-
-.contact-form .btn:disabled {
-  cursor: wait;
-  opacity: 0.8;
-  transform: none;
 }
 
 .form-error {

@@ -1,0 +1,140 @@
+{
+  "info": {
+    "name": "Leena Ambwani & Associates CMS API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "API collection for authenticating, managing component content, services, blog posts, and uploading images."
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@leenaambwani.com\",\n  \"password\": \"ChangeMeNow!123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Current User",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/auth/me"
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/logout"
+          }
+        },
+        {
+          "name": "Forgot Password",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/auth/forgot-password",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@leenaambwani.com\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Reset Password",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/auth/reset-password",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"PASTE_TOKEN_HERE\",\n  \"newPassword\": \"NewSecurePass123\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Content & Components",
+      "item": [
+        {
+          "name": "Get Full Site Content",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/content"
+          }
+        },
+        {
+          "name": "List Components",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/components"
+          }
+        },
+        {
+          "name": "Update Hero Component",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/components/hero",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"kicker\": \"Practicing Company Secretaries · Ahmedabad\",\n    \"primaryCtaLabel\": \"Book a Consultation\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "Reset Component",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/components/hero/reset"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Media",
+      "item": [
+        {
+          "name": "List Media",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/media"
+          }
+        },
+        {
+          "name": "Upload Image",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/media/upload",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "image", "type": "file", "src": "" },
+                { "key": "alt", "type": "text", "value": "Hero banner" },
+                { "key": "componentKey", "type": "text", "value": "hero" },
+                { "key": "slotKey", "type": "text", "value": "capsuleImage" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Image",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/media/1"
+          }
+        }
+      ]
+    }
+  ]
+}

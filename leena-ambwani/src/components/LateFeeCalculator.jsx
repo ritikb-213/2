@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { animate, motion } from 'framer-motion';
 import { Ico } from './icons';
 import { faCalculator, faCircleCheck, faTriangleExclamation, faArrowRight } from './icons';
+import Button from './Button';
 import { deadlines, lastDue, lateFee, inr, formatDue, LATE_FEE_PER_DAY } from '../data/compliance';
 
 const forms = deadlines.filter((d) => d.fee);
@@ -90,9 +90,9 @@ export default function LateFeeCalculator() {
             <><Ico icon={faCircleCheck} /> On time — no additional fee</>
           )}
         </div>
-        <Link to="/contact-us" className="btn btn--light btn--sm">
+        <Button to="/contact-us" variant="light" size="sm">
           Get it filed with us <Ico icon={faArrowRight} />
-        </Link>
+        </Button>
         <small className="calc__disclaimer">
           Indicative only. Excludes the normal filing fee (which depends on share capital or contribution) and any MCA
           condonation or waiver scheme in force.

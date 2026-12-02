@@ -6,8 +6,8 @@ import {
   faSpinner, faTriangleExclamation, faCalendarCheck, faEllipsis,
 } from './icons';
 import Icon from './Icon';
-import { services } from '../data/services';
-import { site } from '../data/site';
+import Button from './Button';
+import { useContent } from '../context/ContentContext';
 import { sendForm, isValidEmail, isValidPhone } from '../lib/web3forms';
 
 const modes = [
@@ -38,6 +38,8 @@ const fmt = (d) => d.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeri
 
 /** Three-step consultation request that is delivered to the firm's inbox through Web3Forms. */
 export default function BookingWidget() {
+  const { components, services } = useContent();
+  const site = components.siteSettings;
   const days = useMemo(() => upcomingDays(), []);
   const rootRef = useRef(null);
   const [step, setStep] = useState(0);
@@ -113,7 +115,7 @@ export default function BookingWidget() {
           We’ll confirm your <b>{b.mode.toLowerCase()}</b> for <b>{fmt(b.date)}</b> ({b.window.toLowerCase()}) by phone or
           email. For anything urgent, call {site.phones[0].label}.
         </p>
-        <button className="btn btn--outline btn--sm" onClick={reset}>Book another</button>
+        <Button variant="outline" size="sm" onClick={reset}>Book another</Button>
       </motion.div>
     );
   }
@@ -243,18 +245,18 @@ export default function BookingWidget() {
 
         <div className="booking__nav">
           {step > 0 ? (
-            <button type="button" className="btn btn--outline btn--sm" onClick={() => go(step - 1)}>
+            <Button variant="outline" size="sm" onClick={() => go(step - 1)}>
               <Ico icon={faArrowLeft} /> Back
-            </button>
+            </Button>
           ) : <span />}
           {step < 2 ? (
-            <button type="button" className="btn btn--sm" disabled={!canNext} onClick={() => go(step + 1)}>
+            <Button size="sm" disabled={!canNext} onClick={() => go(step + 1)}>
               Continue <Ico icon={faArrowRight} />
-            </button>
+            </Button>
           ) : (
-            <button type="submit" className="btn btn--sm" disabled={status === 'sending'} aria-busy={status === 'sending'}>
+            <Button type="submit" size="sm" disabled={status === 'sending'} aria-busy={status === 'sending'}>
               {status === 'sending' ? <>Sending… <Ico icon={faSpinner} spin /></> : <>Request consultation <Ico icon={faCalendarCheck} /></>}
-            </button>
+            </Button>
           )}
         </div>
       </form>

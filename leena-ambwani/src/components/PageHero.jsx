@@ -4,6 +4,7 @@ import { Ico } from './icons';
 import { faChevronRight } from './icons';
 import { ParallaxImg } from './Ag';
 import { introDelay } from './Preloader';
+import Editable from './Editable';
 
 const ease = [0.16, 1, 0.3, 1];
 
@@ -29,7 +30,8 @@ export default function PageHero({ title, text, crumbs = [], label, icon, media,
   const pageLabel = label || crumbs[crumbs.length - 1]?.label;
 
   return (
-    <section className={`ag-page-hero ${media ? 'has-media' : ''}`}>
+    <Editable componentKey="pageHeroes" label="Page Hero">
+      <section className={`ag-page-hero ${media ? 'has-media' : ''}`}>
       <div className="ag-hero__glow" aria-hidden="true" />
       <div className="ag-hero__orbits ag-hero__orbits--sm" aria-hidden="true"><span /><span /></div>
       <div className="container">
@@ -87,5 +89,6 @@ export default function PageHero({ title, text, crumbs = [], label, icon, media,
         </motion.div>
       )}
     </section>
+    </Editable>
   );
 }

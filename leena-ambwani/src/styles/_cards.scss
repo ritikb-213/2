@@ -104,19 +104,6 @@
     &:focus { outline: 0; border-color: $blue; box-shadow: 0 0 0 4px rgba($blue, 0.12); }
     &::-webkit-search-cancel-button { display: none; }
   }
-  button {
-    position: absolute;
-    right: 10px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 36px;
-    height: 36px;
-    border: 0;
-    border-radius: 50%;
-    background: $sky;
-    color: $navy;
-    cursor: pointer;
-  }
 }
 
 .service-count {
@@ -218,20 +205,6 @@
   justify-content: center;
   gap: 8px;
   margin-bottom: 44px;
-  button {
-    position: relative;
-    padding: 10px 20px;
-    border: 1px solid $line;
-    border-radius: 999px;
-    background: $white;
-    font: 600 0.88rem $font-body;
-    color: $ink;
-    cursor: pointer;
-    transition: color 0.3s, border-color 0.3s;
-    > span:not(.filter-bar__pill) { position: relative; z-index: 1; }
-    &:hover { border-color: $navy; }
-    &.is-active { color: $white; border-color: $navy; }
-  }
   &__pill {
     position: absolute;
     inset: -1px;

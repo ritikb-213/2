@@ -19,34 +19,6 @@ $field: #f1f3f8;
 $hairline: #e4e8f1;
 $hover-shadow: 0 14px 30px -12px rgba(29, 72, 184, 0.55);
 
-// ---------- Buttons ----------
-.btn {
-  transition: background-color 0.3s $e, background-position 0.7s $e, box-shadow 0.35s $e, color 0.3s, border-color 0.3s, filter 0.3s;
-  svg { transition: transform 0.35s $e; filter: none; }
-  &:hover {
-    box-shadow: $hover-shadow;
-    svg { filter: none; color: inherit; }
-    .ico--arrow-right { transform: translateX(3px); }
-    .ico--arrow-up-right { transform: translate(2px, -2px); }
-    .ico--arrow-left { transform: translateX(-3px); }
-  }
-  &--grad, &.navbar__cta {
-    background-image: $grad;
-    background-size: 200% 100%;
-    &:hover { background-image: $grad; background-position: 100% 0; filter: brightness(1.06); box-shadow: $hover-shadow; }
-  }
-  &--ghost:hover {
-    background: rgba($white, 0.15);
-    border-color: $white;
-    color: $white;
-    box-shadow: none;
-  }
-  &--outline:hover { background: $navy; border-color: $navy; color: $white; background-image: none; }
-  &--light:hover { background: #eceff7; background-image: none; color: $navy; }
-}
-.btn__chip { background: rgba($white, 0.25); transition: background 0.3s; }
-.btn:hover .btn__chip { background: rgba($white, 0.36); box-shadow: none; }
-
 // ---------- Navigation ----------
 .nav__link {
   display: inline-flex;
@@ -352,27 +324,9 @@ $hover-shadow: 0 14px 30px -12px rgba(29, 72, 184, 0.55);
   label { left: 21px; top: 19px; }
 }
 .ag-chips { display: flex; flex-wrap: wrap; gap: 10px; }
-.ag-chip {
-  padding: 11px 18px;
-  border-radius: 999px;
-  border: 1px solid transparent;
-  background: $field;
-  font: 500 0.9rem $font-body;
-  color: $ag-ink;
-  cursor: pointer;
-  transition: background 0.25s, color 0.25s, border-color 0.25s, box-shadow 0.25s;
-  &:hover { background: #e8ecf6; border-color: rgba(29, 72, 184, 0.3); }
-  &.is-active { background: $grad; background-size: 200% 100%; color: $white; box-shadow: 0 10px 22px -12px rgba(29, 72, 184, 0.8); }
-}
 .ag-form-label { display: block; margin-bottom: 10px; font-size: 0.86rem; font-weight: 600; color: $ag-ink; small { color: $muted; font-weight: 500; margin-left: 6px; } }
 
 // ---------- Filter pills ----------
-.filter-bar button {
-  background: $white;
-  border-color: $hairline;
-  &:hover:not(.is-active) { border-color: rgba(29, 72, 184, 0.4); color: $blue; box-shadow: none; }
-  &.is-active { border-color: transparent; }
-}
 .filter-bar__pill { background: $grad; }
 
 // ---------- Article ----------
