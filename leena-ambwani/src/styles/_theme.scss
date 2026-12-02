@@ -264,13 +264,100 @@ html[data-theme='dark'] {
     color: $dark-accent;
   }
 
-  .ag-clients { border-top-color: $dark-line; border-left-color: $dark-line; }
-  .ag-client {
-    border-right-color: $dark-line;
-    border-bottom-color: $dark-line;
-    color: $dark-ink;
-    svg { color: $dark-accent; }
-    &:hover { background: $dark-deep; color: $white; }
+  .ag-serve {
+    &__spotlight {
+      background:
+        radial-gradient(85% 90% at 100% 0%, rgba(#2554d4, 0.28), transparent 65%),
+        linear-gradient(155deg, $dark-card 0%, $dark-deep 100%);
+      border-color: rgba(#c2d1f0, 0.24);
+      box-shadow: 0 28px 58px -32px rgba(#000, 0.8), inset 0 1px 0 rgba(#c2d1f0, 0.12);
+    }
+
+    &__stage-icon {
+      background: $dark-elev;
+      border-color: rgba(#c2d1f0, 0.26);
+      color: $dark-accent;
+    }
+
+    &__pill {
+      background: rgba(#9bb7ff, 0.14);
+      border-color: rgba(#9bb7ff, 0.28);
+      color: #dbe6fa;
+    }
+
+    &__title { color: $white; }
+    &__summary { color: $dark-text; }
+
+    &__tags li {
+      background: rgba($dark-elev, 0.72);
+      border-color: rgba(#c2d1f0, 0.22);
+      color: #dce6fc;
+    }
+
+    &__footer { border-top-color: $dark-line; }
+    &__dot { background: rgba(#c2d1f0, 0.24); }
+    &__dot:hover:not(.is-active) { background: rgba(#c2d1f0, 0.5); }
+    &__dot.is-active { background: #6f98ff; }
+
+    &__nav-btn {
+      border-color: rgba(#c2d1f0, 0.24);
+      background: rgba($dark-elev, 0.65);
+      color: $dark-ink;
+      &:hover { background: #2554d4; border-color: #6f98ff; color: $white; }
+    }
+
+    &__card {
+      background: rgba($dark-card, 0.78);
+      border-color: $dark-line;
+      color: $dark-ink;
+
+      &:hover:not(.is-active) {
+        background: $dark-elev;
+        border-color: rgba(#9bb7ff, 0.42);
+
+        .ag-serve__card-go {
+          background: rgba(#9bb7ff, 0.18);
+          border-color: rgba(#9bb7ff, 0.48);
+          color: $white;
+        }
+      }
+
+      &.is-active {
+        border-color: transparent;
+        color: $white;
+
+        .ag-serve__card-icon {
+          background: rgba($white, 0.18);
+          border-color: rgba($white, 0.28);
+          color: $white;
+        }
+        .ag-serve__card-name { color: $white; }
+        .ag-serve__card-sub { color: rgba($white, 0.8); }
+        .ag-serve__card-go {
+          background: rgba($white, 0.2);
+          border-color: rgba($white, 0.36);
+          color: $white;
+        }
+      }
+    }
+
+    &__card-bg {
+      background: linear-gradient(135deg, #163794 0%, #2554d4 100%);
+    }
+
+    &__card-icon {
+      background: $dark-elev;
+      border-color: rgba(#c2d1f0, 0.2);
+      color: $dark-accent;
+    }
+
+    &__card-name { color: $dark-ink; }
+    &__card-sub { color: $dark-muted; }
+    &__card-go {
+      border-color: rgba(#c2d1f0, 0.22);
+      background: rgba(#9bb7ff, 0.08);
+      color: $dark-accent;
+    }
   }
 
   .ag-commit__text,

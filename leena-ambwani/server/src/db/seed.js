@@ -187,7 +187,7 @@ export function buildDefaultComponents() {
       data: {
         headingFirst: 'Smart',
         headingAccent: 'tools',
-        meta: '(04) — free for every visitor',
+        meta: 'Free for every visitor',
         circleLabel: 'All tools',
         circleTo: '/compliance-tools',
         cards: [
@@ -382,7 +382,7 @@ export async function ensureSeeded() {
     insertComponent.run(c.key, c.label, c.category, c.description, json, json, adminId);
   }
 
-  // Upgrade legacy footer wordmark default without overwriting custom admin edits.
+  // Upgrade legacy defaults without overwriting custom admin edits.
   const footerRow = db.prepare('SELECT data, default_data FROM components WHERE key = ?').get('footer');
   if (footerRow) {
     try {
@@ -402,6 +402,32 @@ export async function ensureSeeded() {
           JSON.stringify(parsedData),
           JSON.stringify(parsedDefault),
           'footer',
+        );
+      }
+    } catch {
+      // ignore malformed custom JSON
+    }
+  }
+
+  const toolsRow = db.prepare('SELECT data, default_data FROM components WHERE key = ?').get('toolsOverview');
+  if (toolsRow) {
+    try {
+      const parsedData = JSON.parse(toolsRow.data);
+      const parsedDefault = JSON.parse(toolsRow.default_data);
+      let changed = false;
+      if (parsedData.meta === '(04) — free for every visitor') {
+        parsedData.meta = 'Free for every visitor';
+        changed = true;
+      }
+      if (parsedDefault.meta === '(04) — free for every visitor') {
+        parsedDefault.meta = 'Free for every visitor';
+        changed = true;
+      }
+      if (changed) {
+        db.prepare('UPDATE components SET data = ?, default_data = ? WHERE key = ?').run(
+          JSON.stringify(parsedData),
+          JSON.stringify(parsedDefault),
+          'toolsOverview',
         );
       }
     } catch {

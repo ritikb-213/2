@@ -9,11 +9,11 @@ import {
 import { img, fieldHover, serviceHover, promiseHover } from '../data/images';
 import { Reveal, Stagger, StaggerItem } from '../components/Reveal';
 import { Accent, MaskHeading } from '../components/SectionTitle';
-import Icon from '../components/Icon';
 import Button from '../components/Button';
 import Counter from '../components/Counter';
 import CtaBand from '../components/CtaBand';
 import Mission from '../components/Mission';
+import ClientsTimeline from '../components/ClientsTimeline';
 import DeadlineTracker from '../components/DeadlineTracker';
 import Ribbons from '../components/Ribbons';
 import ScrollText from '../components/ScrollText';
@@ -163,7 +163,7 @@ function ServiceRows() {
     <section className="ag-section ag-paper ag-services">
       <div className="container">
         <div className="ag-head">
-          <span className="ag-label"><i>({String(services.length).padStart(2, '0')})</i> Services</span>
+          <span className="ag-label">Services</span>
           <div className="ag-head__aside">
             <p>{components.about.servicesIntro}</p>
             <Link to="/services" className="ag-dash">All Services</Link>
@@ -251,7 +251,7 @@ function About() {
           </div>
         </Reveal>
         <div className="ag-about__body">
-          <span className="ag-label"><i>(01)</i> {a.homeSectionLabel}</span>
+          <span className="ag-label">{a.homeSectionLabel}</span>
           <MaskHeading text={a.homeHeading} />
           <p className="ag-lead ag-lead--dark">{a.intro}</p>
           <p className="muted">{a.responsibility}</p>
@@ -271,7 +271,7 @@ function QualityPromise() {
     <section className="ag-section ag-paper">
       <div className="container">
         <div className="ag-head">
-          <span className="ag-label"><i>(02)</i> {pr.label}</span>
+          <span className="ag-label">{pr.label}</span>
           <div className="ag-head__aside">
             <p>{pr.description}</p>
             <Link to={pr.linkTo} className="ag-dash">{pr.linkLabel}</Link>
@@ -320,7 +320,7 @@ function Voice() {
         <i /><span><Ico icon={faLocationDot} /> {v.locationBadge}</span>
       </div>
       <div className="container">
-        <span className="ag-label ag-label--light"><i>(03)</i> {v.label}</span>
+        <span className="ag-label ag-label--light">{v.label}</span>
         <Reveal className="ag-voice__card" from="up">
           <Ico icon={faQuoteLeft} className="ag-voice__mark" />
           <blockquote><Accent text={textWithAccent} /></blockquote>
@@ -341,23 +341,18 @@ function Clients() {
   const { components } = useContent();
   const ct = components.clientTypes;
   return (
-    <section className="ag-section">
-      <div className="container">
-        <div className="ag-head">
-          <span className="ag-label"><i>(04)</i> {ct.label}</span>
-          <div className="ag-head__aside">
-            <p>{ct.intro}</p>
+    <section className="ag-section ag-section--timeline">
+      <ClientsTimeline
+        items={ct.items}
+        header={(
+          <div className="ag-head">
+            <span className="ag-label">{ct.label}</span>
+            <div className="ag-head__aside">
+              <p>{ct.intro}</p>
+            </div>
           </div>
-        </div>
-        <Stagger className="ag-clients" stagger={0.04}>
-          {ct.items.map((c, i) => (
-            <StaggerItem key={`${c.label}-${i}`} className="ag-client">
-              <Icon name={c.icon} />
-              <span>{c.label}</span>
-            </StaggerItem>
-          ))}
-        </Stagger>
-      </div>
+        )}
+      />
     </section>
   );
 }
@@ -367,7 +362,7 @@ function Calendar() {
     <section className="ag-section ag-paper">
       <div className="container">
         <div className="ag-head">
-          <span className="ag-label"><i>(05)</i> Compliance calendar</span>
+          <span className="ag-label">Compliance calendar</span>
           <div className="ag-head__aside">
             <p>Counts down to every key ROC filing from <b>today’s date</b>. Missed one? Estimate the late fee in seconds.</p>
             <Link to="/compliance-tools#calendar" className="ag-dash">Full calendar</Link>
@@ -396,7 +391,6 @@ function Journal() {
       <div className="container">
         <div className="ag-journal__head">
           <MaskHeading as="h2" className="ag-giant" text="Blog" />
-          <span className="ag-work__meta">({String(posts.length).padStart(2, '0')})</span>
           <Link to="/blog" className="ag-dash">View All</Link>
         </div>
         <Rows

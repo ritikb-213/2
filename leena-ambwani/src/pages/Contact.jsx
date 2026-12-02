@@ -169,7 +169,7 @@ export default function Contact() {
           </div>
 
           <aside className="ag-lines">
-            <span className="ag-label"><i>(02)</i> {cp.sidebarLabel}</span>
+            <span className="ag-label">{cp.sidebarLabel}</span>
             <dl>
               <div><dt>Email Us</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
               {site.phones.map((p, i) => (
@@ -187,7 +187,7 @@ export default function Contact() {
         <div className="ag-hero__glow" aria-hidden="true" />
         <div className="container">
           <div className="ag-split-row is-light">
-            <SplitTitle light first={cp.officeHeadingFirst} accent={cp.officeHeadingAccent} meta="(03)" />
+            <SplitTitle light first={cp.officeHeadingFirst} accent={cp.officeHeadingAccent} />
           </div>
           <div className="ag-office__grid">
             <RevealImage src={cp.officeImage || img.conference.src} alt={cp.officeImageAlt || img.conference.alt} className="ag-office__img" />

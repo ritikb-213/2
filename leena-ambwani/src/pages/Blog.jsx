@@ -35,7 +35,7 @@ export default function Blog() {
       {/* Featured story */}
       <section className="ag-section">
         <div className="container">
-          <span className="ag-label ag-feature__label"><i>(01)</i> Latest post</span>
+          <span className="ag-label ag-feature__label">Latest post</span>
           <div className="ag-feature">
             <Reveal className="ag-feature__art" from="none">
               <Link to={`/blog/${featured.slug}`} className="ag-tool__art ag-tool__art--photo" aria-label={featured.title}>
@@ -60,7 +60,6 @@ export default function Blog() {
         <div className="container">
           <div className="ag-journal__head">
             <h2 className="ag-giant"><RiseLine>Posts</RiseLine></h2>
-            <span className="ag-work__meta">({String(posts.length).padStart(2, '0')})</span>
             <div className="filter-bar filter-bar--left ag-filters" role="tablist" aria-label="Filter by category">
               {['All', ...categories].map((c) => (
                 <button key={c} role="tab" aria-selected={cat === c} className={cat === c ? 'is-active' : ''} onClick={() => setCat(c)}>

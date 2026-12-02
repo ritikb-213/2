@@ -25,7 +25,7 @@ export default function Tools() {
       <section className="ag-section" id="calendar">
         <div className="container">
           <div className="ag-split-row">
-            <SplitTitle first="Due" accent="dates" meta="(01) Compliance calendar" />
+            <SplitTitle first="Due" accent="dates" meta="Compliance calendar" />
             <p>Updated automatically from <b>today’s date</b> — filter by companies or LLPs to see what’s coming up.</p>
           </div>
           <Reveal><DeadlineTracker /></Reveal>
@@ -44,7 +44,7 @@ export default function Tools() {
       <section className="ag-section" id="book">
         <div className="container container--narrow">
           <div className="ag-center">
-            <SplitTitle first="Book a" accent="consultation" meta="(03) Three quick steps" className="ag-split--center" />
+            <SplitTitle first="Book a" accent="consultation" meta="Three quick steps" className="ag-split--center" />
           </div>
           <Reveal><BookingWidget /></Reveal>
         </div>
