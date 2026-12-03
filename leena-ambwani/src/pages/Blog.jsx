@@ -1,8 +1,10 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Ico } from '../components/icons';
-import { faLandmark, faChartLine, faScaleBalanced, faBuildingColumns, faNewspaper, faReceipt } from '../components/icons';
+import {
+  faLandmark, faChartLine, faScaleBalanced, faBuildingColumns, faNewspaper, faReceipt, faMagnifyingGlass, faXmark,
+} from '../components/icons';
 import PageHero from '../components/PageHero';
 import { Reveal } from '../components/Reveal';
 import CtaBand from '../components/CtaBand';
@@ -10,16 +12,18 @@ import { ArrowLink, Rows, RiseLine } from '../components/Ag';
 import { formatDate, excerptOf } from '../data/posts';
 import { img } from '../data/images';
 import { useContent } from '../context/useContent';
+import { filterPosts } from '../lib/siteSearch';
 
 const catIcon = { RBI: faLandmark, SEBI: faChartLine, 'Current Affairs': faScaleBalanced, 'Companies Act,2013': faBuildingColumns, 'Indirect Tax': faReceipt };
 
 export default function Blog() {
   const [cat, setCat] = useState('All');
+  const [query, setQuery] = useState('');
   const { components, posts } = useContent();
   const hero = components.pageHeroes.blog;
   const categories = [...new Set(posts.map((p) => p.category))];
   const featured = [...posts].sort((a, b) => b.date.localeCompare(a.date))[0];
-  const list = cat === 'All' ? posts : posts.filter((p) => p.category === cat);
+  const list = useMemo(() => filterPosts(posts, cat, query), [posts, cat, query]);
   const words = featured.title.split(' ');
   const accent = words.slice(-2).join(' ');
   const lead = words.slice(0, -2).join(' ');
@@ -69,11 +73,47 @@ export default function Blog() {
               ))}
             </div>
           </div>
-          <Rows
-            key={cat}
-            variant="journal"
-            items={list.map((p) => ({ to: `/blog/${p.slug}`, num: formatDate(p.date), title: p.title, meta: [p.category] }))}
-          />
+
+          <div className="ag-search ag-search--blog">
+            <Ico icon={faMagnifyingGlass} />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search articles — e.g. FDI, FEMA, SEBI, Companies Act…"
+              aria-label="Search blog articles"
+            />
+            {query && (
+              <button type="button" onClick={() => setQuery('')} aria-label="Clear search">
+                <Ico icon={faXmark} />
+              </button>
+            )}
+          </div>
+          <p className="ag-search__count" aria-live="polite">
+            Showing {list.length} of {posts.length} articles
+          </p>
+
+          {list.length ? (
+            <Rows
+              key={`${cat}-${query}`}
+              variant="journal"
+              items={list.map((p) => ({ to: `/blog/${p.slug}`, num: formatDate(p.date), title: p.title, meta: [p.category] }))}
+            />
+          ) : (
+            <div className="ag-empty">
+              <p>No articles match your current filter{query.trim() ? ` (“${query.trim()}”)` : ''}.</p>
+              <button
+                type="button"
+                className="ag-chip"
+                onClick={() => {
+                  setCat('All');
+                  setQuery('');
+                }}
+              >
+                Reset filters
+              </button>
+            </div>
+          )}
         </div>
       </section>
 

@@ -30,6 +30,7 @@ body,
 }
 
 html[data-theme='dark'] {
+
   // ---------- Global surfaces & typography ----------
   body,
   .ag-section,
@@ -57,7 +58,7 @@ html[data-theme='dark'] {
   .ag-reel-wrap,
   .ag-process-wrap,
   .cta-band-wrap,
-  .section--ice + .cta-band-wrap,
+  .section--ice+.cta-band-wrap,
   .site-footer,
   .ag-voice {
     background-color: $dark-deep;
@@ -84,7 +85,11 @@ html[data-theme='dark'] {
     }
   }
 
-  h1, h2, h3, h4, h5,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
   .ag-h2,
   .ag-split__title,
   .ag-split-title,
@@ -93,12 +98,24 @@ html[data-theme='dark'] {
     color: $dark-ink;
   }
 
-  .ag-label i { color: #9db0e0; }
-  .ag-label--light { color: $white; i { color: rgba($white, 0.55); } }
+  .ag-label i {
+    color: #9db0e0;
+  }
+
+  .ag-label--light {
+    color: $white;
+
+    i {
+      color: rgba($white, 0.55);
+    }
+  }
 
   a:not(.btn) {
     color: $dark-accent;
-    &:hover { color: #d6e2fc; }
+
+    &:hover {
+      color: #d6e2fc;
+    }
   }
 
   .muted,
@@ -112,7 +129,10 @@ html[data-theme='dark'] {
 
   .ag-lead--dark {
     color: $dark-text;
-    strong { color: $dark-ink; }
+
+    strong {
+      color: $dark-ink;
+    }
   }
 
   .ag-prose {
@@ -128,22 +148,63 @@ html[data-theme='dark'] {
     background-image: $key-dark;
   }
 
-  .ag-kick { color: $dark-muted; }
-  .ag-arrow { color: $dark-accent; &:hover { color: $white; } }
-  .ag-dash { color: $dark-accent; &:hover { color: $white; } }
+  .ag-kick {
+    color: $dark-muted;
+  }
+
+  .ag-arrow {
+    color: $dark-accent;
+
+    &:hover {
+      color: $white;
+    }
+  }
+
+  .ag-dash {
+    color: $dark-accent;
+
+    &:hover {
+      color: $white;
+    }
+  }
 
   .ag-split-row p,
   .ag-head__aside p {
     color: $dark-muted;
-    b { color: $dark-ink; }
+
+    b {
+      color: $dark-ink;
+    }
   }
 
-  .ag-split-row.is-light p { color: rgba($white, 0.7); b { color: $white; } }
-  .ag-head--light .ag-head__aside p { color: rgba($white, 0.72); b { color: $white; } }
-  .ag-split--light .ag-split__title { color: $white; }
-  .ag-split--light .ag-split__meta { color: rgba($white, 0.62); }
+  .ag-split-row.is-light p {
+    color: rgba($white, 0.7);
 
-  ::selection { background: #2554d4; color: $white; }
+    b {
+      color: $white;
+    }
+  }
+
+  .ag-head--light .ag-head__aside p {
+    color: rgba($white, 0.72);
+
+    b {
+      color: $white;
+    }
+  }
+
+  .ag-split--light .ag-split__title {
+    color: $white;
+  }
+
+  .ag-split--light .ag-split__meta {
+    color: rgba($white, 0.62);
+  }
+
+  ::selection {
+    background: #2554d4;
+    color: $white;
+  }
 
   // ---------- Mega menu ----------
   .mega-panel {
@@ -163,14 +224,30 @@ html[data-theme='dark'] {
     &:hover {
       background: rgba(#6f8fe0, 0.16);
       color: $white;
-      .mega-item__icon { background: #2554d4; color: $white; }
+
+      .mega-item__icon {
+        background: #2554d4;
+        color: $white;
+      }
     }
   }
 
   // ---------- Manifesto & stats ----------
-  .ag-manifesto__text { color: $dark-ink; }
-  .ag-rings span { border-color: rgba(#6f8fe0, 0.18); }
-  .ag-stat p { color: $dark-muted; b { color: $dark-ink; } }
+  .ag-manifesto__text {
+    color: $dark-ink;
+  }
+
+  .ag-rings span {
+    border-color: rgba(#6f8fe0, 0.18);
+  }
+
+  .ag-stat p {
+    color: $dark-muted;
+
+    b {
+      color: $dark-ink;
+    }
+  }
 
   // ---------- Numbered service & blog rows ----------
   .svc-rows,
@@ -190,7 +267,10 @@ html[data-theme='dark'] {
   .svc-row,
   .ag-row {
     color: $dark-ink;
-    &:hover { color: $dark-ink; }
+
+    &:hover {
+      color: $dark-ink;
+    }
   }
 
   .svc-row__num,
@@ -214,7 +294,9 @@ html[data-theme='dark'] {
     background-image: $key-dark;
   }
 
-  .ag-rows--journal .ag-row__meta span:first-child { color: $dark-accent; }
+  .ag-rows--journal .ag-row__meta span:first-child {
+    color: $dark-accent;
+  }
 
   .ag-row__go,
   .ag-journal__go {
@@ -228,36 +310,65 @@ html[data-theme='dark'] {
     border-color: rgba(#c2d1f0, 0.34);
     background: rgba($dark-elev, 0.5);
     color: $dark-ink;
-    &:hover { background: #2554d4; color: $white; border-color: transparent; }
+
+    &:hover {
+      background: #2554d4;
+      color: $white;
+      border-color: transparent;
+    }
   }
 
   .ag-tool__info h3 a {
     color: $dark-ink;
-    &:hover { color: $dark-accent; }
+
+    &:hover {
+      color: $dark-accent;
+    }
   }
-  .ag-tool__info > div > span,
-  .ag-tool__metric span { color: $dark-muted; }
-  .ag-tool__metric strong { color: $dark-ink; }
+
+  .ag-tool__info>div>span,
+  .ag-tool__metric span {
+    color: $dark-muted;
+  }
+
+  .ag-tool__metric strong {
+    color: $dark-ink;
+  }
 
   .ag-about__frame {
     background: radial-gradient(circle at 50% 30%, #243985, #0c1434 78%);
     border: 1px solid $dark-line;
     box-shadow: 0 30px 60px -20px rgba(#000, 0.7);
   }
-  .ag-about__frame--photo { background: $dark-elev; }
+
+  .ag-about__frame--photo {
+    background: $dark-elev;
+  }
+
   .ag-about__float {
     background: rgba($dark-card, 0.92);
     border-color: rgba(#c2d1f0, 0.28);
     box-shadow: 0 20px 44px -18px rgba(#000, 0.75);
-    span { color: #c7d4f2; }
+
+    span {
+      color: #c7d4f2;
+    }
   }
 
   // ---------- Fields, clientele & about commit ----------
   .ag-fields__thumb,
-  .ag-img { background: $dark-elev; }
-  .ag-fields__row:is(:hover, :focus-visible) strong { color: $dark-accent; }
+  .ag-img {
+    background: $dark-elev;
+  }
 
-  .ag-awards__big p { color: $dark-muted; }
+  .ag-fields__row:is(:hover, :focus-visible) strong {
+    color: $dark-accent;
+  }
+
+  .ag-awards__big p {
+    color: $dark-muted;
+  }
+
   .ag-awards__icon {
     background: $dark-card;
     border-color: rgba(#c2d1f0, 0.22);
@@ -285,8 +396,13 @@ html[data-theme='dark'] {
       color: #dbe6fa;
     }
 
-    &__title { color: $white; }
-    &__summary { color: $dark-text; }
+    &__title {
+      color: $white;
+    }
+
+    &__summary {
+      color: $dark-text;
+    }
 
     &__tags li {
       background: rgba($dark-elev, 0.72);
@@ -294,16 +410,32 @@ html[data-theme='dark'] {
       color: #dce6fc;
     }
 
-    &__footer { border-top-color: $dark-line; }
-    &__dot { background: rgba(#c2d1f0, 0.24); }
-    &__dot:hover:not(.is-active) { background: rgba(#c2d1f0, 0.5); }
-    &__dot.is-active { background: #6f98ff; }
+    &__footer {
+      border-top-color: $dark-line;
+    }
+
+    &__dot {
+      background: rgba(#c2d1f0, 0.24);
+    }
+
+    &__dot:hover:not(.is-active) {
+      background: rgba(#c2d1f0, 0.5);
+    }
+
+    &__dot.is-active {
+      background: #6f98ff;
+    }
 
     &__nav-btn {
       border-color: rgba(#c2d1f0, 0.24);
       background: rgba($dark-elev, 0.65);
       color: $dark-ink;
-      &:hover { background: #2554d4; border-color: #6f98ff; color: $white; }
+
+      &:hover {
+        background: #2554d4;
+        border-color: #6f98ff;
+        color: $white;
+      }
     }
 
     &__card {
@@ -331,8 +463,15 @@ html[data-theme='dark'] {
           border-color: rgba($white, 0.28);
           color: $white;
         }
-        .ag-serve__card-name { color: $white; }
-        .ag-serve__card-sub { color: rgba($white, 0.8); }
+
+        .ag-serve__card-name {
+          color: $white;
+        }
+
+        .ag-serve__card-sub {
+          color: rgba($white, 0.8);
+        }
+
         .ag-serve__card-go {
           background: rgba($white, 0.2);
           border-color: rgba($white, 0.36);
@@ -351,8 +490,14 @@ html[data-theme='dark'] {
       color: $dark-accent;
     }
 
-    &__card-name { color: $dark-ink; }
-    &__card-sub { color: $dark-muted; }
+    &__card-name {
+      color: $dark-ink;
+    }
+
+    &__card-sub {
+      color: $dark-muted;
+    }
+
     &__card-go {
       border-color: rgba(#c2d1f0, 0.22);
       background: rgba(#9bb7ff, 0.08);
@@ -361,49 +506,249 @@ html[data-theme='dark'] {
   }
 
   .ag-commit__text,
-  .ag-quote-mini p { color: $dark-ink; }
+  .ag-quote-mini p {
+    color: $dark-ink;
+  }
 
   .ag-pill {
     background: $dark-card;
     border-color: $dark-line;
     color: $dark-ink;
-    svg { color: $dark-accent; }
+
+    svg {
+      color: $dark-accent;
+    }
   }
 
   // ---------- Cards, services, detail & blog ----------
   .ag-search {
-    > svg { color: $dark-muted; }
+    >svg {
+      color: $dark-muted;
+    }
+
     input {
       background: $dark-card;
       border-color: rgba(#c2d1f0, 0.22);
       color: $dark-ink;
-      &::placeholder { color: $dark-muted; }
-      &:focus { background: $dark-elev; border-color: #6f98ff; }
+
+      &::placeholder {
+        color: $dark-muted;
+      }
+
+      &:focus {
+        background: $dark-elev;
+        border-color: #6f98ff;
+      }
     }
   }
+
   .ag-search__count,
-  .ag-empty { color: $dark-muted; }
+  .ag-empty {
+    color: $dark-muted;
+  }
+
+  .navbar__search {
+    background: rgba($white, 0.08);
+    border-color: rgba(#c2d1f0, 0.24);
+    color: $white;
+
+    &:hover {
+      background: rgba(#9bb7ff, 0.18);
+      border-color: rgba(#9bb7ff, 0.6);
+      color: $white;
+    }
+  }
+
+  .site-search {
+    background: rgba(#030718, 0.74);
+
+    &__panel {
+      background:
+        radial-gradient(90% 100% at 0% 0%, rgba(#6f8fe0, 0.18), transparent 70%),
+        linear-gradient(150deg, $dark-paper, $dark-base);
+      border-color: rgba(#c2d1f0, 0.24);
+      box-shadow:
+        0 32px 84px -20px rgba(#000, 0.85),
+        0 0 52px -24px rgba(#6f8fe0, 0.3),
+        inset 0 1px 0 rgba($white, 0.06);
+    }
+
+    &__bar {
+      border-bottom-color: $dark-line;
+
+      &:focus-within {
+        background: rgba(#9bb7ff, 0.06);
+      }
+
+      input {
+        color: $dark-ink;
+
+        &::placeholder {
+          color: $dark-muted;
+        }
+      }
+    }
+
+    &__ico {
+      background: rgba(#9bb7ff, 0.1);
+      border-color: $dark-line;
+      color: $dark-accent;
+    }
+
+    &__clear {
+      background: $dark-elev;
+      color: $dark-muted;
+
+      &:hover {
+        background: #2554d4;
+        color: $white;
+      }
+    }
+
+    &__close {
+      background: $dark-elev;
+      border-color: $dark-line;
+      color: $dark-muted;
+
+      &:hover {
+        background: rgba(#9bb7ff, 0.18);
+        border-color: rgba(#9bb7ff, 0.48);
+        color: $white;
+      }
+    }
+
+    &__item {
+      color: $dark-ink;
+
+      &.is-active,
+      &:hover {
+        background: $dark-elev;
+        border-color: rgba(#9bb7ff, 0.34);
+
+        .site-search__item-icon {
+          background: $grad-dark;
+          border-color: #5a87f5;
+          color: $white;
+        }
+
+        .site-search__go {
+          background: $grad-dark;
+          border-color: #5a87f5;
+          color: $dark-accent;
+        }
+      }
+    }
+
+    &__item-icon {
+      background: $dark-card;
+      border-color: $dark-line;
+      color: $dark-accent;
+    }
+
+    &__go {
+      background: $dark-card;
+      border-color: $dark-line;
+      color: $dark-accent;
+    }
+
+    &__item-body {
+      strong {
+        color: $dark-ink;
+      }
+
+      small {
+        color: $dark-muted;
+      }
+    }
+
+    &__mark {
+      background: rgba(#6f98ff, 0.28);
+      color: $white;
+    }
+
+    &__badge {
+      background: $dark-card;
+      color: $dark-muted;
+      border: 1px solid $dark-line;
+    }
+
+    &__empty {
+      color: $dark-muted;
+    }
+
+    &__reset {
+      background: $dark-elev;
+      border-color: rgba(#9bb7ff, 0.4);
+      color: $dark-ink;
+
+      &:hover {
+        background: $grad-dark;
+        border-color: #5a87f5;
+        color: $white;
+      }
+    }
+
+    &__label {
+      color: $dark-accent;
+
+      &::before {
+        background: $grad-dark;
+      }
+    }
+
+    &__chips button {
+      background: $dark-elev;
+      border-color: $dark-line;
+      color: $dark-ink;
+
+      &:hover {
+        background: $grad-dark;
+        border-color: #5a87f5;
+        color: $white;
+      }
+    }
+
+  }
 
   .ag-scope {
     border-top-color: $dark-line;
-    li { border-bottom-color: $dark-line; }
-    &__num { color: $dark-accent; }
-    &__text { color: $dark-ink; }
+
+    li {
+      border-bottom-color: $dark-line;
+    }
+
+    &__num {
+      color: $dark-accent;
+    }
+
+    &__text {
+      color: $dark-ink;
+    }
   }
 
   .ag-note {
     background: $dark-card;
     border: 1px solid $dark-line;
     color: $dark-text;
-    svg { color: $dark-accent; }
+
+    svg {
+      color: $dark-accent;
+    }
   }
 
   .ag-pager__item {
     background: $dark-card;
     border-color: $dark-line;
     color: $dark-ink;
-    small { color: $dark-muted; }
-    &:hover { color: $white; border-color: rgba(#9bb7ff, 0.5); }
+
+    small {
+      color: $dark-muted;
+    }
+
+    &:hover {
+      color: $white;
+      border-color: rgba(#9bb7ff, 0.5);
+    }
   }
 
   .ag-side-dark {
@@ -414,12 +759,31 @@ html[data-theme='dark'] {
   .ag-side-list {
     background: $dark-card;
     border-color: $dark-line;
-    h4 { color: $dark-muted; }
+
+    h4 {
+      color: $dark-muted;
+    }
+
     a {
       color: #d0dcf7;
-      svg { color: $dark-accent; }
-      &:hover { background: $dark-elev; color: $white; }
-      &.is-active { background: #2554d4; color: $white; svg { color: #dbe6fa; } }
+
+      svg {
+        color: $dark-accent;
+      }
+
+      &:hover {
+        background: $dark-elev;
+        color: $white;
+      }
+
+      &.is-active {
+        background: #2554d4;
+        color: $white;
+
+        svg {
+          color: #dbe6fa;
+        }
+      }
     }
   }
 
@@ -427,38 +791,85 @@ html[data-theme='dark'] {
     border-bottom-color: $dark-line;
     color: $dark-muted;
   }
-  .ag-article__author strong { color: $dark-ink; }
+
+  .ag-article__author strong {
+    color: $dark-ink;
+  }
 
   .ag-toc {
-    h4 { color: $dark-muted; }
-    ul { border-left-color: $dark-line; }
+    h4 {
+      color: $dark-muted;
+    }
+
+    ul {
+      border-left-color: $dark-line;
+    }
+
     a {
       color: $dark-muted;
-      &:hover, &.is-active { color: $dark-ink; }
-      &.is-active { border-left-color: #6f98ff; }
+
+      &:hover,
+      &.is-active {
+        color: $dark-ink;
+      }
+
+      &.is-active {
+        border-left-color: #6f98ff;
+      }
     }
   }
 
   .article__body {
     color: $dark-text;
-    h3, strong { color: $dark-ink; }
-    a { color: $dark-accent; }
-    > p:first-of-type::first-letter { background: $key-dark; -webkit-background-clip: text; background-clip: text; }
+
+    h3,
+    strong {
+      color: $dark-ink;
+    }
+
+    a {
+      color: $dark-accent;
+    }
+
+    >p:first-of-type::first-letter {
+      background: $key-dark;
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
   }
 
   .article-quote {
-    p { color: $dark-ink; }
-    cite { color: $dark-accent; }
+    p {
+      color: $dark-ink;
+    }
+
+    cite {
+      color: $dark-accent;
+    }
   }
 
-  .article__source strong { color: $dark-ink; }
+  .article__source strong {
+    color: $dark-ink;
+  }
 
   .table-wrap {
     background: $dark-paper;
     border-color: $dark-line;
-    th { background: $dark-elev; color: $white; }
-    td { border-top-color: $dark-line; border-bottom-color: $dark-line; color: $dark-text; }
-    td::before { color: $dark-accent; }
+
+    th {
+      background: $dark-elev;
+      color: $white;
+    }
+
+    td {
+      border-top-color: $dark-line;
+      border-bottom-color: $dark-line;
+      color: $dark-text;
+    }
+
+    td::before {
+      color: $dark-accent;
+    }
   }
 
   // ---------- Compliance tools (tracker, calculator, booking) ----------
@@ -472,27 +883,52 @@ html[data-theme='dark'] {
     background: rgba(#c2410c, 0.16);
     border-color: rgba(#fb923c, 0.4);
     color: #ffe2c2;
-    > svg { color: #fb923c; }
+
+    >svg {
+      color: #fb923c;
+    }
   }
 
   .tracker__note {
     color: $dark-muted;
-    svg { color: $dark-accent; }
+
+    svg {
+      color: $dark-accent;
+    }
   }
 
   .deadline {
     background: $dark-card;
     border-color: $dark-line;
-    h4 { color: $dark-ink; }
-    &__period { color: $dark-muted; }
-    &__entity { background: $dark-elev; color: #dbe6fa; }
+
+    h4 {
+      color: $dark-ink;
+    }
+
+    &__period {
+      color: $dark-muted;
+    }
+
+    &__entity {
+      background: $dark-elev;
+      color: #dbe6fa;
+    }
+
     &__count {
       border-color: $dark-line;
-      small { color: $dark-muted; }
+
+      small {
+        color: $dark-muted;
+      }
     }
+
     &__ring {
       background: conic-gradient(var(--accent) calc(var(--p) * 360deg), rgba(#c2d1f0, 0.16) 0);
-      span { background: $dark-card; color: $dark-ink; }
+
+      span {
+        background: $dark-card;
+        color: $dark-ink;
+      }
     }
   }
 
@@ -507,98 +943,223 @@ html[data-theme='dark'] {
   }
 
   .calc__label,
-  .booking__sub { color: #adc4ff; }
+  .booking__sub {
+    color: #adc4ff;
+  }
 
   .calc__dates {
-    small { color: $dark-muted; }
+    small {
+      color: $dark-muted;
+    }
+
     input {
       background: $dark-base;
       border-color: rgba(#c2d1f0, 0.22);
       color: $dark-ink;
       color-scheme: dark;
-      &:focus { background: $dark-elev; border-color: #6f98ff; }
+
+      &:focus {
+        background: $dark-elev;
+        border-color: #6f98ff;
+      }
     }
   }
 
-  .calc__rule { color: $dark-text; }
+  .calc__rule {
+    color: $dark-text;
+  }
 
   .booking__steps {
-    &::before { background: $dark-line; }
+    &::before {
+      background: $dark-line;
+    }
+
     li {
       color: $dark-muted;
-      span { background: $dark-card; border-color: rgba(#c2d1f0, 0.28); color: $dark-muted; }
-      &.is-current { color: $dark-ink; span { border-color: #6f98ff; color: $white; } }
-      &.is-done { color: $dark-ink; span { background: #2554d4; border-color: #3b6ef0; color: $white; } }
+
+      span {
+        background: $dark-card;
+        border-color: rgba(#c2d1f0, 0.28);
+        color: $dark-muted;
+      }
+
+      &.is-current {
+        color: $dark-ink;
+
+        span {
+          border-color: #6f98ff;
+          color: $white;
+        }
+      }
+
+      &.is-done {
+        color: $dark-ink;
+
+        span {
+          background: #2554d4;
+          border-color: #3b6ef0;
+          color: $white;
+        }
+      }
     }
   }
-  .booking__bar { background: #6f98ff; }
-  .booking legend { color: $dark-ink; }
+
+  .booking__bar {
+    background: #6f98ff;
+  }
+
+  .booking legend {
+    color: $dark-ink;
+  }
+
   .booking__summary {
     background: $dark-elev;
     border: 1px solid $dark-line;
-    > svg { background: #2554d4; }
-    strong { color: $dark-ink; }
-    span { color: #d0dcf7; }
+
+    >svg {
+      background: #2554d4;
+    }
+
+    strong {
+      color: $dark-ink;
+    }
+
+    span {
+      color: #d0dcf7;
+    }
   }
-  .booking__nav { border-top-color: $dark-line; }
-  .booking--done p { color: $dark-text; }
-  .booking__tick { background: rgba(#15803d, 0.24); color: #86efac; }
+
+  .booking__nav {
+    border-top-color: $dark-line;
+  }
+
+  .booking--done p {
+    color: $dark-text;
+  }
+
+  .booking__tick {
+    background: rgba(#15803d, 0.24);
+    color: #86efac;
+  }
 
   // ---------- Contact, forms & maps ----------
   .field {
-    input, textarea, select {
+
+    input,
+    textarea,
+    select {
       background-color: $dark-base;
       border-color: rgba(#c2d1f0, 0.24);
       color: $white;
-      &:focus { background-color: $dark-elev; border-color: #6f98ff; box-shadow: 0 0 0 4px rgba(#6f98ff, 0.18); }
+
+      &:focus {
+        background-color: $dark-elev;
+        border-color: #6f98ff;
+        box-shadow: 0 0 0 4px rgba(#6f98ff, 0.18);
+      }
     }
+
     select option {
       background: $dark-base;
       color: $dark-ink;
     }
-    label { color: $dark-muted; span { color: $dark-accent; } }
-    input:focus + label,
-    textarea:focus + label,
+
+    label {
+      color: $dark-muted;
+
+      span {
+        color: $dark-accent;
+      }
+    }
+
+    input:focus+label,
+    textarea:focus+label,
     &.is-filled label,
-    input:not(:placeholder-shown) + label {
+    input:not(:placeholder-shown)+label {
       color: #adc4ff;
     }
+
     &.has-error input,
     &.has-error textarea {
       border-color: #f87171;
       background-color: rgba(#e5484d, 0.14);
     }
-    small { color: #fecaca; }
+
+    small {
+      color: #fecaca;
+    }
   }
 
-  .ag-form-label { color: $dark-ink; small { color: $dark-muted; } }
+  .ag-form-label {
+    color: $dark-ink;
+
+    small {
+      color: $dark-muted;
+    }
+  }
 
   .ag-lines {
-    dl, dl > div { border-color: $dark-line; }
-    dt { color: $dark-muted; }
-    dd { color: $dark-ink; a:hover { color: $dark-accent; } }
-    &__addr { color: $dark-text !important; }
-    &__who p { color: $dark-muted; b { color: $dark-ink; } }
+
+    dl,
+    dl>div {
+      border-color: $dark-line;
+    }
+
+    dt {
+      color: $dark-muted;
+    }
+
+    dd {
+      color: $dark-ink;
+
+      a:hover {
+        color: $dark-accent;
+      }
+    }
+
+    &__addr {
+      color: $dark-text !important;
+    }
+
+    &__who p {
+      color: $dark-muted;
+
+      b {
+        color: $dark-ink;
+      }
+    }
   }
 
   .form-success {
     background: $dark-card;
     border-color: $dark-line;
-    p { color: $dark-muted; }
+
+    p {
+      color: $dark-muted;
+    }
   }
 
   .form-error {
     background: rgba(#e5484d, 0.16);
     border-color: rgba(#f87171, 0.4);
     color: #fee2e2;
-    a { color: #fee2e2; }
+
+    a {
+      color: #fee2e2;
+    }
   }
 
   .map-wrap__card {
     background: rgba($dark-paper, 0.94);
     border: 1px solid $dark-line;
-    strong { color: $dark-ink; }
-    span { color: $dark-muted; }
+
+    strong {
+      color: $dark-ink;
+    }
+
+    span {
+      color: $dark-muted;
+    }
   }
 
   // ---------- High-contrast buttons in dark mode ----------
@@ -717,8 +1278,17 @@ html[data-theme='dark'] {
     background: $dark-card;
     border-color: rgba(#c2d1f0, 0.26);
     color: $dark-ink;
-    &:hover:not(.is-active) { border-color: rgba(#9bb7ff, 0.65); color: $white; background: $dark-elev; }
-    &.is-active { color: $white; border-color: transparent; }
+
+    &:hover:not(.is-active) {
+      border-color: rgba(#9bb7ff, 0.65);
+      color: $white;
+      background: $dark-elev;
+    }
+
+    &.is-active {
+      color: $white;
+      border-color: transparent;
+    }
   }
 
   .filter-bar__pill {
@@ -729,8 +1299,18 @@ html[data-theme='dark'] {
     background: $dark-elev;
     border-color: rgba(#c2d1f0, 0.24);
     color: $dark-ink;
-    &:hover { background: #223375; border-color: rgba(#9bb7ff, 0.55); color: $white; }
-    &.is-active { background: $grad-dark; color: $white; border-color: transparent; }
+
+    &:hover {
+      background: #223375;
+      border-color: rgba(#9bb7ff, 0.55);
+      color: $white;
+    }
+
+    &.is-active {
+      background: $grad-dark;
+      color: $white;
+      border-color: transparent;
+    }
   }
 
   .calc__forms button,
@@ -741,9 +1321,18 @@ html[data-theme='dark'] {
     background: $dark-elev;
     border-color: rgba(#c2d1f0, 0.24);
     color: $dark-ink;
-    strong { color: $white; }
-    small { color: #b8c7ea; }
-    svg { color: $dark-accent; }
+
+    strong {
+      color: $white;
+    }
+
+    small {
+      color: #b8c7ea;
+    }
+
+    svg {
+      color: $dark-accent;
+    }
 
     &:hover:not(.is-active) {
       background: #23357a;
@@ -755,26 +1344,49 @@ html[data-theme='dark'] {
       background: #2554d4;
       border-color: #7ea3ff;
       color: $white;
-      strong { color: $white; }
-      small, svg { color: #e6eeff; }
+
+      strong {
+        color: $white;
+      }
+
+      small,
+      svg {
+        color: #e6eeff;
+      }
     }
   }
 
-  .booking__windows button svg { color: #fbbf24; }
-  .booking__summary button { color: $dark-accent; }
+  .booking__windows button svg {
+    color: #fbbf24;
+  }
+
+  .booking__summary button {
+    color: $dark-accent;
+  }
 
   .ag-search button {
     background: $dark-elev;
     color: $dark-ink;
-    &:hover { background: #2554d4; color: $white; }
+
+    &:hover {
+      background: #2554d4;
+      color: $white;
+    }
   }
 
   .ag-share {
-    a, button {
+
+    a,
+    button {
       background: $dark-elev;
       border-color: rgba(#c2d1f0, 0.24);
       color: $dark-ink;
-      &:hover { background: #2554d4; border-color: #4c7bf5; color: $white; }
+
+      &:hover {
+        background: #2554d4;
+        border-color: #4c7bf5;
+        color: $white;
+      }
     }
   }
 
@@ -783,56 +1395,97 @@ html[data-theme='dark'] {
     background: $dark-card;
     border-color: rgba(#c2d1f0, 0.24);
   }
-  .assistant__teaser-text { color: $dark-ink; }
-  .assistant__teaser-close { color: $dark-muted; &:hover { color: $white; } }
+
+  .assistant__teaser-text {
+    color: $dark-ink;
+  }
+
+  .assistant__teaser-close {
+    color: $dark-muted;
+
+    &:hover {
+      color: $white;
+    }
+  }
 
   .assistant__panel {
     background: rgba($dark-paper, 0.96);
     border-color: rgba(#c2d1f0, 0.24);
   }
-  .assistant__body { background: $dark-base; }
+
+  .assistant__body {
+    background: $dark-base;
+  }
 
   .msg--bot {
     background: $dark-card;
     border-color: $dark-line;
     color: $dark-ink;
   }
+
   .msg__note {
     border-top-color: rgba(#c2d1f0, 0.2);
     color: $dark-muted;
   }
+
   .msg--user {
     background: #2554d4;
     color: $white;
   }
+
   .msg__links a {
     background: $dark-elev;
     color: $dark-ink;
-    &:hover { background: #2554d4; color: $white; }
+
+    &:hover {
+      background: #2554d4;
+      color: $white;
+    }
   }
+
   .msg__actions a {
     border-color: rgba(#c2d1f0, 0.3);
     color: $dark-ink;
-    &:hover { background: #2554d4; border-color: #4c7bf5; color: $white; }
+
+    &:hover {
+      background: #2554d4;
+      border-color: #4c7bf5;
+      color: $white;
+    }
   }
 
   .assistant__chips button {
     background: $dark-elev;
     border-color: rgba(#c2d1f0, 0.26);
     color: $dark-ink;
-    &:hover { background: #2554d4; border-color: #4c7bf5; color: $white; }
+
+    &:hover {
+      background: #2554d4;
+      border-color: #4c7bf5;
+      color: $white;
+    }
   }
 
   .assistant__form input {
     background: $dark-base;
     border-color: rgba(#c2d1f0, 0.24);
     color: $white;
-    &::placeholder { color: $dark-muted; }
-    &:focus { border-color: #6f98ff; }
+
+    &::placeholder {
+      color: $dark-muted;
+    }
+
+    &:focus {
+      border-color: #6f98ff;
+    }
   }
+
   .assistant__form button {
     background: #2554d4;
     color: $white;
-    &:hover:not(:disabled) { background: #3b6ef0; }
+
+    &:hover:not(:disabled) {
+      background: #3b6ef0;
+    }
   }
 }

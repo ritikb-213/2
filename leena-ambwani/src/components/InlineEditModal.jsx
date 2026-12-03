@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../context/useAuth';
 import { useContent } from '../context/useContent';
 import { cmsApi } from '../lib/cmsApi';
 import { StructuredEditor } from './CmsEditors';

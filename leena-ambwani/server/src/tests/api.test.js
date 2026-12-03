@@ -252,20 +252,27 @@ test('POST /api/assistant/chat returns structured CS & finance guidance with dis
   assert.ok(csJson.data.links.length > 0);
 });
 
-test('Vercel serverless handler serves health endpoint and normalizes /api/uploads path', async () => {
-  const { default: vercelHandler } = await import('../../../api/[...path].js');
+test('Vercel serverless handler routes nested APIs and uploads through one function', async () => {
+  const { default: vercelHandler } = await import('../../../api/index.js');
   const http = await import('node:http');
   const srv = http.createServer((req, res) => vercelHandler(req, res));
   await new Promise((resolve) => srv.listen(0, '127.0.0.1', resolve));
   const port = srv.address().port;
 
   try {
-    const healthRes = await fetch(`http://127.0.0.1:${port}/api/health`);
+    const healthRes = await fetch(`http://127.0.0.1:${port}/api?__api_path=health`);
     assert.equal(healthRes.status, 200);
     const healthJson = await healthRes.json();
     assert.equal(healthJson.ok, true);
 
-    const missingUpload = await fetch(`http://127.0.0.1:${port}/api/uploads/does-not-exist.png`);
+    const sessionRes = await fetch(`http://127.0.0.1:${port}/api?__api_path=auth/session`);
+    assert.equal(sessionRes.status, 200);
+    const sessionJson = await sessionRes.json();
+    assert.equal(sessionJson.data.authenticated, false);
+
+    const missingUpload = await fetch(
+      `http://127.0.0.1:${port}/api?__api_path=uploads/does-not-exist.png`,
+    );
     assert.equal(missingUpload.status, 404);
   } finally {
     await new Promise((resolve) => srv.close(resolve));

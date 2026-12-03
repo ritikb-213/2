@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { cmsApi } from '../lib/cmsApi';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../context/useAuth';
 import { useContent } from '../context/useContent';
 import { ImageFieldControl, StructuredEditor } from '../components/CmsEditors';
 import NotFound from './NotFound';

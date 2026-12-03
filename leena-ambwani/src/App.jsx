@@ -8,7 +8,8 @@ import Preloader from './components/Preloader';
 import Footer from './components/Footer';
 import Assistant from './components/Assistant';
 import ThemeSwitch from './components/ThemeSwitch';
-import { AuthProvider, useAuth } from './context/AuthContext';
+import { AuthProvider } from './context/AuthContext';
+import { useAuth } from './context/useAuth';
 import { ContentProvider } from './context/ContentContext';
 import Home from './pages/Home';
 

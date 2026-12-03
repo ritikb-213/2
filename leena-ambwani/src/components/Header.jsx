@@ -3,11 +3,12 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Ico } from './icons';
 import {
-  faEnvelope, faPhone, faBars, faXmark, faArrowRight, faLocationDot, faChevronDown,
+  faEnvelope, faPhone, faBars, faXmark, faArrowRight, faLocationDot, faChevronDown, faMagnifyingGlass,
 } from './icons';
 import logo from '../assets/images/logo.png';
 import Icon from './Icon';
 import Button from './Button';
+import SiteSearch from './SiteSearch';
 import { introDelay } from './Preloader';
 import { useContent } from '../context/useContent';
 import { img } from '../data/images';
@@ -15,6 +16,7 @@ import { img } from '../data/images';
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const { pathname } = useLocation();
   const { components, services } = useContent();
   const site = components.siteSettings;
@@ -46,7 +48,20 @@ export default function Header() {
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
 
+  useEffect(() => {
+    const onKey = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setOpen(false);
+        setSearchOpen((v) => !v);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
   return (
+    <>
     <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="navbar">
         <motion.div
@@ -92,19 +107,31 @@ export default function Header() {
             )}
           </nav>
 
-          <Button to={navigation.ctaTo} size="sm" className="navbar__cta">
-            {navigation.ctaLabel} <span className="btn__chip"><Ico icon={faArrowRight} /></span>
-          </Button>
+          <div className="navbar__actions">
+            <button
+              type="button"
+              className="navbar__search"
+              aria-label="Search site"
+              title="Search (Ctrl+K)"
+              onClick={() => setSearchOpen(true)}
+            >
+              <Ico icon={faMagnifyingGlass} />
+            </button>
 
-          <button
-            className={`burger ${open ? 'is-open' : ''}`}
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            onClick={() => setOpen((v) => !v)}
-          >
-            <Ico icon={open ? faXmark : faBars} />
-          </button>
+            <Button to={navigation.ctaTo} size="sm" className="navbar__cta">
+              {navigation.ctaLabel} <span className="btn__chip"><Ico icon={faArrowRight} /></span>
+            </Button>
+
+            <button
+              className={`burger ${open ? 'is-open' : ''}`}
+              aria-label={open ? 'Close menu' : 'Open menu'}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              onClick={() => setOpen((v) => !v)}
+            >
+              <Ico icon={open ? faXmark : faBars} />
+            </button>
+          </div>
         </motion.div>
       </div>
 
@@ -159,5 +186,7 @@ export default function Header() {
         )}
       </AnimatePresence>
     </header>
+    <SiteSearch open={searchOpen} onClose={() => setSearchOpen(false)} />
+    </>
   );
 }
