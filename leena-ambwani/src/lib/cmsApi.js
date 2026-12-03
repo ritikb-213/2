@@ -18,7 +18,7 @@ async function request(path, options = {}) {
     const proxyDown = res.status === 502 || res.status === 503 || res.status === 504;
     const staticHostMissingApi = res.status === 405 && !payload;
     const message = proxyDown
-      ? 'CMS backend is unreachable on port 5000. Start it with: npm --prefix server run dev'
+      ? 'CMS backend is unreachable on port 5000. Start it with: npm run dev'
       : staticHostMissingApi
         ? 'No CMS backend is connected to this host (405). Set VITE_CMS_API_URL in your deployment settings, or test locally at http://localhost:5173/laa-login.'
         : payload?.error?.message || `Request failed (${res.status})`;

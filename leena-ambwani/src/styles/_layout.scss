@@ -88,6 +88,13 @@
     .is-scrolled & { height: 70px; }
     @include down($bp-md) { height: 68px; }
   }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: none;
+  }
 }
 
 .brand {

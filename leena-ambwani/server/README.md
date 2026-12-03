@@ -4,6 +4,18 @@ Secure Express + SQLite backend providing authentication, structured per-compone
 
 ## Setup
 
+From the repository root, run `npm install` once, then start the frontend and CMS backend together with:
+
+```bash
+npm run dev
+```
+
+This starts Vite on port 5173 and the CMS API on port 5000.
+
+To configure the local admin account, copy `.env.example` to `.env` in this directory before starting the server.
+
+For backend-only development:
+
 ```bash
 cd server
 cp .env.example .env

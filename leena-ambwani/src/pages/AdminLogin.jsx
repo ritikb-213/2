@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../context/useAuth';
 import { useContent } from '../context/useContent';
 import { cmsApi } from '../lib/cmsApi';
 import Button from '../components/Button';
