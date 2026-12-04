@@ -13,7 +13,7 @@ import {
 
 export default function Admin() {
   const { user, authChecked, logout } = useAuth();
-  const { services, posts, refreshContent } = useContent();
+  const { services, posts, refreshContent, clearSiteCache } = useContent();
   const navigate = useNavigate();
 
   const [tab, setTab] = useState('components');
@@ -33,6 +33,7 @@ export default function Admin() {
   const [pickerCallback, setPickerCallback] = useState(null);
   const [notice, setNotice] = useState(null);
   const [saving, setSaving] = useState(false);
+  const [clearingCache, setClearingCache] = useState(false);
 
   const [pwForm, setPwForm] = useState({ currentPassword: '', newPassword: '' });
   const [showPwModal, setShowPwModal] = useState(false);
@@ -40,6 +41,20 @@ export default function Admin() {
   const handleLogout = async () => {
     await logout();
     navigate('/laa-login', { replace: true });
+  };
+
+  const handleClearCache = async () => {
+    setClearingCache(true);
+    try {
+      if (!(await clearSiteCache())) {
+        throw new Error('Could not refresh content from the CMS. Check the backend connection and try again.');
+      }
+      notify('ok', 'Site cache cleared and latest content loaded.');
+    } catch (err) {
+      notify('err', err.message || 'Failed to clear site cache.');
+    } finally {
+      setClearingCache(false);
+    }
   };
 
   const notify = (type, text) => {
@@ -283,6 +298,9 @@ export default function Admin() {
               Change password
             </button>
             <Link to="/" className="admin-mini-btn">View site</Link>
+            <button type="button" className="admin-mini-btn" onClick={handleClearCache} disabled={clearingCache}>
+              {clearingCache ? 'Clearing…' : 'Clear site cache'}
+            </button>
             <Button variant="outline" size="sm" onClick={handleLogout}>Sign out</Button>
           </div>
         </header>

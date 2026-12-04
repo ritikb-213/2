@@ -1,5 +1,7 @@
+import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/useAuth';
+import { useContent } from '../context/useContent';
 
 /**
  * Sticky top admin bar — conditionally rendered ONLY when authenticated.
@@ -7,8 +9,23 @@ import { useAuth } from '../context/useAuth';
  */
 export default function AdminBar() {
   const { user, editMode, toggleEditMode, logout } = useAuth();
+  const { clearSiteCache } = useContent();
   const { pathname } = useLocation();
   const navigate = useNavigate();
+  const [clearingCache, setClearingCache] = useState(false);
+  const [cacheNotice, setCacheNotice] = useState(null);
+  const [cacheNoticeLeaving, setCacheNoticeLeaving] = useState(false);
+
+  useEffect(() => {
+    if (!cacheNotice) return undefined;
+    setCacheNoticeLeaving(false);
+    const fadeTimeout = window.setTimeout(() => setCacheNoticeLeaving(true), 4600);
+    const removeTimeout = window.setTimeout(() => setCacheNotice(null), 5000);
+    return () => {
+      window.clearTimeout(fadeTimeout);
+      window.clearTimeout(removeTimeout);
+    };
+  }, [cacheNotice]);
 
   if (!user) return null;
 
@@ -17,6 +34,21 @@ export default function AdminBar() {
   const handleLogout = async () => {
     await logout();
     navigate('/laa-login', { replace: true });
+  };
+
+  const handleClearCache = async () => {
+    setClearingCache(true);
+    setCacheNotice(null);
+    try {
+      if (!(await clearSiteCache())) {
+        throw new Error('CMS refresh failed. Check the backend connection.');
+      }
+      setCacheNotice({ text: 'Cache cleared.' });
+    } catch (err) {
+      setCacheNotice({ text: 'Cache clear failed.', error: err.message });
+    } finally {
+      setClearingCache(false);
+    }
   };
 
   return (
@@ -48,6 +80,19 @@ export default function AdminBar() {
             <Link to="/admin" className="admin-bar__btn admin-bar__btn--primary">
               Dashboard
             </Link>
+          )}
+
+          <button type="button" className="admin-bar__btn" onClick={handleClearCache} disabled={clearingCache}>
+            {clearingCache ? 'Clearing…' : 'Clear cache'}
+          </button>
+          {cacheNotice && (
+            <span
+              className={`admin-bar__cache-status ${cacheNotice.error ? 'is-error' : ''} ${cacheNoticeLeaving ? 'is-leaving' : ''}`}
+              role="status"
+              title={cacheNotice.error || cacheNotice.text}
+            >
+              {cacheNotice.text}
+            </span>
           )}
 
           <button type="button" className="admin-bar__btn admin-bar__btn--ghost" onClick={handleLogout}>
