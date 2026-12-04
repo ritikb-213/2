@@ -148,26 +148,43 @@
 .mobile-menu {
   position: fixed;
   top: 0;
-  right: 0;
+  left: 0;
   bottom: 0;
   z-index: 101;
-  width: min(360px, 86vw);
-  padding: 18px 28px 32px;
+  width: 100%;
+  padding: 18px 22px 32px;
   background: $navy;
   color: $white;
   display: flex;
   flex-direction: column;
-  overflow-y: auto;
+  overflow: hidden;
   @include dotted-bg;
 
   &__head {
+    position: relative;
+    z-index: 2;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 36px;
-    span { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #aabdee; }
+    flex: none;
+    margin: -18px -22px 36px;
+    padding: 18px 22px;
+    background: $navy-900;
+    .mobile-menu__brand {
+      display: flex;
+      align-items: center;
+      img { display: block; width: auto; height: 32px; }
+    }
   }
   ul { list-style: none; margin: 0; padding: 0; }
+  > ul {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 16px;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
   li a {
     display: flex;
     justify-content: space-between;
@@ -179,6 +196,42 @@
     border-bottom: 1px solid rgba($white, 0.1);
     svg { font-size: 0.9rem; opacity: 0.5; transition: transform 0.3s $ease, opacity 0.3s; }
     &.active, &:hover { color: #aabdee; svg { opacity: 1; } }
+  }
+  &__services-row {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid rgba($white, 0.1);
+    li & > a {
+      flex: 1;
+      border-bottom: 0;
+    }
+  }
+  &__services-toggle {
+    display: grid;
+    justify-items: end;
+    align-items: center;
+    width: 44px;
+    padding: 0 4px;
+    align-self: stretch;
+    border: 0;
+    background: transparent;
+    color: $white;
+    cursor: pointer;
+    svg { font-size: 0.9rem; opacity: 0.5; transition: transform 0.3s $ease, opacity 0.3s; }
+    &:hover, &.is-open {
+      color: #aabdee;
+      svg { opacity: 1; }
+    }
+    &.is-open svg { transform: rotate(180deg); }
+  }
+  &__submenu {
+    overflow: hidden;
+    li a {
+      padding: 12px 4px 12px 18px;
+      font-size: 1.05rem;
+      color: rgba($white, 0.8);
+      border-bottom-color: rgba($white, 0.08);
+    }
   }
   &__contact {
     margin-top: auto;
