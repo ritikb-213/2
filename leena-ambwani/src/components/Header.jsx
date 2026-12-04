@@ -14,10 +14,11 @@ import { useContent } from '../context/useContent';
 import { img } from '../data/images';
 
 export default function Header() {
+  const { pathname } = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const { pathname } = useLocation();
   const { components, services } = useContent();
   const site = components.siteSettings;
   const navigation = components.navigation;
@@ -35,6 +36,7 @@ export default function Header() {
   const prevPath = useRef(pathname);
   useEffect(() => {
     setOpen(false);
+    setMobileServicesOpen(false);
     if (prevPath.current === pathname) return;
     prevPath.current = pathname;
     setMegaOff(true);
@@ -42,10 +44,21 @@ export default function Header() {
   }, [pathname]);
 
   useEffect(() => {
-    document.body.classList.toggle('nav-open', open);
+    const body = document.body;
+    const previousOverflow = body.style.overflow;
+    body.classList.toggle('nav-open', open);
+    if (open) {
+      body.style.overflow = 'hidden';
+      if (window.__lenis) window.__lenis.stop();
+    }
     const onKey = (e) => e.key === 'Escape' && setOpen(false);
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    return () => {
+      body.classList.remove('nav-open');
+      body.style.overflow = previousOverflow;
+      if (open && window.__lenis) window.__lenis.start();
+      window.removeEventListener('keydown', onKey);
+    };
   }, [open]);
 
   useEffect(() => {
@@ -150,13 +163,15 @@ export default function Header() {
               data-lenis-prevent
               className="mobile-menu"
               aria-label="Mobile"
-              initial={{ x: '100%' }}
+              initial={{ x: '-100%' }}
               animate={{ x: 0 }}
-              exit={{ x: '100%' }}
+              exit={{ x: '-100%' }}
               transition={{ type: 'tween', duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             >
               <div className="mobile-menu__head">
-                <span>Menu</span>
+                <Link to="/" className="brand mobile-menu__brand" aria-label={`${site.name} — Home`} onClick={() => setOpen(false)}>
+                  <img src={logo} alt={site.name} width="291" height="69" />
+                </Link>
                 <button onClick={() => setOpen(false)} aria-label="Close menu" autoFocus>
                   <Ico icon={faXmark} />
                 </button>
@@ -169,10 +184,50 @@ export default function Header() {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.1 + i * 0.06 }}
                   >
-                    <NavLink to={n.to} end={n.to === '/'}>
-                      {n.label}
-                      <Ico icon={faArrowRight} />
-                    </NavLink>
+                    {n.to === '/services' ? (
+                      <>
+                        <div className="mobile-menu__services-row">
+                          <NavLink to={n.to}>
+                            {n.label}
+                          </NavLink>
+                          <button
+                            type="button"
+                            className={`mobile-menu__services-toggle ${mobileServicesOpen ? 'is-open' : ''}`}
+                            aria-label={`${mobileServicesOpen ? 'Hide' : 'Show'} service links`}
+                            aria-expanded={mobileServicesOpen}
+                            aria-controls="mobile-service-links"
+                            onClick={() => setMobileServicesOpen((expanded) => !expanded)}
+                          >
+                            <Ico icon={faChevronDown} />
+                          </button>
+                        </div>
+                        <AnimatePresence initial={false}>
+                          {mobileServicesOpen && (
+                            <motion.ul
+                              id="mobile-service-links"
+                              className="mobile-menu__submenu"
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: 'auto', opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{ duration: 0.25 }}
+                            >
+                              {services.map((service) => (
+                                <li key={service.slug}>
+                                  <NavLink to={`/services/${service.slug}`}>
+                                    {service.title}
+                                  </NavLink>
+                                </li>
+                              ))}
+                            </motion.ul>
+                          )}
+                        </AnimatePresence>
+                      </>
+                    ) : (
+                      <NavLink to={n.to} end={n.to === '/'}>
+                        {n.label}
+                        <Ico icon={faArrowRight} />
+                      </NavLink>
+                    )}
                   </motion.li>
                 ))}
               </ul>
