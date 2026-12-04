@@ -718,3 +718,60 @@ $field: #f1f3f8;
 .ag-page-hero__title.is-long .mega-line > span { white-space: normal; }
 .ag-side-dark .key,
 .ag-dark .key { background-image: $key-dark; }
+
+// Banner glow starts from the top-right corner (footer glow is unchanged).
+.ag-hero > .ag-hero__glow,
+.ag-page-hero > .ag-hero__glow {
+  background:
+    radial-gradient(38% 55% at 0% 30%, rgba(#2a57cc, 0.38), transparent 70%),
+    radial-gradient(55% 75% at 100% 0%, rgba(#a4b6e2, 0.3), transparent 70%);
+}
+
+// "In her words" background: brighter dots blink slowly over the static grid.
+// Tile sizes and offsets are multiples of the 14px grid so the dots line up.
+@media (prefers-reduced-motion: no-preference) {
+  .ag-voice__dots {
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(#e0e7f6, 0.95) 1.4px, transparent 2px);
+      opacity: 0;
+      animation: voice-dot-blink 4s ease-in-out infinite;
+    }
+    &::before { background-size: 42px 42px; }
+    &::after {
+      background-size: 70px 70px;
+      background-position: 28px 14px;
+      animation-duration: 6s;
+      animation-delay: -3s;
+    }
+  }
+}
+
+@keyframes voice-dot-blink { 50% { opacity: 0.4; } }
+
+// Soft glow inside the quote card, starting from the top-right corner.
+.ag-voice__card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(75% 100% at 100% 0%, rgba(#a4b6e2, 0.28), rgba(#a4b6e2, 0.08) 45%, transparent 75%);
+    pointer-events: none;
+  }
+}
+
+// Hero title pill: frame the gavel on marble so it reads at a small size.
+.ag-capsule img {
+  object-position: 50% 35%;
+  scale: 1.35;
+  transform-origin: 47% 40%;
+}

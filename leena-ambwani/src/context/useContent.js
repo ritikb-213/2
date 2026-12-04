@@ -39,8 +39,8 @@ export const defaultComponents = {
     primaryCtaTo: '/compliance-tools#book',
     secondaryCtaLabel: 'Explore Services',
     secondaryCtaTo: '/services',
-    capsuleImage: defaultImages.gavelDark.sm,
-    capsuleAlt: defaultImages.gavelDark.alt,
+    capsuleImage: defaultImages.gavelMarble.sm,
+    capsuleAlt: defaultImages.gavelMarble.alt,
   },
   showcase: {
     image: defaultImages.courtroom.src,

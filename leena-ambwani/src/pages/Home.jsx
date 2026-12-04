@@ -55,6 +55,12 @@ function Hero() {
   const { components } = useContent();
   const h = components.hero;
   const imgData = components.images || img;
+  // Saved CMS content may still hold the old dark default; show the light gavel instead.
+  // Any other image chosen in the admin panel is used as it is.
+  const isOldDefault = !h.capsuleImage || h.capsuleImage.includes('photo-1769029265788-d7921a103403');
+  const capsule = isOldDefault
+    ? { src: imgData.gavelMarble.sm, alt: imgData.gavelMarble.alt }
+    : { src: h.capsuleImage, alt: h.capsuleAlt || '' };
   return (
     <section className="ag-hero">
       <div className="ag-hero__glow" aria-hidden="true" />
@@ -76,7 +82,7 @@ function Hero() {
               transition={{ duration: 1.2, ease, delay: 0.5 + introDelay() }}
               aria-hidden="true"
             >
-              <img src={h.capsuleImage || imgData.gavelDark.sm} alt={h.capsuleAlt || ''} />
+              <img src={capsule.src} alt={capsule.alt} />
             </motion.span>
             {h.line2}
           </Line>
