@@ -690,7 +690,28 @@ $field: #f1f3f8;
   &__lines { display: grid; gap: 4px; a { color: $white; font-weight: 600; font-size: 0.94rem; &:hover { color: #aabdee; } } }
   .footer-logo { margin: 0; }
   .footer-wordmark { margin-top: 48px; }
-  .footer-bottom { border-top-color: rgba($white, 0.1); }
+  // Legal lines on one row; studio credit centred in its own strip, clear of the assistant button.
+  .footer-bottom {
+    border-top-color: rgba($white, 0.1);
+    padding-bottom: 20px;
+    @include down($bp-md) {
+      justify-content: center;
+      text-align: center;
+      padding-bottom: 96px;
+    }
+  }
+  .footer-credit {
+    flex-basis: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px 12px;
+    margin-top: 14px;
+    padding-top: 18px;
+    border-top: 1px solid rgba($white, 0.1);
+    img { display: block; width: 96px; height: auto; }
+  }
 }
 
 // Long banner titles wrap; dark cards inside light sections keep the light key gradient.
