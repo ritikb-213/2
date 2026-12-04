@@ -216,7 +216,7 @@ h1 em, h2 em, h3 em { font-weight: 400; }
   padding: clamp(100px, 13vh, 140px) 0 clamp(40px, 6vh, 64px);
   background: $ag-dark;
   color: $white;
-  @include down($bp-md) { min-height: auto; padding: 100px 0 48px; }
+  @include down($bp-md) { min-height: auto; padding: 124px 0 48px; }
 
   &__inner {
     flex: 1;
@@ -225,6 +225,7 @@ h1 em, h2 em, h3 em { font-weight: 400; }
     justify-content: center;
     gap: clamp(1.4rem, 3.2vh, 3.2rem);
   }
+
   &__title { font-size: clamp(2.7rem, 11.4vw, 11.5rem); }
   &__foot {
     display: flex;
@@ -234,6 +235,12 @@ h1 em, h2 em, h3 em { font-weight: 400; }
     gap: 24px 32px;
   }
   &__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+}
+
+body.has-admin-bar .ag-hero {
+  @include down($bp-md) {
+    padding-top: calc(124px + var(--admin-bar-height, 44px));
+  }
 }
 
 .ag-hero__glow {
