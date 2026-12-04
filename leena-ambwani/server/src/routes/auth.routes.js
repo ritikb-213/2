@@ -15,6 +15,7 @@ const router = Router();
 const loginSchema = z.object({
   email: z.string().trim().email('Valid email is required.').toLowerCase(),
   password: z.string().min(1, 'Password is required.').max(128),
+  rememberMe: z.boolean().default(false),
 });
 
 const passwordRules = z
@@ -24,6 +25,20 @@ const passwordRules = z
   .regex(/[A-Z]/, 'Password must include an uppercase letter.')
   .regex(/[a-z]/, 'Password must include a lowercase letter.')
   .regex(/[0-9]/, 'Password must include a number.');
+
+const createAdminSchema = z
+  .object({
+    adminEmail: z.string().trim().email('Valid admin email is required.').toLowerCase(),
+    adminPassword: z.string().min(1, 'Admin password is required.').max(128),
+    name: z.string().trim().min(1, 'Name is required.').max(100),
+    email: z.string().trim().email('Valid email is required.').toLowerCase(),
+    password: passwordRules,
+    confirmPassword: z.string().min(1, 'Please confirm the new password.').max(128),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    path: ['confirmPassword'],
+    message: 'Passwords do not match.',
+  });
 
 const changePasswordSchema = z.object({
   currentPassword: z.string().min(1, 'Current password is required.').max(128),
@@ -49,7 +64,7 @@ function hashResetToken(token) {
  */
 router.post('/login', authLimiter, validateBody(loginSchema), async (req, res, next) => {
   try {
-    const { email, password } = req.body;
+    const { email, password, rememberMe } = req.body;
     const user = db
       .prepare('SELECT id, email, name, role, password_hash FROM users WHERE email = ?')
       .get(email);
@@ -65,13 +80,60 @@ router.post('/login', authLimiter, validateBody(loginSchema), async (req, res, n
       });
     }
 
-    const token = signAuthToken(user);
-    res.cookie(env.cookieName, token, getCookieOptions());
+    const token = signAuthToken(user, rememberMe);
+    res.cookie(env.cookieName, token, getCookieOptions(rememberMe));
 
     return res.json({
       ok: true,
       data: {
         user: { id: user.id, email: user.email, name: user.name, role: user.role },
+      },
+    });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+/**
+ * POST /api/auth/register
+ * Creates an admin account only after verifying an existing admin's credentials.
+ */
+router.post('/register', authLimiter, validateBody(createAdminSchema), async (req, res, next) => {
+  try {
+    const { adminEmail, adminPassword, name, email, password } = req.body;
+    const admin = db
+      .prepare('SELECT password_hash, role FROM users WHERE email = ?')
+      .get(adminEmail);
+
+    const dummyHash = '$2b$12$C6UzMDM.H6dfI/f/IKcEeO6v7bX6A4bQ2pK6cD9H0dX9L8N6E1vG6';
+    const validAdminPassword = await bcrypt.compare(adminPassword, admin?.password_hash || dummyHash);
+    if (!admin || admin.role !== 'admin' || !validAdminPassword) {
+      return res.status(401).json({
+        ok: false,
+        error: { code: 'INVALID_ADMIN_CREDENTIALS', message: 'Existing admin credentials are invalid.' },
+      });
+    }
+
+    const passwordHash = await bcrypt.hash(password, 12);
+    const result = db
+      .prepare(`
+        INSERT INTO users (email, name, password_hash, role)
+        VALUES (?, ?, ?, 'admin')
+        ON CONFLICT(email) DO NOTHING
+      `)
+      .run(email, name, passwordHash);
+
+    if (result.changes === 0) {
+      return res.status(409).json({
+        ok: false,
+        error: { code: 'EMAIL_IN_USE', message: 'An account with this email already exists.' },
+      });
+    }
+
+    return res.status(201).json({
+      ok: true,
+      data: {
+        user: { id: Number(result.lastInsertRowid), email, name, role: 'admin' },
       },
     });
   } catch (err) {

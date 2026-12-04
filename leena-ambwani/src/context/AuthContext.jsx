@@ -33,8 +33,8 @@ export function AuthProvider({ children }) {
     }
   }, [user, editMode]);
 
-  const login = useCallback(async (email, password) => {
-    const res = await cmsApi.login(email, password);
+  const login = useCallback(async (email, password, rememberMe = false) => {
+    const res = await cmsApi.login(email, password, rememberMe);
     setUser(res.user);
     setAuthChecked(true);
     return res.user;

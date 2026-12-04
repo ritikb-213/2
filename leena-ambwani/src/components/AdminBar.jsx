@@ -16,7 +16,7 @@ export default function AdminBar() {
 
   const handleLogout = async () => {
     await logout();
-    if (onDashboard) navigate('/');
+    navigate('/laa-login', { replace: true });
   };
 
   return (

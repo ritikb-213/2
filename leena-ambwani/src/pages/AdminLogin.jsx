@@ -18,9 +18,17 @@ export default function AdminLogin() {
   const [searchParams, setSearchParams] = useSearchParams();
   const urlToken = searchParams.get('resetToken') || '';
 
-  const [mode, setMode] = useState(urlToken ? 'reset' : 'login'); // login | forgot | reset
+  const [mode, setMode] = useState(urlToken ? 'reset' : 'login'); // login | create | forgot | reset
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [rememberMe, setRememberMe] = useState(false);
+
+  const [adminEmail, setAdminEmail] = useState('');
+  const [adminPassword, setAdminPassword] = useState('');
+  const [accountName, setAccountName] = useState('');
+  const [accountEmail, setAccountEmail] = useState('');
+  const [accountPassword, setAccountPassword] = useState('');
+  const [confirmAccountPassword, setConfirmAccountPassword] = useState('');
 
   const [forgotEmail, setForgotEmail] = useState('');
   const [resetToken, setResetToken] = useState(urlToken);
@@ -62,11 +70,48 @@ export default function AdminLogin() {
     setInfo('');
     setSubmitting(true);
     try {
-      await login(email, password);
+      await login(email, password, rememberMe);
       await refreshContent();
       navigate('/', { replace: true });
     } catch (err) {
       setError(err.message || 'Sign in failed. Verify your credentials and backend server.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleCreateAccount = async (e) => {
+    e.preventDefault();
+    if (submitting) return;
+    setError('');
+    setInfo('');
+    if (accountPassword !== confirmAccountPassword) {
+      setError('Passwords do not match.');
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const res = await cmsApi.createAdminAccount({
+        adminEmail,
+        adminPassword,
+        name: accountName,
+        email: accountEmail,
+        password: accountPassword,
+        confirmPassword: confirmAccountPassword,
+      });
+      setEmail(res.user.email);
+      setPassword('');
+      setAdminEmail('');
+      setAdminPassword('');
+      setAccountName('');
+      setAccountEmail('');
+      setAccountPassword('');
+      setConfirmAccountPassword('');
+      setMode('login');
+      setInfo('Account created. Sign in with the new account credentials.');
+    } catch (err) {
+      setError(err.message || 'Unable to create account.');
     } finally {
       setSubmitting(false);
     }
@@ -121,14 +166,17 @@ export default function AdminLogin() {
           <span className="ag-kicker"><i /> Authorized Access</span>
           <h1>
             {mode === 'login' && 'CMS Sign In'}
+            {mode === 'create' && 'Create Admin Account'}
             {mode === 'forgot' && 'Forgot Password'}
             {mode === 'reset' && 'Reset Password'}
           </h1>
-          <p className="admin-login-sub">
-            {mode === 'login' && 'Sign in to unlock the sticky admin bar, inline Edit Mode, and full component & media dashboard.'}
-            {mode === 'forgot' && 'Enter your admin email to receive a password reset link (valid for 15 minutes).'}
-            {mode === 'reset' && 'Enter your reset token and choose a new password (10+ chars with upper, lower, and a number).'}
-          </p>
+          {mode !== 'login' && (
+            <p className="admin-login-sub">
+              {mode === 'forgot' && 'Enter your admin email to receive a password reset link (valid for 15 minutes).'}
+              {mode === 'reset' && 'Enter your reset token and choose a new password (10+ chars with upper, lower, and a number).'}
+              {mode === 'create' && 'Verify your existing admin credentials to authorize a new account.'}
+            </p>
+          )}
 
           {info && (
             <div className="admin-alert admin-alert--ok" role="status">
@@ -178,9 +226,109 @@ export default function AdminLogin() {
                 />
               </div>
 
+              <label className="admin-remember" htmlFor="laa-remember-me">
+                <input
+                  id="laa-remember-me"
+                  type="checkbox"
+                  checked={rememberMe}
+                  onChange={(e) => setRememberMe(e.target.checked)}
+                />
+                <span>Remember me for 30 days</span>
+              </label>
+
               <Button type="submit" variant="grad" disabled={submitting} aria-busy={submitting}>
                 {submitting ? 'Signing in…' : <>Sign In <span className="btn__chip"><Ico icon={faArrowRight} /></span></>}
               </Button>
+            </form>
+          )}
+
+          {mode === 'create' && (
+            <form onSubmit={handleCreateAccount} className="admin-login-form">
+              <div className="admin-field">
+                <label htmlFor="laa-create-admin-email">Existing admin email</label>
+                <input
+                  id="laa-create-admin-email"
+                  type="email"
+                  required
+                  autoFocus
+                  autoComplete="username"
+                  value={adminEmail}
+                  onChange={(e) => setAdminEmail(e.target.value)}
+                  placeholder="admin@leenaambwani.com"
+                />
+              </div>
+
+              <div className="admin-field">
+                <label htmlFor="laa-create-admin-password">Existing admin password</label>
+                <input
+                  id="laa-create-admin-password"
+                  type="password"
+                  required
+                  autoComplete="current-password"
+                  value={adminPassword}
+                  onChange={(e) => setAdminPassword(e.target.value)}
+                />
+              </div>
+
+              <div className="admin-field">
+                <label htmlFor="laa-create-name">New admin name</label>
+                <input
+                  id="laa-create-name"
+                  type="text"
+                  required
+                  autoComplete="name"
+                  value={accountName}
+                  onChange={(e) => setAccountName(e.target.value)}
+                />
+              </div>
+
+              <div className="admin-field">
+                <label htmlFor="laa-create-email">New admin email</label>
+                <input
+                  id="laa-create-email"
+                  type="email"
+                  required
+                  autoComplete="email"
+                  value={accountEmail}
+                  onChange={(e) => setAccountEmail(e.target.value)}
+                  placeholder="name@example.com"
+                />
+              </div>
+
+              <div className="admin-field">
+                <label htmlFor="laa-create-password">New admin password</label>
+                <input
+                  id="laa-create-password"
+                  type="password"
+                  required
+                  autoComplete="new-password"
+                  value={accountPassword}
+                  onChange={(e) => setAccountPassword(e.target.value)}
+                  placeholder="10+ chars, upper, lower & number"
+                />
+              </div>
+
+              <div className="admin-field">
+                <label htmlFor="laa-confirm-account-password">Confirm new password</label>
+                <input
+                  id="laa-confirm-account-password"
+                  type="password"
+                  required
+                  autoComplete="new-password"
+                  value={confirmAccountPassword}
+                  onChange={(e) => setConfirmAccountPassword(e.target.value)}
+                />
+              </div>
+
+              <Button type="submit" variant="grad" disabled={submitting} aria-busy={submitting}>
+                {submitting ? 'Creating account…' : <>Create Account <span className="btn__chip"><Ico icon={faArrowRight} /></span></>}
+              </Button>
+
+              <div className="admin-login-links">
+                <button type="button" className="admin-link-btn" onClick={() => switchMode('login')}>
+                  Back to sign in
+                </button>
+              </div>
             </form>
           )}
 
@@ -267,7 +415,14 @@ export default function AdminLogin() {
             </form>
           )}
 
-          <Link to="/" className="admin-back-link">← Return to website</Link>
+          <div className="admin-login-footer">
+            <Link to="/" className="admin-back-link">← Return to website</Link>
+            {mode === 'login' && (
+              <button type="button" className="admin-link-btn" onClick={() => switchMode('create')}>
+                Create account
+              </button>
+            )}
+          </div>
         </div>
       </div>
     </section>

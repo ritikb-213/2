@@ -3,6 +3,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import jwt from 'jsonwebtoken';
 
 const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'laa-cms-test-'));
 process.env.DB_PATH = path.join(tmpDir, 'test-cms.db');
@@ -77,6 +78,7 @@ test('admin login sets HttpOnly cookie and unlocks protected session', async () 
   const setCookie = res.headers.get('set-cookie') || '';
   assert.match(setCookie, /laa_admin_token=/);
   assert.match(setCookie, /HttpOnly/i);
+  assert.match(setCookie, /Max-Age=604800/i);
   authCookie = setCookie.split(';')[0];
 
   const session = await fetch(`${baseUrl}/api/auth/session`, {
@@ -85,6 +87,71 @@ test('admin login sets HttpOnly cookie and unlocks protected session', async () 
   const sessionBody = await session.json();
   assert.equal(sessionBody.data.authenticated, true);
   assert.equal(sessionBody.data.user.email, 'admin@leenaambwani.com');
+
+  const rememberedRes = await fetch(`${baseUrl}/api/auth/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      email: 'admin@leenaambwani.com',
+      password: 'ChangeMeNow!123',
+      rememberMe: true,
+    }),
+  });
+  assert.equal(rememberedRes.status, 200);
+  const rememberedCookie = rememberedRes.headers.get('set-cookie') || '';
+  assert.match(rememberedCookie, /Max-Age=2592000/i);
+  const rememberedToken = rememberedCookie.match(/laa_admin_token=([^;]+)/)?.[1];
+  const rememberedClaims = jwt.decode(rememberedToken);
+  assert.equal(rememberedClaims.exp - rememberedClaims.iat, 30 * 24 * 60 * 60);
+});
+
+test('creating an admin account requires valid existing admin credentials', async () => {
+  const account = {
+    adminEmail: 'admin@leenaambwani.com',
+    adminPassword: 'ChangeMeNow!123',
+    name: 'Secondary Admin',
+    email: 'secondary-admin@example.com',
+    password: 'NewAdminPass123',
+    confirmPassword: 'NewAdminPass123',
+  };
+
+  const denied = await fetch(`${baseUrl}/api/auth/register`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ...account, adminPassword: 'wrong-password' }),
+  });
+  assert.equal(denied.status, 401);
+
+  const mismatch = await fetch(`${baseUrl}/api/auth/register`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ...account, confirmPassword: 'DifferentPassword123' }),
+  });
+  assert.equal(mismatch.status, 400);
+
+  const created = await fetch(`${baseUrl}/api/auth/register`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(account),
+  });
+  assert.equal(created.status, 201);
+  const createdBody = await created.json();
+  assert.equal(createdBody.data.user.email, account.email);
+  assert.equal(createdBody.data.user.role, 'admin');
+
+  const duplicate = await fetch(`${baseUrl}/api/auth/register`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(account),
+  });
+  assert.equal(duplicate.status, 409);
+
+  const login = await fetch(`${baseUrl}/api/auth/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: account.email, password: account.password }),
+  });
+  assert.equal(login.status, 200);
 });
 
 test('component content CRUD and reset persist in SQLite', async () => {

@@ -2,22 +2,25 @@ import jwt from 'jsonwebtoken';
 import { env } from '../config/env.js';
 import { db } from '../db/database.js';
 
-export function signAuthToken(user) {
+const REMEMBER_ME_SECONDS = 30 * 24 * 60 * 60;
+const REMEMBER_ME_MAX_AGE = REMEMBER_ME_SECONDS * 1000;
+
+export function signAuthToken(user, rememberMe = false) {
   return jwt.sign(
     { sub: String(user.id), email: user.email, role: user.role },
     env.jwtSecret,
-    { algorithm: 'HS256', expiresIn: env.jwtExpiresIn },
+    { algorithm: 'HS256', expiresIn: rememberMe ? REMEMBER_ME_SECONDS : env.jwtExpiresIn },
   );
 }
 
-export function getCookieOptions() {
+export function getCookieOptions(rememberMe = false) {
   const sameSite = ['lax', 'strict', 'none'].includes(env.cookieSameSite) ? env.cookieSameSite : 'lax';
   return {
     httpOnly: true,
     sameSite,
     secure: env.isProd || sameSite === 'none',
     path: '/',
-    maxAge: 7 * 24 * 60 * 60 * 1000,
+    maxAge: rememberMe ? REMEMBER_ME_MAX_AGE : 7 * 24 * 60 * 60 * 1000,
   };
 }
 

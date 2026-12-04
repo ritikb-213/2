@@ -38,7 +38,7 @@ $hover-shadow: 0 14px 30px -12px rgba(29, 72, 184, 0.55);
   top: calc(100% + 12px);
   left: 50%;
   z-index: 120;
-  width: min(1000px, 94vw);
+  width: min(1000px, calc(100vw - 16px));
   display: grid;
   grid-template-columns: 1fr 270px;
   gap: 16px;
@@ -52,7 +52,7 @@ $hover-shadow: 0 14px 30px -12px rgba(29, 72, 184, 0.55);
   pointer-events: none;
   transform: translate(-50%, 10px);
   transition: opacity 0.3s $e, transform 0.3s $e, visibility 0s 0.3s;
-  &::before { content: ''; position: absolute; left: 0; right: 0; top: -16px; height: 16px; }
+  &::before { content: ''; position: absolute; left: 0; right: 0; top: -64px; height: 64px; }
   > * { opacity: 0; transform: translateY(8px); transition: opacity 0.35s $e, transform 0.35s $e; }
 }
 .nav-mega:is(:hover, :focus-within):not(.is-off) .mega-panel {
