@@ -29,6 +29,8 @@ npm run dev
 ## Security Controls
 
 - **JWT in HttpOnly Cookies** (`laa_admin_token`, `SameSite=Lax`, `Secure` in production)
+- **Remember Me**: admin logins last 30 days when selected; otherwise the existing 7-day session lifetime applies
+- **Admin Account Creation**: creating an account requires valid credentials for an existing admin
 - **bcrypt Password Hashing** (cost factor 12) + timing-safe login fallback
 - **Rate Limiting**: 15 login attempts / 15m per IP, 300 API reads / 15m, 100 writes / 15m
 - **Helmet** security headers & strict **CORS** origin allowlist (`credentials: true`)

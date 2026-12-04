@@ -34,8 +34,10 @@ async function request(path, options = {}) {
 
 export const cmsApi = {
   getPublicContent: () => request('/api/content'),
-  login: (email, password) =>
-    request('/api/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) }),
+  login: (email, password, rememberMe = false) =>
+    request('/api/auth/login', { method: 'POST', body: JSON.stringify({ email, password, rememberMe }) }),
+  createAdminAccount: (account) =>
+    request('/api/auth/register', { method: 'POST', body: JSON.stringify(account) }),
   logout: () => request('/api/auth/logout', { method: 'POST' }),
   getSession: () => request('/api/auth/session'),
   getMe: () => request('/api/auth/me'),

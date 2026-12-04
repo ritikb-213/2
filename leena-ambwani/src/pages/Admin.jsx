@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { cmsApi } from '../lib/cmsApi';
 import { useAuth } from '../context/useAuth';
 import { useContent } from '../context/useContent';
@@ -14,6 +14,7 @@ import {
 export default function Admin() {
   const { user, authChecked, logout } = useAuth();
   const { services, posts, refreshContent } = useContent();
+  const navigate = useNavigate();
 
   const [tab, setTab] = useState('components');
   const [components, setComponents] = useState([]);
@@ -35,6 +36,11 @@ export default function Admin() {
 
   const [pwForm, setPwForm] = useState({ currentPassword: '', newPassword: '' });
   const [showPwModal, setShowPwModal] = useState(false);
+
+  const handleLogout = async () => {
+    await logout();
+    navigate('/laa-login', { replace: true });
+  };
 
   const notify = (type, text) => {
     setNotice({ type, text });
@@ -277,7 +283,7 @@ export default function Admin() {
               Change password
             </button>
             <Link to="/" className="admin-mini-btn">View site</Link>
-            <Button variant="outline" size="sm" onClick={logout}>Sign out</Button>
+            <Button variant="outline" size="sm" onClick={handleLogout}>Sign out</Button>
           </div>
         </header>
 

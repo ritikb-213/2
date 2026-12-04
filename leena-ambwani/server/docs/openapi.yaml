@@ -58,11 +58,51 @@ paths:
                 password:
                   type: string
                   example: ChangeMeNow!123
+                rememberMe:
+                  type: boolean
+                  default: false
+                  description: Keep the login active for 30 days when true.
       responses:
         '200':
           description: Authenticated
         '401':
           description: Invalid credentials
+  /api/auth/register:
+    post:
+      summary: Create an admin account after verifying an existing admin
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [adminEmail, adminPassword, name, email, password, confirmPassword]
+              properties:
+                adminEmail:
+                  type: string
+                  format: email
+                adminPassword:
+                  type: string
+                name:
+                  type: string
+                  maxLength: 100
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+                  description: Must be 10+ characters and include uppercase, lowercase, and a number.
+                confirmPassword:
+                  type: string
+      responses:
+        '201':
+          description: Admin account created
+        '400':
+          description: Invalid input
+        '401':
+          description: Existing admin credentials are invalid
+        '409':
+          description: Email is already in use
   /api/auth/logout:
     post:
       summary: Admin logout (clears HttpOnly cookie)
