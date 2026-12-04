@@ -4,6 +4,7 @@ import { Ico } from './icons';
 import { faArrowRight } from './icons';
 import { faFacebookF, faLinkedinIn } from './icons';
 import logo from '../assets/images/logo.png';
+import kudosLogo from '../assets/images/kudos-intech.png';
 import Button from './Button';
 import { useContent } from '../context/useContent';
 import Editable from './Editable';
@@ -87,6 +88,10 @@ export default function Footer() {
             <span>
               Registered with the Institute of Company Secretaries of India (ICSI)
             </span>
+            <div className="footer-credit">
+              <span>Designed &amp; Developed By</span>
+              <img src={kudosLogo} alt="Kudos Intech" width="96" height="32" loading="lazy" />
+            </div>
           </div>
         </div>
       </footer>
