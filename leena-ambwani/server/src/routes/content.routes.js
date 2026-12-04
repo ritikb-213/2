@@ -97,6 +97,7 @@ function mapPost(row) {
  * Public bootstrap endpoint returning all components, services, and posts for the frontend.
  */
 router.get('/content', (_req, res) => {
+  res.set('Cache-Control', 'no-store');
   const componentRows = db.prepare('SELECT * FROM components ORDER BY category, key').all();
   const serviceRows = db.prepare('SELECT * FROM services ORDER BY sort_order ASC, id ASC').all();
   const postRows = db.prepare('SELECT * FROM posts ORDER BY date DESC, id DESC').all();

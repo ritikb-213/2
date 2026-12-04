@@ -248,6 +248,7 @@ export function useContent() {
       posts: defaultPosts,
       connected: false,
       refreshContent: async () => { },
+      clearSiteCache: async () => false,
     };
   }
   return ctx;

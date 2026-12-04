@@ -33,7 +33,7 @@ async function request(path, options = {}) {
 }
 
 export const cmsApi = {
-  getPublicContent: () => request('/api/content'),
+  getPublicContent: () => request('/api/content', { cache: 'no-store' }),
   login: (email, password, rememberMe = false) =>
     request('/api/auth/login', { method: 'POST', body: JSON.stringify({ email, password, rememberMe }) }),
   createAdminAccount: (account) =>

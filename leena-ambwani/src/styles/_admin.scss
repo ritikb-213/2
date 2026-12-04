@@ -64,6 +64,15 @@
     flex: none;
   }
 
+  &__cache-status {
+    color: #4ade80;
+    font-size: 0.72rem;
+    white-space: nowrap;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    &.is-error { color: #fca5a5; }
+    &.is-leaving { opacity: 0; transform: translateX(6px); }
+  }
+
   &__btn {
     display: inline-flex;
     align-items: center;

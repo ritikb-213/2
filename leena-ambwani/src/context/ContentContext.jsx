@@ -21,10 +21,20 @@ export function ContentProvider({ children }) {
         posts: data.posts?.length ? data.posts : defaultPosts,
         connected: true,
       });
+      return true;
     } catch {
       // Static fallback stays active if the CMS backend is not running.
+      return false;
     }
   }, []);
+
+  const clearSiteCache = useCallback(async () => {
+    if ('caches' in window) {
+      const cacheNames = await window.caches.keys();
+      await Promise.all(cacheNames.map((cacheName) => window.caches.delete(cacheName)));
+    }
+    return refreshContent();
+  }, [refreshContent]);
 
   useEffect(() => {
     refreshContent();
@@ -34,8 +44,9 @@ export function ContentProvider({ children }) {
     () => ({
       ...state,
       refreshContent,
+      clearSiteCache,
     }),
-    [state, refreshContent],
+    [state, refreshContent, clearSiteCache],
   );
 
   return <ContentContext.Provider value={value}>{children}</ContentContext.Provider>;
