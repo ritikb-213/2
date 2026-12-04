@@ -8,7 +8,7 @@
   left: 0;
   right: 0;
   z-index: 160;
-  height: 44px;
+  height: var(--admin-bar-height, 44px);
   display: flex;
   align-items: center;
   background: rgba(#070c22, 0.94);
@@ -122,13 +122,61 @@
 }
 
 body.has-admin-bar {
+  --admin-bar-height: 44px;
+
   .site-header {
-    top: 44px;
+    top: var(--admin-bar-height);
   }
 
   .admin-page {
-    padding-top: 158px;
+    padding-top: calc(114px + var(--admin-bar-height));
   }
+}
+
+@include down($bp-sm) {
+  .admin-bar {
+    height: 76px;
+
+    &__inner {
+      height: 100%;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    &__status {
+      justify-content: center;
+    }
+
+    &__actions {
+      display: flex;
+      width: 100%;
+      gap: 4px;
+    }
+
+    &__btn {
+      flex: 1 1 0;
+      justify-content: center;
+      min-width: 0;
+      padding: 4px 2px;
+      font-size: 0.68rem;
+      white-space: nowrap;
+    }
+
+    &__cache-status {
+      position: absolute;
+      top: calc(100% + 4px);
+      right: 12px;
+    }
+  }
+
+  body.has-admin-bar {
+    --admin-bar-height: 76px;
+  }
+
+  .admin-split { gap: 16px; }
+  .admin-sidebar { max-height: 38vh; }
+  .admin-main { padding: 18px; }
 }
 
 // ---------- Inline Edit Mode overlays (rendered ONLY in Edit Mode) ----------
